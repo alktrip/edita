@@ -280,6 +280,12 @@ jobs:
 
       - name: Construir
         run: |
+          # Un snap classic usa las bibliotecas gráficas del sistema (EGL, OpenGL, X11, fontconfig),
+          # como el AppImage. Este equipo no tiene escritorio: se instalan las que el .deb declara,
+          # las que tiene cualquier escritorio
+          deps=$(dpkg-deb -f dist/*.deb Depends | sed -e 's/([^)]*)//g' -e 's/|[^,]*//g' -e 's/,/ /g')
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends $deps
           rm -f dist/*.deb dist/*.rpm
           sudo snap install snapcraft --classic
           # Ubuntu 24.04 es la base del snap (core24): se construye en el propio equipo
