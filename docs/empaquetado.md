@@ -1,4 +1,4 @@
-# Empaquetado: AppImage, .deb, .rpm, Flatpak y AUR
+# Empaquetado: AppImage, .deb, .rpm, Flatpak, Snap y AUR
 
 `packaging/appimage/build-appimage.sh` genera `dist/Edita-<versión>-<arquitectura>.AppImage` (x86_64 o aarch64, la del equipo donde se ejecuta): un solo archivo ejecutable con Edita, Qt, sus plugins (Python Script y el de ejemplo) y Python.
 
@@ -83,3 +83,11 @@ El catálogo de plugins publica binarios de x86_64. En arm64, el administrador d
 El manifiesto vive en este repositorio, en [`packaging/flatpak/io.github.alktrip.Edita.yml`](../packaging/flatpak/io.github.alktrip.Edita.yml). Compila Edita con el runtime de KDE de Flathub y añade libzip y host-spawn. `packaging/flatpak/build.sh` lo compila e instala para el usuario. La CI (`.github/workflows/flatpak.yml`) lo compila en cada cambio, pasa el linter de Flathub y guarda el `.flatpak` como artefacto.
 
 Cuando Edita esté en Flathub, Flathub compilará cada versión desde su propio repositorio, `flathub/io.github.alktrip.Edita`, con una copia de este manifiesto que apunta a la etiqueta de la versión. Los pasos para enviarlo y para publicar versiones nuevas están en [`packaging/flatpak/README.md`](../packaging/flatpak/README.md). Cómo funciona Edita dentro de la sandbox está en la [fase 105](fase105.md), y las pruebas del paquete, en la [fase 106](fase106.md).
+
+## Snap
+
+`snap/snapcraft.yaml` arma el snap a partir del AppImage de la misma versión: los mismos binarios, con su Qt. Es classic, para poder ejecutar los programas del usuario. La CI de Linux (trabajo `snap`) lo construye, lo instala y comprueba que arranca, en x86_64 y arm64. Con la credencial de la tienda, también lo sube. Las decisiones y los pasos para publicarlo están en la [fase 109](fase109.md).
+
+## AM y Portable Linux Apps
+
+`packaging/am/` tiene los scripts de instalación de [AM](https://github.com/ivan-hc/AM) para x86_64 y arm64. AM instala y actualiza el AppImage de la última versión publicada, y su lista alimenta el catálogo [Portable Linux Apps](https://portable-linux-apps.github.io/en/apps.html). Cómo enviarlos está en `packaging/am/README.md`, y las pruebas, en la [fase 110](fase110.md).

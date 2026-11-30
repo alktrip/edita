@@ -20,6 +20,17 @@ namespace edita::sandbox {
 // ¿Corre en Flatpak? (/.flatpak-info; EDITA_SANDBOX=flatpak|none lo fuerza en las pruebas)
 bool isFlatpak();
 
+// ¿Corre como snap de la Snap Store? ($SNAP_NAME es «edita»; EDITA_SANDBOX=snap lo fuerza en las
+// pruebas). Es «classic»: sin sandbox, pero lo instala y actualiza snapd (fase 109)
+bool isSnap();
+
+// Lo instala y actualiza una tienda (Flatpak o Snap): sin aviso de versiones nuevas y con las
+// asociaciones de archivos del .desktop que exporta la tienda
+bool isStorePackage();
+
+// ¿Avisa de las versiones nuevas? Lo permite la compilación (EDITA_UPDATE_CHECK) y no es de una tienda
+bool updateCheckEnabled();
+
 // La orden que ejecuta un programa fuera de la sandbox: host-spawn (con un pseudoterminal si
 // la entrada es una terminal, como pide la terminal integrada) o flatpak-spawn --host
 QStringList hostLauncher();

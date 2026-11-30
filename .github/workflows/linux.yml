@@ -253,6 +253,68 @@ jobs:
           case $out in edita*) ;; *) exit 1 ;; esac
           test -f /usr/share/applications/edita.desktop
 
+  # El snap de la Snap Store (fase 109): envuelve el AppImage de esta misma ejecución, se instala
+  # como lo haría un usuario y arranca. Con una etiqueta v* y la credencial de la tienda
+  # (secreto SNAPCRAFT_STORE_CREDENTIALS, de «snapcraft export-login»), se sube: una versión de
+  # prueba al canal beta, una estable al stable. Sin la credencial, solo se construye y se prueba
+  snap:
+    needs: appimage
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arch: x86_64, runner: ubuntu-24.04}
+          - {arch: aarch64, runner: ubuntu-24.04-arm}
+    name: snap (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    env:
+      SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: Edita-linux-${{ matrix.arch }}
+          path: dist
+
+      - name: Construir
+        run: |
+          # Un snap classic usa las bibliotecas gráficas del sistema (EGL, OpenGL, X11, fontconfig),
+          # como el AppImage. Este equipo no tiene escritorio: se instalan las que el .deb declara,
+          # las que tiene cualquier escritorio
+          deps=$(dpkg-deb -f dist/*.deb Depends | sed -e 's/([^)]*)//g' -e 's/|[^,]*//g' -e 's/,/ /g')
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends $deps
+          rm -f dist/*.deb dist/*.rpm
+          sudo snap install snapcraft --classic
+          # Ubuntu 24.04 es la base del snap (core24): se construye en el propio equipo
+          sudo snapcraft pack --destructive-mode
+          ls -l ./*.snap
+
+      - name: Instalar y arrancar
+        run: |
+          sudo snap install --dangerous --classic ./edita_*.snap
+          out=$(QT_QPA_PLATFORM=offscreen /snap/bin/edita --version)
+          echo "$out"
+          [[ $out == edita* ]]
+          test -f /var/lib/snapd/desktop/applications/edita_edita.desktop
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Edita-snap-${{ matrix.arch }}
+          path: ./*.snap
+          if-no-files-found: error
+
+      - name: Subir a la Snap Store
+        if: startsWith(github.ref, 'refs/tags/v') && env.SNAPCRAFT_STORE_CREDENTIALS != ''
+        run: |
+          case "$GITHUB_REF_NAME" in
+            *-*) channel=beta ;;
+            *) channel=stable ;;
+          esac
+          snapcraft upload --release="$channel" ./edita_*.snap
+
   # Lo que se publica: los paquetes de las dos arquitecturas, una vez instalados bien
   publicar:
     needs: [appimage, instalar, sanitizers]

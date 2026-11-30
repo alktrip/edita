@@ -135,7 +135,7 @@ int main(int argc, char* argv[])
     // Preferencias › Asociación de archivos: si el edita.desktop que escribió un AppImage
     // apunta a uno que ya no está (otra versión, otra carpeta), pasa a este (en Flatpak, las
     // asociaciones son las de su .desktop)
-    if (!edita::sandbox::isFlatpak())
+    if (!edita::sandbox::isStorePackage())
         edita::file_association::FileAssociations().refreshLauncher();
 
     edita::MainWindow window;

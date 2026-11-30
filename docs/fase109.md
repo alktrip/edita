@@ -1,0 +1,48 @@
+# Fase 109 — El snap para la Snap Store
+
+Fecha: 2026-11-30
+
+## Por qué
+
+La Snap Store es la tienda de Ubuntu y la que ven por defecto muchos de sus usuarios (Ubuntu Software / App Center). El nombre `edita` ya está registrado a nombre del proyecto (fase 108). Esta fase prepara el paquete; se publicará después de Flathub. Es trabajo de empaquetado, así que entra en la congelación de funciones de la 1.0.
+
+## Decisiones
+
+- **Classic, no strict.** En el confinamiento estricto de Snap, Edita no puede ejecutar los programas del usuario: git, los servidores de lenguaje, los formateadores, las tareas ni la shell de la terminal. Y Snap no tiene un puente como el de Flatpak (fase 105). Es el mismo caso que VS Code o Sublime Text, que están en la tienda como classic. Classic hay que pedirlo en el foro de Snapcraft, y lo aprueba a mano el equipo de la tienda.
+- **El snap envuelve el AppImage**, no recompila Edita. La base de los snaps (core24, Ubuntu 24.04) trae Qt 6.4 y Edita necesita Qt 6.7 o más nuevo. El AppImage lleva su propio Qt 6.8.3 y es el binario que la CI ya prueba, instala en Fedora y Debian, y del que salen el `.deb` y el `.rpm`. Un snap classic se ejecuta en el sistema como el AppImage, con los mismos requisitos: glibc 2.35 en x86_64 y 2.39 en arm64.
+- **Dentro de un snap**, Edita se comporta como en Flatpak en lo que depende de la tienda:
+  - no avisa de versiones nuevas, porque snapd la actualiza;
+  - la página de asociaciones de archivos se desactiva: snapd exporta el `.desktop` como `edita_edita.desktop`, con sus tipos de archivo.
+
+  Los plugins que se compilan en el equipo (las recetas) funcionan, porque un snap classic ve el compilador del sistema.
+
+## Qué se hizo
+
+- **`snap/snapcraft.yaml`**:
+  - base core24, classic, para amd64 y arm64;
+  - extrae el AppImage de su arquitectura de `dist/` y le quita lo que solo usa el AppImage (`AppRun`, el icono y el `.desktop` de la raíz);
+  - la versión y el grado salen del nombre del AppImage: una versión de prueba (`-rc.8`) es `devel` y no puede ir al canal estable;
+  - el resumen y la descripción salen de los metadatos de AppStream (`parse-info`), y `common-id` los enlaza con `io.github.alktrip.Edita`.
+- **`core/Sandbox`**:
+  - `isSnap()`: `$SNAP_NAME` es `edita` y existe `$SNAP` (lanzado desde la terminal de otro snap, no cuenta);
+  - `isStorePackage()`: Flatpak o Snap;
+  - `updateCheckEnabled()`: lo permite la compilación y no es de una tienda.
+
+  Reemplazan a `kUpdateCheck` y a `isFlatpak()` donde lo que importa es si lo actualiza una tienda.
+- **CI** (`linux.yml`, trabajo `snap`):
+  - en x86_64 y arm64, construye el snap con los AppImage de la misma ejecución (`snapcraft pack --destructive-mode` en Ubuntu 24.04);
+  - lo instala con `snap install --dangerous --classic`;
+  - comprueba que arranca y que snapd exportó su `.desktop`;
+  - lo guarda como artefacto;
+  - con una etiqueta `v*` y el secreto `SNAPCRAFT_STORE_CREDENTIALS`, lo sube: una versión de prueba al canal `beta` y una estable al `stable`. Sin el secreto, ese paso no se ejecuta.
+
+## Para publicarlo
+
+1. Pedir el confinamiento classic en el [foro de Snapcraft](https://forum.snapcraft.io/c/store-requests/19), con la justificación de este documento.
+2. Generar la credencial de la tienda (`snapcraft export-login --snaps=edita --acls=package_access,package_push,package_update,package_release credenciales.txt`) y guardarla como secreto `SNAPCRAFT_STORE_CREDENTIALS` del repositorio.
+3. Con la siguiente etiqueta, la CI lo sube; tras la primera subida, hacerlo público en el panel de la tienda.
+
+## Pruebas
+
+- `tst_sandbox`: la detección del snap (también que otro snap no cuenta), que no avise de versiones y que la página de asociaciones se desactive.
+- La CI construye, instala y arranca el snap en x86_64 y arm64.

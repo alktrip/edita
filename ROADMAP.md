@@ -36,7 +36,8 @@ Almost every Notepad++ command is in Edita. What is still missing is listed in [
 
 - **macOS**, once 1.0 for Linux is out.
 - **AUR package**, when AUR registration reopens (the `PKGBUILD` is ready in [packaging/aur](packaging/aur)).
-- **Snap package.** The name `edita` is registered in the Snap Store; the snap will be published after Flathub.
+- **AM and Portable Linux Apps.** The AM install scripts are ready ([packaging/am](packaging/am)) and will be submitted with 1.0.
+- **Snap package.** The name `edita` is registered in the Snap Store and the package is ready ([snap/snapcraft.yaml](snap/snapcraft.yaml), built and installed in CI); it will be published after Flathub, once the store approves classic confinement.
 - More Notepad++ plugins in the [catalog](https://github.com/alktrip/edita-plugins).
 
 Ideas and requests are welcome in [Issues](https://github.com/alktrip/edita/issues/new/choose).
