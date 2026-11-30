@@ -4,6 +4,8 @@
 
 #include "core/Sandbox.h"
 
+#include "AppInfo.h"
+
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -38,6 +40,26 @@ bool isFlatpak()
     if (forced == "none")
         return false;
     return QFileInfo::exists(QStringLiteral("/.flatpak-info"));
+}
+
+bool isSnap()
+{
+    const QByteArray forced = qgetenv("EDITA_SANDBOX");
+    if (forced == "snap")
+        return true;
+    if (!forced.isEmpty())
+        return false;
+    return qgetenv("SNAP_NAME") == "edita" && !qgetenv("SNAP").isEmpty();
+}
+
+bool isStorePackage()
+{
+    return isFlatpak() || isSnap();
+}
+
+bool updateCheckEnabled()
+{
+    return kUpdateCheck && !isStorePackage();
 }
 
 QStringList hostLauncher()

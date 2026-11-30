@@ -2569,7 +2569,7 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
 <context>
     <name>edita::MainWindow</name>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="+550"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+551"/>
         <location line="+5450"/>
         <source>Macros</source>
         <translation>Macros</translation>
@@ -7250,12 +7250,7 @@ Continue?</source>
         <translation>En Linux se asocia el tipo de archivo: las extensiones del mismo tipo (.cpp y .cc, por ejemplo) también se abren con Edita. Cada cambio se hace al momento y solo para tu usuario.</translation>
     </message>
     <message>
-        <location line="+13"/>
-        <source>In the Flatpak version, Edita already opens the usual text and code files. To make it the default application for a file type, use the settings of your desktop.</source>
-        <translation>En la versión Flatpak, Edita ya abre los archivos de texto y de código habituales. Para que sea la aplicación predeterminada de un tipo de archivo, usa la configuración de tu escritorio.</translation>
-    </message>
-    <message>
-        <location line="+102"/>
+        <location line="+115"/>
         <source>Indentation</source>
         <translation>Tabulación y sangría</translation>
     </message>
@@ -7888,7 +7883,12 @@ Continue?</source>
         <translation>&lt;b&gt;Cambios hechos por otros programas&lt;/b&gt;</translation>
     </message>
     <message>
-        <location line="+105"/>
+        <location line="+38"/>
+        <source>This copy of Edita is updated by your distribution or its app store</source>
+        <translation>Esta copia de Edita la actualiza tu distribución o su tienda de aplicaciones</translation>
+    </message>
+    <message>
+        <location line="+67"/>
         <source>Formatting</source>
         <translation>Formato</translation>
     </message>
@@ -7949,7 +7949,12 @@ Continue?</source>
         <translation>Ver › Ajuste de línea lo cambia solo en el documento actual.</translation>
     </message>
     <message>
-        <location line="+502"/>
+        <location line="+147"/>
+        <source>Installed from an app store (Flatpak or Snap), Edita already opens the usual text and code files. To make it the default application for a file type, use the settings of your desktop.</source>
+        <translation>Instalada desde una tienda de aplicaciones (Flatpak o Snap), Edita ya abre los archivos de texto y de código habituales. Para que sea la aplicación predeterminada de un tipo de archivo, usa la configuración de tu escritorio.</translation>
+    </message>
+    <message>
+        <location line="+355"/>
         <source>Deactivate Word Wrap</source>
         <translation>Desactivar el ajuste de línea</translation>
     </message>
@@ -8045,12 +8050,7 @@ Continue?</source>
         <translation> días</translation>
     </message>
     <message>
-        <location line="+4"/>
-        <source>This copy of Edita is updated by your distribution</source>
-        <translation>Esta copia de Edita la actualiza tu distribución</translation>
-    </message>
-    <message>
-        <location line="+7"/>
+        <location line="+11"/>
         <source>Language Servers</source>
         <translation>Servidores de lenguaje</translation>
     </message>

@@ -478,13 +478,13 @@ void PreferencesDialog::buildFileAssociation()
     _assocStatus->setObjectName(QStringLiteral("assocStatus"));
     _assocStatus->setWordWrap(true);
     column->addWidget(_assocStatus);
-    // En Flatpak, los tipos de archivo son los del paquete: se eligen en el sistema (fase 105)
-    if (sandbox::isFlatpak()) {
+    // En Flatpak o Snap, los tipos de archivo son los del paquete: se eligen en el sistema (fases 105 y 109)
+    if (sandbox::isStorePackage()) {
         for (QWidget* w : {static_cast<QWidget*>(_assocGroups), static_cast<QWidget*>(_assocExtensions),
                            static_cast<QWidget*>(_assocRegistered), static_cast<QWidget*>(_assocCustom)})
             w->setEnabled(false);
-        note->setText(tr("In the Flatpak version, Edita already opens the usual text and code files. To make it the "
-                         "default application for a file type, use the settings of your desktop."));
+        note->setText(tr("Installed from an app store (Flatpak or Snap), Edita already opens the usual text and code "
+                         "files. To make it the default application for a file type, use the settings of your desktop."));
     }
 
     connect(_assocGroups, &QListWidget::currentRowChanged, this, [this] { refreshAssociationLists(); });
@@ -950,9 +950,9 @@ void PreferencesDialog::buildMisc()
     _updateOnStartup = addCheck(form, tr("Check for a new version of Edita at startup"), "updateOnStartup");
     _updateInterval = addSpin(form, tr("Every:"), "updateIntervalDays", 0, 365, tr(" days"));
     connect(_updateOnStartup, &QCheckBox::toggled, _updateInterval, &QWidget::setEnabled);
-    if (!kUpdateCheck) { // un paquete de una distribución: se actualiza con su gestor de paquetes
+    if (!sandbox::updateCheckEnabled()) { // una distribución o una tienda la actualiza
         _updateOnStartup->setEnabled(false);
-        _updateOnStartup->setToolTip(tr("This copy of Edita is updated by your distribution"));
+        _updateOnStartup->setToolTip(tr("This copy of Edita is updated by your distribution or its app store"));
     }
 }
 
@@ -1325,7 +1325,7 @@ void PreferencesDialog::setPreferences(const Preferences& p)
     _searchEngineCustom->setText(p.searchEngineCustom);
     _updateOnStartup->setChecked(p.updateOnStartup);
     _updateInterval->setValue(p.updateIntervalDays);
-    _updateInterval->setEnabled(p.updateOnStartup && kUpdateCheck);
+    _updateInterval->setEnabled(p.updateOnStartup && sandbox::updateCheckEnabled());
     _lspEnabled->setChecked(p.lspEnabled);
     _inlayHints->setChecked(p.inlayHints);
     const QMap<QString, QString> overrides = lsp::parseOverrides(p.lspServers);

@@ -51,6 +51,7 @@
 #include "ui/EditPanels.h"
 #include "ui/UrlLinks.h"
 #include "ui/SpellCheck.h"
+#include "core/Sandbox.h"
 #include "core/SpellChecker.h"
 #include "ui/EditorPane.h"
 #include "ui/EditorView.h"
@@ -1885,7 +1886,7 @@ void MainWindow::createMenus()
     // F1 en los diálogos de esta ventana (el atajo del menú no llega a una ventana aparte)
     qApp->installEventFilter(new HelpKeyFilter(this));
     addAction(help, tr("&Welcome Page"), "actionWelcomePage", QKeySequence(), [this] { showWelcomePage(); });
-    if (kUpdateCheck) // un paquete de una distribución se actualiza con su gestor de paquetes
+    if (sandbox::updateCheckEnabled()) // un paquete de una distribución o de una tienda se actualiza con ella
         addAction(help, tr("Check for &Updates…"), "actionCheckForUpdates", QKeySequence(), [this] { checkForUpdates(true); });
     addAction(help, tr("&Report a Problem…"), "actionReportProblem", QKeySequence(), [this] {
         if (!_openUrl(issueReportUrl()))
@@ -1926,7 +1927,7 @@ void MainWindow::createMenus()
 void MainWindow::checkForUpdatesIfDue(const QDate& today)
 {
     update_check::State state = update_check::readState(_syntax.config());
-    if (!kUpdateCheck || !update_check::isDue(_prefs.updateOnStartup, state, today)
+    if (!sandbox::updateCheckEnabled() || !update_check::isDue(_prefs.updateOnStartup, state, today)
         || update_check::releaseUrl(QString::fromUtf8(kHomepageUrl)).isEmpty())
         return;
     // Como launchUpdater: la próxima fecha se fija al comprobar, salga bien o no
@@ -2078,7 +2079,7 @@ void MainWindow::showAbout()
         else
             dialog.setUpdateState(AboutDialog::UpdateState::UpToDate);
     };
-    if (!kUpdateCheck || update_check::releaseUrl(QString::fromUtf8(kHomepageUrl)).isEmpty()) {
+    if (!sandbox::updateCheckEnabled() || update_check::releaseUrl(QString::fromUtf8(kHomepageUrl)).isEmpty()) {
         dialog.setUpdateState(AboutDialog::UpdateState::Disabled);
     } else if (_latestRelease.known) {
         showRelease();

@@ -48,7 +48,12 @@ private slots:
         qputenv("XDG_CONFIG_HOME", _tmp.filePath("config").toUtf8());
     }
 
-    void cleanup() { qunsetenv("EDITA_SANDBOX"); }
+    void cleanup()
+    {
+        qunsetenv("EDITA_SANDBOX");
+        qunsetenv("SNAP_NAME");
+        qunsetenv("SNAP");
+    }
 
     void detectsFlatpak()
     {
@@ -58,6 +63,27 @@ private slots:
         QVERIFY(!sandbox::isFlatpak());
         qunsetenv("EDITA_SANDBOX");
         QCOMPARE(sandbox::isFlatpak(), QFileInfo::exists(QStringLiteral("/.flatpak-info")));
+    }
+
+    // Fase 109: el snap (classic) de la Snap Store
+    void detectsTheSnap()
+    {
+        qunsetenv("EDITA_SANDBOX");
+        qputenv("SNAP_NAME", "edita");
+        qputenv("SNAP", "/snap/edita/12");
+        QVERIFY(sandbox::isSnap());
+        QVERIFY(sandbox::isStorePackage());
+        QVERIFY(!sandbox::updateCheckEnabled()); // lo actualiza la tienda
+        qputenv("SNAP_NAME", "otro"); // Edita lanzado desde la terminal de otro snap
+        QVERIFY(!sandbox::isSnap());
+        qunsetenv("SNAP_NAME");
+        qunsetenv("SNAP");
+        qputenv("EDITA_SANDBOX", "snap");
+        QVERIFY(sandbox::isSnap());
+        QVERIFY(!sandbox::isFlatpak());
+        qputenv("EDITA_SANDBOX", "none");
+        QVERIFY(!sandbox::isSnap());
+        QVERIFY(!sandbox::isStorePackage());
     }
 
     void hostDirectoriesAreUnderRunHost()
@@ -142,6 +168,11 @@ private slots:
             QVERIFY(groups);
             QVERIFY(!groups->isEnabled());
             QVERIFY(!dialog.findChild<QListWidget*>(QStringLiteral("assocRegistered"))->isEnabled());
+        }
+        qputenv("EDITA_SANDBOX", "snap");
+        {
+            PreferencesDialog dialog(Preferences{}, {});
+            QVERIFY(!dialog.findChild<QListWidget*>(QStringLiteral("assocGroups"))->isEnabled());
         }
         qputenv("EDITA_SANDBOX", "none");
         PreferencesDialog dialog(Preferences{}, {});
