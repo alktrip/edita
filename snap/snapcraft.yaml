@@ -16,6 +16,15 @@ source-code: https://github.com/alktrip/edita
 issues: https://github.com/alktrip/edita/issues
 contact: https://github.com/alktrip/edita/issues
 
+# Los linters «classic» y «library» piden reescribir el cargador y el rpath de cada binario para
+# usar el de core24, y avisan de las bibliotecas del sistema (GL, X11, fontconfig) que no van
+# dentro. Es a propósito: el snap usa los binarios del AppImage tal cual, con el cargador y esas
+# bibliotecas del sistema, como el AppImage (fase 109)
+lint:
+  ignore:
+    - classic
+    - library
+
 platforms:
   amd64:
     build-on: [amd64]
@@ -47,6 +56,8 @@ parts:
       # Extraer no necesita FUSE
       "./$image" --appimage-extract >/dev/null
       cp -a squashfs-root/. "$CRAFT_PART_INSTALL/"
+      # El AppImage extraído deja las carpetas con 700: snap exige que se puedan leer y recorrer
+      chmod -R u+rwX,go+rX,go-w "$CRAFT_PART_INSTALL"
       rm -f "$CRAFT_PART_INSTALL/AppRun" "$CRAFT_PART_INSTALL"/*.desktop "$CRAFT_PART_INSTALL"/*.png "$CRAFT_PART_INSTALL/.DirIcon"
       # La versión del AppImage; una de prueba (-rc.8) no puede ir al canal estable
       version=${image#Edita-}
