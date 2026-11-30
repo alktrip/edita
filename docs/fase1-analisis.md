@@ -383,6 +383,7 @@ Pedidas después de terminar el MVP; cada una con el mismo método (estudiar el 
 | 107 — Página del proyecto | `site/` (inglés y español, claro y oscuro, móvil), `packaging/site/assemble.sh`, `.github/workflows/pages.yml` | ✅ [fase107.md](fase107.md) |
 | 108 — Marca y confianza | No afiliación (README, Acerca de, AppStream, web), eslogan y alcance, README.es.md rehecho, comparación ampliada, congelación y criterio de la 1.0, `test-report.yml`, sección de IA en CONTRIBUTING, `SECURITY.md` | ✅ [fase108.md](fase108.md) |
 | 109 — Snap | `snap/snapcraft.yaml` (core24, classic, envuelve el AppImage), `sandbox::isSnap`/`isStorePackage`/`updateCheckEnabled`, trabajo `snap` en la CI de Linux | ✅ [fase109.md](fase109.md) |
+| 110 — AM | `packaging/am` (scripts de AM para x86_64 y aarch64 desde su plantilla, con `releases/latest`), probados en Ubuntu 22.04 | ✅ [fase110.md](fase110.md) |
 
 ---
 

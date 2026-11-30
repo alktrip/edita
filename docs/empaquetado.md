@@ -87,3 +87,7 @@ Cuando Edita esté en Flathub, Flathub compilará cada versión desde su propio 
 ## Snap
 
 `snap/snapcraft.yaml` arma el snap a partir del AppImage de la misma versión: los mismos binarios, con su Qt. Es classic, para poder ejecutar los programas del usuario. La CI de Linux (trabajo `snap`) lo construye, lo instala y comprueba que arranca, en x86_64 y arm64. Con la credencial de la tienda, también lo sube. Las decisiones y los pasos para publicarlo están en la [fase 109](fase109.md).
+
+## AM y Portable Linux Apps
+
+`packaging/am/` tiene los scripts de instalación de [AM](https://github.com/ivan-hc/AM) para x86_64 y arm64. AM instala y actualiza el AppImage de la última versión publicada, y su lista alimenta el catálogo [Portable Linux Apps](https://portable-linux-apps.github.io/en/apps.html). Cómo enviarlos está en `packaging/am/README.md`, y las pruebas, en la [fase 110](fase110.md).
