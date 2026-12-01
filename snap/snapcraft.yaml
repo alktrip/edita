@@ -59,6 +59,8 @@ parts:
       # El AppImage extraído deja las carpetas con 700: snap exige que se puedan leer y recorrer
       chmod -R u+rwX,go+rX,go-w "$CRAFT_PART_INSTALL"
       rm -f "$CRAFT_PART_INSTALL/AppRun" "$CRAFT_PART_INSTALL"/*.desktop "$CRAFT_PART_INSTALL"/*.png "$CRAFT_PART_INSTALL/.DirIcon"
+      # Ningún enlace que apunte fuera del snap: la tienda los rechaza (external symlinks)
+      find "$CRAFT_PART_INSTALL" -type l -lname '/*' -print -delete
       # La versión del AppImage; una de prueba (-rc.8) no puede ir al canal estable
       version=${image#Edita-}
       version=${version%-"$arch".AppImage}

@@ -111,9 +111,13 @@ if [[ -f $PLUGINS/PythonScript/PythonScript.so ]]; then
     fi
     log "Copiando la biblioteca estándar de Python $PYVER"
     mkdir -p "$APPDIR/usr/lib/python$PYVER"
-    # Sin pruebas, IDLE, Tk, ejemplos ni paquetes de terceros (site-packages)
+    # Sin pruebas, IDLE, Tk, ejemplos ni paquetes de terceros (site-packages). Tampoco
+    # sitecustomize.py: en Debian y Ubuntu es un enlace a /etc/python3.x/sitecustomize.py (el
+    # informador de errores de Ubuntu), que fuera de Ubuntu no existe y que la Snap Store rechaza
+    # por apuntar fuera del paquete (fase 109)
     tar -C "$STDLIB" \
         --exclude=__pycache__ --exclude='./test' --exclude='./idlelib' --exclude='./tkinter' \
+        --exclude='./sitecustomize.py' \
         --exclude='./turtledemo' --exclude='./ensurepip' --exclude='./site-packages' \
         --exclude='./lib-dynload/_tkinter*' --exclude='./config-*' \
         -cf - . | tar -C "$APPDIR/usr/lib/python$PYVER" -xf -

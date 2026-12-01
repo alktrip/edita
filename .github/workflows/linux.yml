@@ -380,6 +380,9 @@ jobs:
           echo "$out"
           [[ $out == edita* ]]
           test -f /var/lib/snapd/desktop/applications/edita_edita.desktop
+          # Lo que la Snap Store rechaza de entrada: enlaces que salen del snap
+          ext=$(find /snap/edita/current/ -type l -lname '/*' | head -5)
+          if [ -n "$ext" ]; then echo "Enlaces fuera del snap: $ext"; exit 1; fi
 
       - uses: actions/upload-artifact@v7
         with:
