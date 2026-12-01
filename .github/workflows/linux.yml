@@ -288,6 +288,12 @@ jobs:
             DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends xvfb imagemagick git openbox \
               python3 fonts-dejavu-core ca-certificates
             [ "${{ matrix.package }}" = deb ] && DEBIAN_FRONTEND=noninteractive apt-get install -y ./dist/*.deb
+            # El AppImage usa las bibliotecas gráficas del sistema (EGL, OpenGL, X11): las que
+            # declara el .deb, las de cualquier escritorio, que un contenedor mínimo no trae
+            if [ "${{ matrix.package }}" = appimage ]; then
+              deps=$(dpkg-deb -f dist/*.deb Depends | sed -e 's/([^)]*)//g' -e 's/|[^,]*//g' -e 's/,/ /g')
+              DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends $deps
+            fi
           elif command -v dnf >/dev/null; then
             dnf install -y xorg-x11-server-Xvfb ImageMagick git openbox python3 dejavu-sans-fonts dejavu-sans-mono-fonts
             [ "${{ matrix.package }}" = rpm ] && dnf install -y ./dist/*.rpm
