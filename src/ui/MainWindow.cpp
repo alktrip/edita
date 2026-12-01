@@ -739,6 +739,12 @@ void MainWindow::connectPane(EditorPane* pane)
     connect(&_syntax, &SyntaxManager::stylesChanged, pane, &EditorPane::restyle);
     // Después de restyle: los colores de las marcas según el tema ya aplicado
     connect(&_syntax, &SyntaxManager::stylesChanged, pane, [this, pane] { applyIndentOverride(pane); });
+    // Los paréntesis por colores eligen la paleta por el fondo del tema: al cambiarlo, otra vez
+    // (si no, con un tema oscuro quedaban los colores del claro hasta editar; fase 111)
+    connect(&_syntax, &SyntaxManager::stylesChanged, this, [this, index] {
+        if (_rainbow[index])
+            _rainbow[index]->schedule();
+    });
     connect(&_syntax, &SyntaxManager::stylesChanged, _git[index], [this, index] {
         if (_git[index])
             _git[index]->applyColors();

@@ -5,7 +5,9 @@
 // Barra de estado interactiva, paréntesis por colores y fuentes del escritorio.
 
 #include "FakePrompter.h"
+#include "core/Paths.h"
 #include "syntax/DesktopFonts.h"
+#include "syntax/SyntaxManager.h"
 #include "ui/CommandPalette.h"
 #include "ui/DocStatusBar.h"
 #include "ui/EditorPane.h"
@@ -192,6 +194,16 @@ private slots:
         QCOMPARE(at(extra - 1), level0);
         const intptr_t error = at(extra);
         QVERIFY(error >= 0 && error != level0 && error != level1 && error != level2);
+        // Fase 111: al cambiar a un tema del otro tipo (claro u oscuro), la otra paleta sin
+        // tener que editar (con Monokai quedaba el azul del tema claro, casi invisible)
+        const QString previous = w.syntax().activeThemePath();
+        const bool wasDark = level0 == 0x00D7FF;
+        const QString other = paths::findDataFile(wasDark ? QStringLiteral("themes/Edita Light.xml") : QStringLiteral("themes/Monokai.xml"));
+        QVERIFY(!other.isEmpty());
+        QVERIFY(w.syntax().setTheme(other));
+        QTRY_COMPARE(at(s.find('(')), wasDark ? intptr_t{0xFA3104} : intptr_t{0x00D7FF});
+        QVERIFY(w.syntax().setTheme(previous));
+        QTRY_COMPARE(at(s.find('(')), level0);
         // Quieto: sin cambios de indicadores (paréntesis y colores volvían a calcular por
         // sus propios indicadores, en un bucle sin fin)
         w.setLanguage(LangType::Css);

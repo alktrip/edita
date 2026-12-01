@@ -30,10 +30,11 @@ Estas pruebas recorren `PROBAR.md` de forma automática en el paquete instalado,
 
 ## Lo que encontraron
 
-La primera ejecución, con el AppImage de la rc.8, encontró dos fallos reales y un error de documentación:
+La primera ejecución, con el AppImage de la rc.8, y la revisión de las capturas de la CI encontraron tres fallos reales y un error de documentación:
 
 - **`NPPM_MENUCOMMAND` no encontraba las órdenes con identificador de Notepad++ que no se graban en macros:** el menú Macro, los paneles (mapa del documento 44080, lista de funciones 44084…), Acerca de o Preferencias. Un plugin o un script de Python que las pidiera no conseguía nada. `actionForCommand` las busca ahora también en esa tabla.
 - **Detener la grabación de una macro con `IDM_MACRO_STOPRECORDINGMACRO` (42019)** no hacía nada: Edita no tenía ese identificador. En Notepad++ es el mismo conmutador que iniciar la grabación, y ahora en Edita también.
+- **Los paréntesis por colores no cambiaban de paleta al cambiar de tema.** Con un tema oscuro como Monokai, los paréntesis y las llaves se quedaban con el azul del tema claro, casi invisibles, hasta la siguiente edición. Se vio en la captura del tema oscuro en openSUSE. Ahora se recalculan con el tema (`stylesChanged`); `tst_statusbar` lo comprueba con un cambio al tema del otro tipo y de vuelta.
 - **El manual decía que Edita es para Linux y macOS**, con una sección para instalar un `.dmg` que no existe. Ahora dice que la versión para macOS está prevista después de la 1.0, en los dos idiomas. También se quitaron las otras referencias a macOS: solución de problemas, atajos, preferencias y plugins.
 
 Con las correcciones pasan los 16 escenarios. El del archivo cambiado fuera necesita el gestor de ventanas: Edita comprueba los archivos al activarse su ventana, como Notepad++, y sin gestor ninguna ventana llega a estar activa.
