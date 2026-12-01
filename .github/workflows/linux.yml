@@ -368,14 +368,26 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends $deps
           rm -f dist/*.deb dist/*.rpm
-          sudo snap install snapcraft --classic
+          # La Snap Store a veces no responde unos minutos: se reintenta antes de dar el trabajo por perdido
+          for i in 1 2 3 4 5; do
+            sudo snap install snapcraft --classic && break
+            [ "$i" = 5 ] && exit 1
+            echo "::warning::la Snap Store no respondió (intento $i de 5); nuevo intento en $((i * 60)) s"
+            sleep $((i * 60))
+          done
           # Ubuntu 24.04 es la base del snap (core24): se construye en el propio equipo
           sudo snapcraft pack --destructive-mode
           ls -l ./*.snap
 
       - name: Instalar y arrancar
         run: |
-          sudo snap install --dangerous --classic ./edita_*.snap
+          # Instalar el snap descarga core24 de la Snap Store: mismos reintentos que en la construcción
+          for i in 1 2 3 4 5; do
+            sudo snap install --dangerous --classic ./edita_*.snap && break
+            [ "$i" = 5 ] && exit 1
+            echo "::warning::la Snap Store no respondió (intento $i de 5); nuevo intento en $((i * 60)) s"
+            sleep $((i * 60))
+          done
           out=$(QT_QPA_PLATFORM=offscreen /snap/bin/edita --version)
           echo "$out"
           [[ $out == edita* ]]
