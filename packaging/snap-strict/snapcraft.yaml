@@ -1,0 +1,80 @@
+# Variante ESTRICTA del snap de Edita, solo de prueba (fase 112). No se publica: sirve para
+# documentar, con registros reales de AppArmor, por qué el snap de la tienda (snap/snapcraft.yaml)
+# necesita confinamiento classic. Lleva otro nombre (edita-strict) para no chocar con el snap real.
+# Igual que el classic, envuelve el AppImage; las bibliotecas que el AppImage toma del sistema
+# (las Depends del .deb) van dentro, porque en un snap estricto «el sistema» es core24.
+# La construye y la prueba .github/workflows/snap-strict.yml con packaging/snap-strict/probe.sh
+name: edita-strict
+version: test
+summary: Edita under strict confinement (test build, not published)
+description: |
+  Test build of Edita with strict confinement. It is used only to record what
+  breaks under strict confinement; the published snap is "edita".
+base: core24
+confinement: strict
+grade: devel
+license: GPL-3.0-or-later
+icon: resources/icons/hicolor/256x256/apps/edita.png
+
+# Mismas razones que el snap classic: los binarios del AppImage se usan tal cual
+lint:
+  ignore:
+    - library
+
+platforms:
+  amd64:
+    build-on: [amd64]
+    build-for: [amd64]
+
+apps:
+  edita-strict:
+    command: usr/bin/edita
+    environment:
+      LD_LIBRARY_PATH: $SNAP/usr/lib/x86_64-linux-gnu:$SNAP/lib/x86_64-linux-gnu
+      FONTCONFIG_PATH: $SNAP/etc/fonts
+      LIBGL_DRIVERS_PATH: $SNAP/usr/lib/x86_64-linux-gnu/dri
+    # Las interfaces que tendría un editor de escritorio estricto: archivos del usuario y de
+    # memorias USB, escritorio y gráficos, red (catálogo de plugins, LSP por TCP)
+    plugs:
+      - home
+      - removable-media
+      - desktop
+      - desktop-legacy
+      - x11
+      - wayland
+      - opengl
+      - network
+      - network-bind
+
+parts:
+  edita:
+    plugin: nil
+    source: dist
+    stage-packages:
+      - libcom-err2
+      - libegl1
+      - libegl-mesa0
+      - libexpat1
+      - libfontconfig1
+      - fontconfig-config
+      - libfreetype6
+      - libgl1
+      - libgl1-mesa-dri
+      - libglx-mesa0
+      - libgmp10
+      - libgpg-error0
+      - libuuid1
+      - libwayland-client0
+      - libx11-6
+      - libx11-xcb1
+      - libxcb1
+      - zlib1g
+    override-build: |
+      image=$(ls Edita-*-x86_64.AppImage | head -n1)
+      chmod +x "$image"
+      "./$image" --appimage-extract >/dev/null
+      cp -a squashfs-root/. "$CRAFT_PART_INSTALL/"
+      chmod -R u+rwX,go+rX,go-w "$CRAFT_PART_INSTALL"
+      rm -f "$CRAFT_PART_INSTALL/AppRun" "$CRAFT_PART_INSTALL"/*.desktop "$CRAFT_PART_INSTALL"/*.png "$CRAFT_PART_INSTALL/.DirIcon"
+      rm -rf "$CRAFT_PART_INSTALL/usr/share/applications"
+      find "$CRAFT_PART_INSTALL" -type l -lname '/*' -print -delete

@@ -1,0 +1,72 @@
+# Snap ESTRICTO de prueba (fase 112): construye packaging/snap-strict con el AppImage del release
+# continuo, lo instala en Ubuntu 24.04 (con AppArmor) y deja un informe de lo que el confinamiento
+# estricto impide, con las denegaciones reales de AppArmor. Es la evidencia para la solicitud de
+# confinamiento classic del snap «edita». No publica nada
+name: Snap estricto (prueba)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - packaging/snap-strict/**
+      - .github/workflows/snap-strict.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: AppImage del release continuo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir dist
+          gh release download continuous -R "$GITHUB_REPOSITORY" -p 'Edita-*-x86_64.AppImage' -D dist
+          ls -l dist
+
+      - name: Construir
+        run: |
+          for i in 1 2 3 4 5; do
+            sudo snap install snapcraft --classic && break
+            [ "$i" = 5 ] && exit 1
+            echo "::warning::la Snap Store no respondió (intento $i de 5); nuevo intento en $((i * 60)) s"
+            sleep $((i * 60))
+          done
+          mkdir -p ../strict/resources/icons/hicolor/256x256/apps
+          cp packaging/snap-strict/snapcraft.yaml ../strict/
+          cp resources/icons/hicolor/256x256/apps/edita.png ../strict/resources/icons/hicolor/256x256/apps/
+          cp -a dist ../strict/
+          cd ../strict
+          sudo snapcraft pack --destructive-mode
+          ls -l ./*.snap
+          mv ./*.snap "$GITHUB_WORKSPACE/"
+
+      - name: Instalar
+        run: |
+          for i in 1 2 3 4 5; do
+            sudo snap install --dangerous ./edita-strict_*.snap && break
+            [ "$i" = 5 ] && exit 1
+            echo "::warning::la Snap Store no respondió (intento $i de 5); nuevo intento en $((i * 60)) s"
+            sleep $((i * 60))
+          done
+          snap connections edita-strict
+
+      - name: Probar dentro del confinamiento
+        run: |
+          bash packaging/snap-strict/probe.sh strict-report
+          cat strict-report/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: snap-strict-report
+          path: |
+            strict-report/
+            ./edita-strict_*.snap
+          if-no-files-found: ignore
