@@ -348,7 +348,7 @@ jobs:
           - {arch: aarch64, runner: ubuntu-24.04-arm}
     name: snap (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
     steps:
