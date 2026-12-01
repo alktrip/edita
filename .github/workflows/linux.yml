@@ -253,6 +253,81 @@ jobs:
           case $out in edita*) ;; *) exit 1 ;; esac
           test -f /usr/share/applications/edita.desktop
 
+  # Pruebas de aceptación (fase 111): tests/acceptance recorre PROBAR.md dentro de Edita, el
+  # paquete instalado como lo instalaría un usuario de cada distribución, en una pantalla
+  # virtual con un gestor de ventanas, y guarda las capturas para revisarlas. No frena la
+  # publicación: es la red para lo que las pruebas unitarias no ven (bibliotecas, fuentes,
+  # paquetes); si un escenario falla, se revisa antes de publicar
+  aceptacion:
+    needs: appimage
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arch: x86_64, runner: ubuntu-24.04, system: 'ubuntu:22.04', package: appimage}
+          - {arch: x86_64, runner: ubuntu-24.04, system: 'ubuntu:24.04', package: deb}
+          - {arch: x86_64, runner: ubuntu-24.04, system: 'debian:12', package: deb}
+          - {arch: x86_64, runner: ubuntu-24.04, system: 'fedora:41', package: rpm}
+          - {arch: x86_64, runner: ubuntu-24.04, system: 'archlinux:latest', package: appimage}
+          - {arch: x86_64, runner: ubuntu-24.04, system: 'opensuse/tumbleweed', package: rpm}
+          - {arch: aarch64, runner: ubuntu-24.04-arm, system: 'debian:13', package: deb}
+    name: aceptación (${{ matrix.system }}, ${{ matrix.package }})
+    runs-on: ${{ matrix.runner }}
+    container: ${{ matrix.system }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: Edita-linux-${{ matrix.arch }}
+          path: dist
+
+      - name: Herramientas y Edita
+        run: |
+          if command -v apt-get >/dev/null; then
+            apt-get update
+            DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends xvfb imagemagick git openbox \
+              python3 fonts-dejavu-core ca-certificates
+            [ "${{ matrix.package }}" = deb ] && DEBIAN_FRONTEND=noninteractive apt-get install -y ./dist/*.deb
+          elif command -v dnf >/dev/null; then
+            dnf install -y xorg-x11-server-Xvfb ImageMagick git openbox python3 dejavu-sans-fonts dejavu-sans-mono-fonts
+            [ "${{ matrix.package }}" = rpm ] && dnf install -y ./dist/*.rpm
+          elif command -v zypper >/dev/null; then
+            zypper --non-interactive install xorg-x11-server-Xvfb ImageMagick git openbox python3 dejavu-fonts
+            [ "${{ matrix.package }}" = rpm ] && zypper --non-interactive install --allow-unsigned-rpm ./dist/*.rpm
+          elif command -v pacman >/dev/null; then
+            pacman -Syu --noconfirm xorg-server-xvfb imagemagick git openbox python ttf-dejavu
+          fi
+          true
+
+      - uses: actions/checkout@v7
+        with:
+          path: src
+
+      - name: Recorrer PROBAR.md
+        run: |
+          if [ "${{ matrix.package }}" = appimage ]; then
+            chmod +x dist/*.AppImage
+            set -- "$(ls "$PWD"/dist/*.AppImage)"
+          else
+            set -- edita
+          fi
+          src/tests/acceptance/run.sh "$PWD/aceptacion" "$@"
+
+      - name: Resumen
+        if: always()
+        run: cat aceptacion/summary.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: aceptacion-${{ matrix.arch }}-${{ strategy.job-index }}
+          path: |
+            aceptacion/shots/*.png
+            aceptacion/results.json
+            aceptacion/summary.md
+            aceptacion/edita.log
+          if-no-files-found: ignore
+
   # El snap de la Snap Store (fase 109): envuelve el AppImage de esta misma ejecución, se instala
   # como lo haría un usuario y arranca. Con una etiqueta v* y la credencial de la tienda
   # (secreto SNAPCRAFT_STORE_CREDENTIALS, de «snapcraft export-login»), se sube: una versión de

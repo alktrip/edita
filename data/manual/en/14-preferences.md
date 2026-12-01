@@ -94,8 +94,7 @@ it. To get the usual menu back, delete the file.
 
 ## Configuration files
 
-Edita keeps its configuration in `~/.config/edita/` (on macOS, without `XDG_CONFIG_HOME`,
-`~/Library/Preferences/edita/`). The files have the same format as those of Notepad++:
+Edita keeps its configuration in `~/.config/edita/` (or in `$XDG_CONFIG_HOME/edita/`). The files have the same format as those of Notepad++:
 
 | File or folder | Contents |
 |---|---|

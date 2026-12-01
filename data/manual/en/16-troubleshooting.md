@@ -7,10 +7,6 @@ FUSE 2: if your system only has FUSE 3, install the `libfuse2` (or `fuse2`) pack
 `./Edita-*.AppImage --appimage-extract-and-run`. Running it from a terminal shows the reason when
 it fails.
 
-**macOS says the application cannot be opened.** Edita is not notarized by Apple. Open it with right
-click › Open, or allow it in System Settings › Privacy & Security › Open Anyway (see
-[Installation](01-introduction.md#installation)).
-
 **Files open in the window that is already open, and I wanted another one.** Edita runs as a single
 instance. Use `--multiInst`, or choose **Always open a new window** in **Instances** (General page
 of {{actionPreferences}}).

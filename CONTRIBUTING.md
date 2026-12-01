@@ -52,6 +52,7 @@ Because a lot of code is produced quickly, the project relies on checks that do 
 - **Three compilers.** Every phase is built and tested with GCC and Clang (with `-Werror`) and with GCC 12 and Qt 6.8 on Ubuntu 22.04, the oldest supported system.
 - **Sanitizers.** CI runs every test with AddressSanitizer and UndefinedBehaviorSanitizer, and does not publish packages if one fails.
 - **Real packages.** CI builds the AppImage, `.deb` and `.rpm` for x86_64 and arm64 and installs them on Fedora and Debian; the Flatpak is built and checked with the Flathub linter.
+- **Acceptance tests.** A script goes through the [testing guide](PROBAR.md) inside the installed package, on seven distributions, in a virtual display, and saves a screenshot of every step ([tests/acceptance](tests/acceptance), [phase 111](docs/fase111.md)).
 - **A written record.** Each phase has a document in [docs/](docs/historial.md) with what Notepad++ does, what was decided and why, and how it was tested.
 - **Code review passes.** Besides the tests, the code is periodically reviewed for bugs as a whole (for example, [phase 101](docs/fase101.md)).
 

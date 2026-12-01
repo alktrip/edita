@@ -93,8 +93,7 @@ volver al menú de siempre, borra el archivo.
 
 ## Archivos de configuración
 
-Edita guarda su configuración en `~/.config/edita/` (en macOS, sin `XDG_CONFIG_HOME`,
-`~/Library/Preferences/edita/`). Los archivos tienen el mismo formato que los de Notepad++:
+Edita guarda su configuración en `~/.config/edita/` (o en `$XDG_CONFIG_HOME/edita/`). Los archivos tienen el mismo formato que los de Notepad++:
 
 | Archivo o carpeta | Contenido |
 |---|---|

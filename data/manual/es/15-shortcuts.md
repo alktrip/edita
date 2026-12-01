@@ -5,7 +5,6 @@ Estos son los atajos de las órdenes de los menús, tal como están ahora: si ca
 desde la [paleta de órdenes](05-views.md#paleta-de-ordenes) ({{key:actionCommandPalette}}), o puedes
 asignarles uno.
 
-En macOS, Ctrl es la tecla Comando (⌘).
 {{shortcuts}}
 
 ## Teclas del editor

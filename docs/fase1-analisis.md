@@ -384,6 +384,7 @@ Pedidas después de terminar el MVP; cada una con el mismo método (estudiar el 
 | 108 — Marca y confianza | No afiliación (README, Acerca de, AppStream, web), eslogan y alcance, README.es.md rehecho, comparación ampliada, congelación y criterio de la 1.0, `test-report.yml`, sección de IA en CONTRIBUTING, `SECURITY.md` | ✅ [fase108.md](fase108.md) |
 | 109 — Snap | `snap/snapcraft.yaml` (core24, classic, envuelve el AppImage), `sandbox::isSnap`/`isStorePackage`/`updateCheckEnabled`, trabajo `snap` en la CI de Linux | ✅ [fase109.md](fase109.md) |
 | 110 — AM | `packaging/am` (scripts de AM para x86_64 y aarch64 desde su plantilla, con `releases/latest`), probados en Ubuntu 22.04 | ✅ [fase110.md](fase110.md) |
+| 111 — Aceptación | `tests/acceptance` (acceptance.py en Python Script, run.sh con Xvfb y Openbox), trabajo `aceptacion` en 7 distribuciones; `actionForCommand` con las órdenes no grabables y 42019; manual sin macOS | ✅ [fase111.md](fase111.md) |
 
 ---
 

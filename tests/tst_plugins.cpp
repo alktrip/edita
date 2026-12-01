@@ -256,6 +256,18 @@ private slots:
         QCOMPARE(x.host(NPPM_MENUCOMMAND, 0, 42016), intptr_t{1});
         QVERIFY(x.text().starts_with("PRIMERA"));
 
+        // Fase 111: grabar una macro con IDM_MACRO_STARTRECORDINGMACRO y detenerla con
+        // IDM_MACRO_STOPRECORDINGMACRO (42019, que faltaba), y reproducirla (42021)
+        x.editor()->sci(SCI_DOCUMENTEND);
+        QCOMPARE(x.host(NPPM_MENUCOMMAND, 0, 42018), intptr_t{1});
+        x.editor()->sends(SCI_REPLACESEL, 0, "+");
+        QCOMPARE(x.host(NPPM_MENUCOMMAND, 0, 42019), intptr_t{1});
+        QVERIFY(x.w().findChild<QAction*>(QStringLiteral("actionPlayMacro"))->isEnabled());
+        QCOMPARE(x.host(NPPM_MENUCOMMAND, 0, 42021), intptr_t{1});
+        QVERIFY(x.text().ends_with("++"));
+        x.editor()->sci(SCI_UNDO);
+        x.editor()->sci(SCI_UNDO);
+
         writeFile(file("otro.txt"), "x");
         QCOMPARE(x.host(NPPM_DOOPEN, 0, reinterpret_cast<intptr_t>(file("otro.txt").toUtf8().constData())), intptr_t{1});
         QCOMPARE(x.host(NPPM_GETNBOPENFILES, 0, PRIMARY_VIEW), intptr_t{2});
