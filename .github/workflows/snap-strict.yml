@@ -1,16 +1,11 @@
 # Snap ESTRICTO de prueba (fase 112): construye packaging/snap-strict con el AppImage del release
 # continuo, lo instala en Ubuntu 24.04 (con AppArmor) y deja un informe de lo que el confinamiento
 # estricto impide, con las denegaciones reales de AppArmor. Es la evidencia para la solicitud de
-# confinamiento classic del snap «edita». No publica nada
+# confinamiento classic del snap «edita». Se lanza a mano (fase 113) y no publica nada
 name: Snap estricto (prueba)
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - packaging/snap-strict/**
-      - .github/workflows/snap-strict.yml
 
 permissions:
   contents: read

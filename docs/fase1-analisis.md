@@ -386,6 +386,7 @@ Pedidas después de terminar el MVP; cada una con el mismo método (estudiar el 
 | 110 — AM | `packaging/am` (scripts de AM para x86_64 y aarch64 desde su plantilla, con `releases/latest`), probados en Ubuntu 22.04 | ✅ [fase110.md](fase110.md) |
 | 111 — Aceptación | `tests/acceptance` (acceptance.py en Python Script, run.sh con Xvfb y Openbox), trabajo `aceptacion` en 7 distribuciones; `actionForCommand` con las órdenes no grabables y 42019; manual sin macOS | ✅ [fase111.md](fase111.md) |
 | 112 — Snap estricto | `packaging/snap-strict` (variante estricta edita-strict, probe.sh dentro del perfil de AppArmor), workflow `snap-strict.yml` en Ubuntu 24.04: la shell, git, make, gcc y clangd no existen; AppArmor deniega ~/.local/bin, ~/.gitconfig y hostfs | ✅ [fase112.md](fase112.md) |
+| 113 — Snap manual | classic rechazado por la tienda (2026-12-03); trabajo `snap` de `linux.yml` pasa a `snap.yml` (solo a mano, con el release continuo, sin subir); `snap-strict.yml` solo a mano | ✅ [fase113.md](fase113.md) |
 
 ---
 

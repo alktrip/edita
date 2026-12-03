@@ -2,8 +2,9 @@
 # misma arquitectura (dist/Edita-<versión>-<arch>.AppImage), el que la CI ya probó e instaló en
 # Fedora y Debian: Ubuntu 24.04, la base de los snaps, trae Qt 6.4 y Edita necesita 6.7 o más.
 # Classic: un editor de código ejecuta los programas del usuario (git, servidores de lenguaje,
-# la shell de la terminal), que el confinamiento estricto no deja ver. La CI lo construye con
-# «snapcraft pack --destructive-mode» en Ubuntu 24.04 (.github/workflows/linux.yml, trabajo snap)
+# la shell de la terminal), que el confinamiento estricto no deja ver. La Snap Store rechazó el
+# classic el 2026-12-03 (docs/fase109.md): no se publica. Se construye a mano con
+# «snapcraft pack --destructive-mode» en Ubuntu 24.04 (.github/workflows/snap.yml, fase 113)
 name: edita
 adopt-info: edita
 base: core24
