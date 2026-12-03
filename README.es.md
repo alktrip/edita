@@ -172,7 +172,7 @@ Cada [versión](https://github.com/alktrip/edita/releases/latest) trae un AppIma
 | **Fedora, openSUSE** y compatibles | `edita-<versión>-1.x86_64.rpm` / `.aarch64.rpm` | `sudo dnf install ./edita-*.rpm`<br>`sudo zypper install ./edita-*.rpm` |
 | **Cualquier distribución** | `Edita-<versión>-x86_64.AppImage` / `-aarch64.AppImage` | `chmod +x Edita-*.AppImage && ./Edita-*.AppImage` |
 | **Arch Linux** | [`packaging/aur/PKGBUILD`](packaging/aur/) (compila con el Qt de Arch) | `makepkg -si` en esa carpeta |
-| **Flatpak** | pronto en Flathub; mientras tanto, [`packaging/flatpak`](packaging/flatpak/) lo compila | `packaging/flatpak/build.sh` |
+| **Flatpak** | no está en Flathub; [`packaging/flatpak`](packaging/flatpak/) lo compila | `packaging/flatpak/build.sh` |
 
 **Requisitos.** En x86_64: Ubuntu 22.04 o más nuevo, Debian 12, Fedora 36 y posteriores, openSUSE Tumbleweed y, en general, cualquier distribución con glibc 2.35 o más nueva. En arm64: Ubuntu 24.04, Debian 13, Raspberry Pi OS 13 (trixie), Fedora 40 o más nuevos (glibc 2.39). Funciona con Wayland y con X11.
 

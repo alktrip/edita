@@ -10,7 +10,7 @@ This is the planned work, not a promise of dates. Priorities change with what te
   1. no serious bug has been reported for 14 days on the latest release candidate (a crash, data loss, a file saved wrong, or a feature from the [testing guide](PROBAR.md) that does not work);
   2. at least two people outside the project have gone through the [testing guide](PROBAR.md) and reported the result in an issue;
   3. CI is green on x86_64 and arm64, with the sanitizers, and the packages install on Fedora and Debian.
-- **Distribution.** The Flatpak package is ready ([packaging/flatpak](packaging/flatpak)) and will be submitted to Flathub with 1.0.
+- **Distribution.** 1.0 ships as AppImage, `.deb` and `.rpm` on GitHub Releases. The Flatpak manifest ([packaging/flatpak](packaging/flatpak)) builds Edita locally, but Edita is not submitted to Flathub for now: Flathub does not accept AI-assisted manifests or submissions, and asks for a longer development history.
 - **Brought forward from 1.1** (in rc.4): panels remember their position and size, F1 opens the manual section of the current dialog or panel, a TODO panel, a filter for Folder as Workspace, a history tab in the Git panel, and tools for CSV, JSON and YAML.
 - **Plugins on arm64.** Done: the catalog builds every plugin for arm64 too, and Edita on arm64 installs them prebuilt (from rc.4 on).
 - **Memory checks in CI.** Done: every test also runs with AddressSanitizer and UndefinedBehaviorSanitizer, and packages are not published if they fail.
@@ -37,7 +37,7 @@ Almost every Notepad++ command is in Edita. What is still missing is listed in [
 - **macOS**, once 1.0 for Linux is out.
 - **AUR package**, when AUR registration reopens (the `PKGBUILD` is ready in [packaging/aur](packaging/aur)).
 - **AM and Portable Linux Apps.** The AM install scripts are ready ([packaging/am](packaging/am)) and will be submitted with 1.0.
-- **Snap package.** The name `edita` is registered in the Snap Store and the package is ready ([snap/snapcraft.yaml](snap/snapcraft.yaml), built and installed in CI); it will be published after Flathub, once the store approves classic confinement.
+- **Snap package.** The name `edita` is registered in the Snap Store and the package is ready ([snap/snapcraft.yaml](snap/snapcraft.yaml)), but the store declined classic confinement in December 2026: it is reserved for long-established projects. It will be requested again when the store offers vetting for individual publishers.
 - More Notepad++ plugins in the [catalog](https://github.com/alktrip/edita-plugins).
 
 Ideas and requests are welcome in [Issues](https://github.com/alktrip/edita/issues/new/choose).
