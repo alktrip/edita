@@ -26,7 +26,7 @@ Estas pruebas recorren `PROBAR.md` de forma automática en el paquete instalado,
   - **Herramientas:** Git (las marcas y el panel); la terminal; CSV (alinear) y JSON (formatear sin cambiar el orden de las claves); comparar con la versión guardada.
   - **Plugins incluidos:** MarkdownViewer++ y el detector de secretos.
   - **Aspecto y ayuda:** un tema oscuro y el manual.
-- **CI** (`linux.yml`, trabajo `aceptacion`): en Ubuntu 22.04 y Arch con el AppImage, en Ubuntu 24.04, Debian 12 y Debian 13 (arm64) con el `.deb`, y en Fedora 41 y openSUSE Tumbleweed con el `.rpm`. Las capturas, el informe y el registro de Edita quedan como artefacto de cada ejecución, y el resumen, en la página de la ejecución. Por ahora no frena la publicación: si un escenario falla, se revisa antes de publicar.
+- **CI** (`linux.yml`, trabajo `aceptacion`): en Ubuntu 22.04 y Arch con el AppImage, en Ubuntu 24.04, Debian 12 y Debian 13 (arm64) con el `.deb`, y en Fedora 41 y openSUSE Tumbleweed con el `.rpm`. Las capturas, el informe y el registro de Edita quedan como artefacto de cada ejecución, y el resumen, en la página de la ejecución. Al principio no frenaba la publicación; desde la [fase 116](fase116.md), sí.
 
 ## Lo que encontraron
 

@@ -255,9 +255,9 @@ jobs:
 
   # Pruebas de aceptación (fase 111): tests/acceptance recorre PROBAR.md dentro de Edita, el
   # paquete instalado como lo instalaría un usuario de cada distribución, en una pantalla
-  # virtual con un gestor de ventanas, y guarda las capturas para revisarlas. No frena la
-  # publicación: es la red para lo que las pruebas unitarias no ven (bibliotecas, fuentes,
-  # paquetes); si un escenario falla, se revisa antes de publicar
+  # virtual con un gestor de ventanas, y guarda las capturas para revisarlas. Es la red para lo
+  # que las pruebas unitarias no ven (bibliotecas, fuentes, paquetes). Desde la fase 116 frena la
+  # publicación: es parte del criterio de la 1.0 (ROADMAP)
   aceptacion:
     needs: appimage
     strategy:
@@ -336,7 +336,7 @@ jobs:
 
   # Lo que se publica: los paquetes de las dos arquitecturas, una vez instalados bien
   publicar:
-    needs: [appimage, instalar, sanitizers]
+    needs: [appimage, instalar, sanitizers, aceptacion]
     if: github.event_name == 'push'
     runs-on: ubuntu-22.04
     # Uno a la vez por rama: dos pushes seguidos no se pisan al publicar el release continuo
