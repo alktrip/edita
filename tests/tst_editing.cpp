@@ -263,6 +263,46 @@ private slots:
         QVERIFY(!x.editor()->sci(SCI_AUTOCACTIVE));
     }
 
+    void pathCompletionWithNonAsciiNames()
+    {
+        // N++ b32f629d8 (#16828): la lista de archivos no está ordenada como compara Scintilla, y con
+        // nombres no ASCII (CJK, acentos) o con "_" la búsqueda binaria no encontraba la entrada
+        for (const char* name : {"ábaco.txt", "Zeta.txt", "_privado.txt", "日本語.txt", "ñandú.txt", "beta.txt"})
+            writeFile(file(QStringLiteral("nombres/") + QString::fromUtf8(name)), "");
+        Window x;
+        x.setPrefs([](Preferences& p) { p.autocStatus = 0; });
+        for (const char* prefix : {"日", "_p", "áb", "ñ", "Ze", "be"}) {
+            const QByteArray typed = "ver \"" + file("nombres/").toUtf8() + prefix;
+            x.setText(typed.constData());
+            x.ac()->showPathCompletion();
+            QVERIFY2(x.editor()->sci(SCI_AUTOCACTIVE), prefix);
+            QVERIFY2(x.currentItem().startsWith(file("nombres/") + QString::fromUtf8(prefix)),
+                     qPrintable(QString::fromUtf8(prefix) + QStringLiteral(" → ") + x.currentItem()));
+            x.editor()->sci(SCI_AUTOCCANCEL);
+        }
+        // El orden de la lista de palabras sigue siendo el de siempre después
+        QCOMPARE(x.editor()->sci(SCI_AUTOCGETORDER), sptr_t{SC_ORDER_PRESORTED});
+    }
+
+    void apiCompletionWithoutMatchShowsNothing()
+    {
+        // N++ d8602570e (#18134): sin ninguna palabra que empiece así, no se le pasa a Scintilla la
+        // lista entera de la API (con listas grandes, cada tecla se notaba lenta)
+        writeFile(file("b.py"), "");
+        Window x;
+        x.w().openFile(file("b.py"));
+        x.setPrefs([](Preferences& p) { p.autocStatus = 0; });
+        QVERIFY(x.ac()->hasApi());
+        x.setText("zzqxw");
+        x.editor()->sci(SCI_DOCUMENTEND);
+        QVERIFY(!x.ac()->showApiComplete());
+        QVERIFY(!x.editor()->sci(SCI_AUTOCACTIVE));
+        x.setText("isinst");
+        x.editor()->sci(SCI_DOCUMENTEND);
+        QVERIFY(x.ac()->showApiComplete());
+        QCOMPARE(x.currentItem(), QStringLiteral("isinstance"));
+    }
+
     void matchedPairsAreInsertedAndSkipped()
     {
         Window x;

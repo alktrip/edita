@@ -179,6 +179,31 @@ private slots:
     }
 
     // Cerrar todo lo que no tiene cambios
+    // N++ 907276dab (#18698): cerrar una pestaña con el clic central no le quita el foco al editor
+    void middleClickCloseKeepsEditorFocus()
+    {
+        auto w = window();
+        openFour(*w);
+        w->activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(w.get()));
+        w->goToTab(1); // b
+        w->editor()->setFocus();
+        QTRY_VERIFY(w->editor()->hasFocus());
+        DocTabBar* tabs = w->mainPane()->tabBar();
+
+        // Otra pestaña (d): se cierra y el editor de b sigue con el foco
+        QTest::mouseClick(tabs, Qt::MiddleButton, {}, tabs->tabRect(3).center());
+        QCOMPARE(names(*w), (QStringList{"a.txt", "b.txt", "c.txt"}));
+        QCoreApplication::processEvents();
+        QVERIFY2(w->editor()->hasFocus(), QApplication::focusWidget() ? QApplication::focusWidget()->metaObject()->className() : "nada");
+
+        // La pestaña activa (b): el editor del documento que queda a la vista recibe el foco
+        QTest::mouseClick(tabs, Qt::MiddleButton, {}, tabs->tabRect(1).center());
+        QCOMPARE(names(*w), (QStringList{"a.txt", "c.txt"}));
+        QCoreApplication::processEvents();
+        QVERIFY2(w->editor()->hasFocus(), QApplication::focusWidget() ? QApplication::focusWidget()->metaObject()->className() : "nada");
+    }
+
     void closeUnchanged()
     {
         auto w = window();
