@@ -35,8 +35,8 @@
       <a class="btn primary" href="#descargar">Descargar</a>
       <a class="btn" href="https://github.com/alktrip/edita">Código fuente</a>
     </div>
-    <p class="note">Software libre (GPL-3.0) · x86_64 y arm64 · AppImage, .deb y .rpm, pronto Flatpak · español e inglés</p>
-    <div class="shot"><img src="images/edita-light.png" width="2560" height="1520" alt="Edita con Carpeta como espacio de trabajo, código C++ con la ruta de navegación y el mapa del documento"></div>
+    <p class="note">Software libre (GPL-3.0) · x86_64 y arm64 · AppImage, .deb y .rpm · español e inglés</p>
+    <div class="shot"><img src="images/edita-demo.gif" width="960" height="600" alt="Edita en uso (interfaz en inglés): escribir Python, duplicar una línea con Ctrl+D, la Lista de funciones y el Mapa del documento, el tema Monokai y la terminal integrada"></div>
   </div>
 
   <section id="funciones">
@@ -121,9 +121,10 @@
       <h2>Preguntas</h2>
       <details><summary>¿Edita es Notepad++?</summary><p>No. Edita es un proyecto independiente, derivado de Notepad++ bajo la GPL v3 de GNU. No está afiliado a Don Ho ni al proyecto Notepad++, ni cuenta con su aval. Es una aplicación para Linux escrita en C++ con Qt que sigue el flujo de trabajo de Notepad++ y es compatible con sus archivos de configuración y su API de plugins. Notepad++ es una marca de su dueño.</p></details>
       <details><summary>¿Por qué no usar Notepad++ con Wine?</summary><p>Wine funciona, pero el resultado no se siente como una aplicación de Linux: las fuentes, la escala, los diálogos de archivos, Wayland y el portapapeles se comportan distinto, y los plugins que tocan el sistema a menudo fallan. Edita es nativa: usa el aspecto de tu escritorio, tus archivos y tus herramientas.</p></details>
-      <details><summary>¿Puedo traer mi configuración de Notepad++?</summary><p>Sí. Edita usa los mismos archivos (<code>config.xml</code>, <code>langs.xml</code>, <code>stylers.xml</code>, <code>shortcuts.xml</code>, temas y lenguajes definidos por el usuario) en <code>~/.config/edita/</code>.</p></details>
+      <details><summary>¿Puedo traer mi configuración de Notepad++?</summary><p>Sí. Edita usa los mismos formatos de archivo, en <code>~/.config/edita/</code>. Desde <code>%APPDATA%\Notepad++</code> en Windows: copia <code>shortcuts.xml</code> (tus atajos y macros) y los archivos de <code>autoCompletion</code> a <code>~/.config/edita/</code>; importa tus temas con <b>Configuración › Importar › Importar temas…</b> y tus lenguajes definidos por el usuario con <b>Lenguaje › Definido por el usuario › Importar…</b>.</p></details>
       <details><summary>¿Funcionarán mis plugins de Notepad++?</summary><p>Los plugins de Notepad++ son programas de Windows, así que hay que compilarlos para Linux. La capa de compatibilidad de Edita lo hace posible sin reescribirlos, y el catálogo firmado ya tiene los que compilan. Quien escribe plugins puede portar los suyos con el SDK.</p></details>
       <details><summary>¿Cómo reporto un problema?</summary><p>Ayuda › Reportar un problema abre un issue en GitHub con tu versión y tu sistema ya escritos. También puedes <a href="https://github.com/alktrip/edita/issues/new/choose">abrirlo directamente</a>.</p></details>
+      <details><summary>¿Dónde hago una pregunta o comparto una idea?</summary><p>En <a href="https://github.com/alktrip/edita/discussions">Discussions</a>. Nos interesa sobre todo la opinión de quien viene de Notepad++: cuéntanos qué extrañas.</p></details>
     </div>
   </section>
 </main>

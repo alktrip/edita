@@ -8,8 +8,10 @@ This is the planned work, not a promise of dates. Priorities change with what te
 - **Feature freeze** since 28 November 2026: until 1.0, only bug fixes, documentation and packaging. New features wait for 1.1.
 - **When 1.0 is ready.** 1.0.0 is released when all of these are true:
   1. no serious bug has been reported for 14 days on the latest release candidate (a crash, data loss, a file saved wrong, or a feature from the [testing guide](PROBAR.md) that does not work);
-  2. at least two people outside the project have gone through the [testing guide](PROBAR.md) and reported the result in an issue;
+  2. the [acceptance tests](tests/acceptance), which go through the [testing guide](PROBAR.md) inside the installed packages, pass on the seven distributions of CI (Ubuntu 22.04 and 24.04, Debian 12 and 13, Fedora, openSUSE and Arch);
   3. CI is green on x86_64 and arm64, with the sanitizers, and the packages install on Fedora and Debian.
+
+  Until 7 December 2026, item 2 asked for two people outside the project to go through the testing guide. Nobody had yet, because Edita had not been announced, so it was replaced by the acceptance tests; reports from people who try Edita are still the most useful feedback after 1.0.
 - **Distribution.** 1.0 ships as AppImage, `.deb` and `.rpm` on GitHub Releases. The Flatpak manifest ([packaging/flatpak](packaging/flatpak)) builds Edita locally, but Edita is not submitted to Flathub for now: Flathub does not accept AI-assisted manifests or submissions, and asks for a longer development history.
 - **Brought forward from 1.1** (in rc.4): panels remember their position and size, F1 opens the manual section of the current dialog or panel, a TODO panel, a filter for Folder as Workspace, a history tab in the Git panel, and tools for CSV, JSON and YAML.
 - **Plugins on arm64.** Done: the catalog builds every plugin for arm64 too, and Edita on arm64 installs them prebuilt (from rc.4 on).

@@ -387,6 +387,7 @@ Pedidas después de terminar el MVP; cada una con el mismo método (estudiar el 
 | 111 — Aceptación | `tests/acceptance` (acceptance.py en Python Script, run.sh con Xvfb y Openbox), trabajo `aceptacion` en 7 distribuciones; `actionForCommand` con las órdenes no grabables y 42019; manual sin macOS | ✅ [fase111.md](fase111.md) |
 | 112 — Snap estricto | `packaging/snap-strict` (variante estricta edita-strict, probe.sh dentro del perfil de AppArmor), workflow `snap-strict.yml` en Ubuntu 24.04: la shell, git, make, gcc y clangd no existen; AppArmor deniega ~/.local/bin, ~/.gitconfig y hostfs | ✅ [fase112.md](fase112.md) |
 | 113 — Snap manual | classic rechazado por la tienda (2026-12-03); trabajo `snap` de `linux.yml` pasa a `snap.yml` (solo a mano, con el release continuo, sin subir); `snap-strict.yml` solo a mano | ✅ [fase113.md](fase113.md) |
+| 114 — Desde Notepad++ | README y página: «¿Vienes de Notepad++?» (atajos, traer configuración, plugins, lo que falta); GIF `tools/demo` (Xvfb + Python Script + ffmpeg); Discussions; criterio 1.0 con las pruebas de aceptación | ✅ [fase114.md](fase114.md) |
 
 ---
 
