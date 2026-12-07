@@ -19,6 +19,9 @@
 
 namespace edita::snippet {
 
+// El número más alto de un tabstop; uno mayor se queda en este (antes desbordaba un int)
+constexpr int kMaxTabstop = 1000000;
+
 struct Tabstop
 {
     int index = 0;                         // 1, 2…; 0 es el final

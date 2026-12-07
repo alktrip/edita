@@ -50,7 +50,7 @@ private:
     {
         int n = 0;
         while (i < _s.size() && isDigit(_s[i]))
-            n = n * 10 + _s[i++].digitValue();
+            n = std::min(n * 10 + _s[i++].digitValue(), kMaxTabstop); // n ≤ kMaxTabstop: sin desbordar
         return n;
     }
 

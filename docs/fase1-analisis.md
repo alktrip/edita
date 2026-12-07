@@ -390,6 +390,7 @@ Pedidas después de terminar el MVP; cada una con el mismo método (estudiar el 
 | 114 — Desde Notepad++ | README y página: «¿Vienes de Notepad++?» (atajos, traer configuración, plugins, lo que falta); GIF `tools/demo` (Xvfb + Python Script + ffmpeg); Discussions; criterio 1.0 con las pruebas de aceptación | ✅ [fase114.md](fase114.md) |
 | 115 — Al día con N++ (dic.) | 12 commits hasta fa3c58a54: autocompletado de rutas con SC_ORDER_CUSTOM (CJK, acentos, `_`), autocompletado de funciones sin coincidencias no muestra lista, fcST en 20 temas; prueba de foco con clic central | ✅ [fase115.md](fase115.md) |
 | 116 — Aceptación obligatoria | `publicar` de `linux.yml` espera a `aceptacion` (7 distribuciones) | ✅ [fase116.md](fase116.md) |
+| 117 — Robustez | Fuzzing por mutación de los lectores (`tst_robustness`); desbordamiento de tabstops en snippets | ✅ [fase117.md](fase117.md) |
 
 ---
 
