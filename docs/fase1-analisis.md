@@ -392,6 +392,7 @@ Pedidas después de terminar el MVP; cada una con el mismo método (estudiar el 
 | 116 — Aceptación obligatoria | `publicar` de `linux.yml` espera a `aceptacion` (7 distribuciones) | ✅ [fase116.md](fase116.md) |
 | 117 — Robustez | Fuzzing por mutación de los lectores (`tst_robustness`); desbordamiento de tabstops en snippets | ✅ [fase117.md](fase117.md) |
 | 118 — Fuzzing nocturno | `fuzzing.yml` diario con ASan/UBSan, 20 000 variantes, issue automático | ✅ [fase118.md](fase118.md) |
+| 119 — Preparar la 1.0 | Notas y metainfo de `release/1.0.0` desde la rc 8; lista del lanzamiento | ✅ [fase119.md](fase119.md) |
 
 ---
 
