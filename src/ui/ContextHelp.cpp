@@ -19,6 +19,7 @@ const std::vector<std::pair<const char*, const char*>>& table()
         {"FindCharsDialog", "actionFindCharsInRange"},
         {"FindReplaceDialog", "actionFind"},
         {"HashDialog", "actionMd5Text"},
+        {"NppImportDialog", "actionImportFromNpp"},
         {"PluginsAdminDialog", "actionPluginsAdmin"},
         {"PreferencesDialog", "actionPreferences"},
         {"RunDialog", "actionRun"},

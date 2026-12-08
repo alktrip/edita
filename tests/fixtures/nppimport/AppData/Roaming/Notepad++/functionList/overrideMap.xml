@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<NotepadPlus>
+    <functionList>
+        <associationMap>
+            <association id="python.xml" langID="22" />
+            <association id="fixture.xml" userDefinedLangName="Fixture Lang A" />
+            <association id="fixture.xml" langID="0" />
+        </associationMap>
+    </functionList>
+</NotepadPlus>

@@ -40,6 +40,7 @@
 #include "ui/EditCommands.h"
 #include "ui/FindReplaceDialog.h"
 #include "ui/LspManager.h"
+#include "ui/NppImport.h"
 #include "ui/ManualWindow.h"
 #include "ui/WindowsDialog.h"
 #include "ui/PluginsAdminDialog.h"
@@ -267,6 +268,9 @@ public:
     // Configuración › Importar: copia los plugins (.so o paquetes .zip) y los temas; cuántos
     int importPlugins(const QStringList& files);
     int importThemes(const QStringList& files);
+    // Configuración › Importar › Importar desde Notepad++: importa, informa de lo hecho y ofrece
+    // reiniciar si hace falta (fase 120)
+    nppimport::Report importFromNpp(const nppimport::Source& source, const std::set<nppimport::Item>& items);
     // Buscar › Buscar caracteres en un rango: el siguiente (o el anterior) con código Unicode entre
     // `low` y `high`, seleccionado. false si no hay
     bool findCharInRange(char32_t low, char32_t high, bool forward, bool wrap);

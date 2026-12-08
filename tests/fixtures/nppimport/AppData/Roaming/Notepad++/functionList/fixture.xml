@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<NotepadPlus>
+    <functionList>
+        <parser displayName="Fixture" id="fixture_function" commentExpr="#.*$">
+            <function mainExpr="^def\s+\w+">
+                <functionName>
+                    <nameExpr expr="\w+$" />
+                </functionName>
+            </function>
+        </parser>
+    </functionList>
+</NotepadPlus>

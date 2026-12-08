@@ -111,6 +111,33 @@ Edita guarda su configuración en `~/.config/edita/` (o en `$XDG_CONFIG_HOME/edi
 | `snippets/` | Tus fragmentos. |
 | `backup/` | Las copias de los documentos sin guardar (modo snapshot). |
 | `plugins/` | Los plugins instalados y su configuración. |
+| `npp-import/` | Copias de los archivos que reemplazó **Importar desde Notepad++**. |
 
 Para empezar con la configuración de serie, cierra Edita y cambia el nombre de la carpeta. Para
 tener varias configuraciones independientes, arranca Edita con otro `XDG_CONFIG_HOME`.
+
+## Importar desde Notepad++
+
+{{actionImportFromNpp}} (en **Configuración › Importar**) trae tu configuración de Notepad++ a Edita
+en un solo paso. Edita la busca en Wine (`~/.wine`, `$WINEPREFIX`, `~/.local/share/wineprefixes`,
+Bottles y PlayOnLinux) y en las particiones de Windows montadas en `/media`, `/run/media` o `/mnt`.
+Si no la encuentra, copia la carpeta `%APPDATA%\Notepad++` desde Windows (escribe `%APPDATA%` en
+la barra de direcciones del Explorador) y elígela con **Elegir carpeta…**. Para un Notepad++
+portable, elige la carpeta de `notepad++.exe`.
+
+Elige qué importar:
+
+- **Atajos, macros y órdenes de Ejecutar** (`shortcuts.xml`): se añaden a los tuyos. Una macro con
+  el mismo nombre que una tuya la reemplaza. Las órdenes de Ejecutar que solo funcionan en Windows
+  (con `.exe`, `C:\` o `%VARIABLE%`) se dejan fuera, y el informe las enumera. Los atajos de los
+  plugins de Notepad++ pasan a los mismos plugins de Edita.
+- **Colores y fuentes del tema predeterminado** (`stylers.xml`) y **menú contextual del editor**
+  (`contextMenu.xml`): reemplazan a los de Edita.
+- **Temas**, **lenguajes definidos por el usuario**, **analizadores de la lista de funciones** y
+  **archivos de autocompletado**: se añaden. Los que Edita ya trae no se importan, porque Edita
+  tiene una versión más nueva.
+
+Los archivos de Edita que se reemplazan se guardan antes en `~/.config/edita/npp-import/`, en una
+carpeta con la fecha y la hora. El informe dice qué se importó, qué no y por qué. Edita ofrece
+reiniciar para usar los atajos, estilos y menús nuevos. Los temas y los lenguajes se pueden usar
+enseguida.

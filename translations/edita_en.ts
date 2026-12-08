@@ -2,6 +2,33 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en">
 <context>
+    <name>NppImport</name>
+    <message numerus="yes">
+        <location filename="../src/ui/NppImport.cpp" line="+269"/>
+        <source>%n macro(s)</source>
+        <translation>
+            <numerusform>%n macro</numerusform>
+            <numerusform>%n macros</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n Run command(s)</source>
+        <translation>
+            <numerusform>%n Run command</numerusform>
+            <numerusform>%n Run commands</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n shortcut(s)</source>
+        <translation>
+            <numerusform>%n shortcut</numerusform>
+            <numerusform>%n shortcuts</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>edita::CommandPalette</name>
     <message numerus="yes">
         <location filename="../src/ui/CommandPalette.cpp" line="+340"/>
@@ -99,7 +126,7 @@
 <context>
     <name>edita::MainWindow</name>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindow.cpp" line="+3224"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+3237"/>
         <source>Compare: %1 changed, %2 added, %3 removed lines in %n block(s)</source>
         <translation>
             <numerusform>Compare: %1 changed, %2 added, %3 removed lines in %n block</numerusform>
@@ -131,7 +158,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location line="+2296"/>
+        <location line="+2307"/>
         <source> time(s)</source>
         <translation>
             <numerusform> time</numerusform>
@@ -139,7 +166,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location line="+3659"/>
+        <location line="+3689"/>
         <source>Replace All: %Ln occurrence(s) were replaced %1</source>
         <translation>
             <numerusform>Replace All: %Ln occurrence was replaced %1</numerusform>
@@ -236,6 +263,33 @@
         <translation>
             <numerusform>…and %n more</numerusform>
             <numerusform>…and %n more</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>edita::NppImportDialog</name>
+    <message numerus="yes">
+        <location filename="../src/ui/NppImportDialog.cpp" line="+161"/>
+        <source>%n macro(s)</source>
+        <translation>
+            <numerusform>%n macro</numerusform>
+            <numerusform>%n macros</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n Run command(s)</source>
+        <translation>
+            <numerusform>%n Run command</numerusform>
+            <numerusform>%n Run commands</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n shortcut(s)</source>
+        <translation>
+            <numerusform>%n shortcut</numerusform>
+            <numerusform>%n shortcuts</numerusform>
         </translation>
     </message>
 </context>

@@ -308,6 +308,8 @@ add_library(edita_ui STATIC
     ui/SearchResultsPanel.h
     ui/ShortcutMapperDialog.cpp
     ui/ShortcutMapperDialog.h
+    ui/NppImport.cpp
+    ui/NppImportDialog.cpp
     ui/Shortcuts.cpp
     ui/Shortcuts.h
     ui/SingleInstance.cpp

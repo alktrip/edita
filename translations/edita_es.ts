@@ -67,7 +67,7 @@
 <context>
     <name>AutoCompletion</name>
     <message>
-        <location filename="../src/ui/AutoCompletion.cpp" line="+687"/>
+        <location filename="../src/ui/AutoCompletion.cpp" line="+699"/>
         <source>%1 of %2</source>
         <translation>%1 de %2</translation>
     </message>
@@ -638,6 +638,124 @@
         <location line="+0"/>
         <source>Shortcut</source>
         <translation>Atajo</translation>
+    </message>
+</context>
+<context>
+    <name>NppImport</name>
+    <message>
+        <location filename="../src/ui/NppImport.cpp" line="+81"/>
+        <location line="+58"/>
+        <source>%1: Edita already includes it, in a newer version</source>
+        <translation>%1: Edita ya lo trae, en una versión más nueva</translation>
+    </message>
+    <message>
+        <location line="-28"/>
+        <source>%1: it is not a style theme</source>
+        <translation>%1: no es un tema</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>%1: it is not a Function List parser</source>
+        <translation>%1: no es un analizador de la lista de funciones</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>%1: it is not an auto-completion file</source>
+        <translation>%1: no es un archivo de autocompletado</translation>
+    </message>
+    <message>
+        <location line="+87"/>
+        <location line="+70"/>
+        <location line="+52"/>
+        <source>%1: it cannot be read</source>
+        <translation>No se puede leer %1</translation>
+    </message>
+    <message>
+        <location line="-115"/>
+        <source>%1: Edita&apos;s file cannot be read; nothing was changed</source>
+        <translation>No se puede leer el archivo de Edita %1; no se cambió nada</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Cannot back up %1</source>
+        <translation>No se puede hacer la copia de %1</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Run command &quot;%1&quot;: it only works on Windows (%2)</source>
+        <translation>Orden de Ejecutar «%1»: solo funciona en Windows (%2)</translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <location line="+22"/>
+        <location line="+13"/>
+        <location line="+69"/>
+        <source>Cannot write %1</source>
+        <translation>No se puede escribir %1</translation>
+    </message>
+    <message numerus="yes">
+        <location line="-101"/>
+        <source>%n macro(s)</source>
+        <translation>
+            <numerusform>%n macro</numerusform>
+            <numerusform>%n macros</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n Run command(s)</source>
+        <translation>
+            <numerusform>%n orden de Ejecutar</numerusform>
+            <numerusform>%n órdenes de Ejecutar</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n shortcut(s)</source>
+        <translation>
+            <numerusform>%n atajo</numerusform>
+            <numerusform>%n atajos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+45"/>
+        <source>User defined languages: %1</source>
+        <translation>Lenguajes definidos por el usuario: %1</translation>
+    </message>
+    <message>
+        <location line="+173"/>
+        <source>Wine (%1)</source>
+        <translation>Wine (%1)</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Windows (%1)</source>
+        <translation>Windows (%1)</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Styles (stylers.xml)</source>
+        <translation>Estilos (stylers.xml)</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Context menu (contextMenu.xml)</source>
+        <translation>Menú contextual (contextMenu.xml)</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Themes: %1</source>
+        <translation>Temas: %1</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Function List parsers: %1</source>
+        <translation>Analizadores de la lista de funciones: %1</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Auto-completion files: %1</source>
+        <translation>Archivos de autocompletado: %1</translation>
     </message>
 </context>
 <context>
@@ -2569,24 +2687,24 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
 <context>
     <name>edita::MainWindow</name>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="+551"/>
-        <location line="+5450"/>
+        <location filename="../src/ui/MainWindow.cpp" line="+552"/>
+        <location line="+5473"/>
         <source>Macros</source>
         <translation>Macros</translation>
     </message>
     <message>
-        <location line="-5450"/>
-        <location line="+2611"/>
+        <location line="-5473"/>
+        <location line="+2623"/>
         <source>Could not read %1</source>
         <translation>No se pudo leer %1</translation>
     </message>
     <message>
-        <location line="-2511"/>
+        <location line="-2523"/>
         <source>Settings</source>
         <translation>Configuración</translation>
     </message>
     <message>
-        <location line="+437"/>
+        <location line="+443"/>
         <source>&amp;File</source>
         <translation>&amp;Archivo</translation>
     </message>
@@ -3017,7 +3135,7 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
         <translation>&amp;Preferencias…</translation>
     </message>
     <message>
-        <location line="+108"/>
+        <location line="+114"/>
         <source>&amp;About %1</source>
         <translation>&amp;Acerca de %1</translation>
     </message>
@@ -3250,12 +3368,12 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
         <translation>Ir al anterior estilo</translation>
     </message>
     <message>
-        <location line="-3155"/>
+        <location line="-3161"/>
         <source>&amp;Reverse Line Order</source>
         <translation>Invertir el &amp;orden</translation>
     </message>
     <message>
-        <location line="-1090"/>
+        <location line="-1096"/>
         <source>Arabic</source>
         <translation>Árabe</translation>
     </message>
@@ -3335,13 +3453,13 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
         <translation>Vietnamita</translation>
     </message>
     <message>
-        <location line="+843"/>
-        <location line="+1387"/>
+        <location line="+849"/>
+        <location line="+1393"/>
         <source>Open Folder as Workspace</source>
         <translation>Abrir carpeta como espacio de trabajo</translation>
     </message>
     <message>
-        <location line="-1329"/>
+        <location line="-1335"/>
         <source>Close &amp;Multiple Documents</source>
         <translation>Cerrar &amp;varios documentos</translation>
     </message>
@@ -3367,12 +3485,12 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+6292"/>
+        <location line="+6309"/>
         <source>All types (*)</source>
         <translation>Todos los tipos (*)</translation>
     </message>
     <message>
-        <location line="-6291"/>
+        <location line="-6308"/>
         <source>Session file (*.%1)</source>
         <translation>Archivo de sesión (*.%1)</translation>
     </message>
@@ -4116,6 +4234,11 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
     </message>
     <message>
         <location line="+2"/>
+        <source>Import from &amp;Notepad++…</source>
+        <translation>Importar desde &amp;Notepad++…</translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>Import &amp;plugin(s)…</source>
         <translation>Importar &amp;plugins…</translation>
     </message>
@@ -4339,12 +4462,12 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+5290"/>
+        <location line="+5301"/>
         <source>unknown</source>
         <translation>desconocido</translation>
     </message>
     <message>
-        <location line="-5289"/>
+        <location line="-5300"/>
         <source>Report…</source>
         <translation>Reportar…</translation>
     </message>
@@ -5026,12 +5149,12 @@ Commit anyway?</source>
         <location line="+1"/>
         <location line="+270"/>
         <location line="+20"/>
-        <location line="+1989"/>
+        <location line="+2000"/>
         <source>Reload</source>
         <translation>Recargar</translation>
     </message>
     <message>
-        <location line="-2275"/>
+        <location line="-2286"/>
         <source>Copy Full File Path</source>
         <translation>Copiar la ruta completa</translation>
     </message>
@@ -5186,7 +5309,7 @@ Do you want to save the file anyway?</source>
         <translation>No se puede ordenar numéricamente por la línea %1.</translation>
     </message>
     <message>
-        <location line="+89"/>
+        <location line="+100"/>
         <source>&amp;Macro</source>
         <translation>&amp;Macro</translation>
     </message>
@@ -5398,7 +5521,7 @@ Do you want to save the file anyway?</source>
         <translation>Ejecutar</translation>
     </message>
     <message>
-        <location line="-2404"/>
+        <location line="-2415"/>
         <source>Format Document</source>
         <translation>Dar formato al documento</translation>
     </message>
@@ -5430,7 +5553,7 @@ Do you want to save the file anyway?</source>
         <translation>Formateado con %1</translation>
     </message>
     <message>
-        <location line="+2340"/>
+        <location line="+2351"/>
         <source>Run until the end of file</source>
         <translation>Hasta el final del archivo</translation>
     </message>
@@ -5841,7 +5964,44 @@ Keep this file in editor?</source>
         <translation>Temas importados: %1</translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+18"/>
+        <source>Nothing was imported.</source>
+        <translation>No se importó nada.</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Imported:</source>
+        <translation>Importado:</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Not imported:</source>
+        <translation>No importado:</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The files that were replaced are in %1</source>
+        <translation>Los archivos que se reemplazaron están en %1</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+2"/>
+        <location line="+2"/>
+        <source>Import from Notepad++</source>
+        <translation>Importar desde Notepad++</translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>Problems:</source>
+        <translation>Problemas:</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Edita has to be restarted to use the imported shortcuts, styles and menus. Restart now?</source>
+        <translation>Hay que reiniciar Edita para usar los atajos, estilos y menús importados. ¿Reiniciar ahora?</translation>
+    </message>
+    <message>
+        <location line="+76"/>
         <source>Debug Info</source>
         <translation>Información de depuración</translation>
     </message>
@@ -6328,6 +6488,128 @@ Continue?</source>
             <numerusform>…y %n más</numerusform>
             <numerusform>…y %n más</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>edita::NppImportDialog</name>
+    <message>
+        <location filename="../src/ui/NppImportDialog.cpp" line="+38"/>
+        <source>Import from Notepad++</source>
+        <translation>Importar desde Notepad++</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Bring your Notepad++ shortcuts, macros, themes and languages to Edita. Choose where your Notepad++ settings are:</source>
+        <translation>Trae a Edita tus atajos, macros, temas y lenguajes de Notepad++. Elige dónde está tu configuración de Notepad++:</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Choose &amp;folder…</source>
+        <translation>Elegir &amp;carpeta…</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>No Notepad++ settings were found in Wine or in a Windows partition. Copy the folder %APPDATA%\Notepad++ from Windows (type %APPDATA% in the Explorer address bar) and choose it with Choose folder. For a portable Notepad++, choose the folder of notepad++.exe.</source>
+        <translation>No se encontró configuración de Notepad++ en Wine ni en una partición de Windows. Copia la carpeta %APPDATA%\Notepad++ desde Windows (escribe %APPDATA% en la barra de direcciones del Explorador) y elígela con Elegir carpeta. Para un Notepad++ portable, elige la carpeta de notepad++.exe.</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Files of Edita that are replaced are saved first in the npp-import folder of the settings. Run commands that only work on Windows are left out.</source>
+        <translation>Los archivos de Edita que se reemplazan se guardan antes en la carpeta npp-import de la configuración. Las órdenes de Ejecutar que solo funcionan en Windows se dejan fuera.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>&amp;Import</source>
+        <translation>&amp;Importar</translation>
+    </message>
+    <message>
+        <location line="+51"/>
+        <source>Notepad++ settings folder</source>
+        <translation>Carpeta de configuración de Notepad++</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>%1 does not contain Notepad++ settings (shortcuts.xml, stylers.xml, config.xml…).</source>
+        <translation>%1 no tiene configuración de Notepad++ (shortcuts.xml, stylers.xml, config.xml…).</translation>
+    </message>
+    <message>
+        <location line="+26"/>
+        <source>Shortcuts, macros and Run commands</source>
+        <translation>Atajos, macros y órdenes de Ejecutar</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+2"/>
+        <source>%n macro(s)</source>
+        <translation>
+            <numerusform>%n macro</numerusform>
+            <numerusform>%n macros</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n Run command(s)</source>
+        <translation>
+            <numerusform>%n orden de Ejecutar</numerusform>
+            <numerusform>%n órdenes de Ejecutar</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n shortcut(s)</source>
+        <translation>
+            <numerusform>%n atajo</numerusform>
+            <numerusform>%n atajos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Colors and fonts of the default theme (stylers.xml)</source>
+        <translation>Colores y fuentes del tema predeterminado (stylers.xml)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Style themes</source>
+        <translation>Temas</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Style themes: %1</source>
+        <translation>Temas: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>User defined languages</source>
+        <translation>Lenguajes definidos por el usuario</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>User defined languages: %1</source>
+        <translation>Lenguajes definidos por el usuario: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Context menu of the editor (contextMenu.xml)</source>
+        <translation>Menú contextual del editor (contextMenu.xml)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Function List parsers</source>
+        <translation>Analizadores de la lista de funciones</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Function List parsers: %1</source>
+        <translation>Analizadores de la lista de funciones: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Auto-completion files</source>
+        <translation>Archivos de autocompletado</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Auto-completion files: %1</source>
+        <translation>Archivos de autocompletado: %1</translation>
     </message>
 </context>
 <context>

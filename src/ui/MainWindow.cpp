@@ -17,6 +17,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "ui/MainWindow.h"
+#include "ui/NppImportDialog.h"
 #include "ui/AboutDialog.h"
 #include "ui/ContextHelp.h"
 #include "ui/TodoPanel.h"
@@ -1811,6 +1812,12 @@ void MainWindow::createMenus()
     settings->addSeparator();
     QMenu* import = settings->addMenu(tr("&Import"));
     import->setObjectName(QStringLiteral("menuImport"));
+    addAction(import, tr("Import from &Notepad++…"), "actionImportFromNpp", QKeySequence(), [this] {
+        NppImportDialog dialog(nppimport::detect(QDir::homePath()), this);
+        if (dialog.exec() == QDialog::Accepted && dialog.source())
+            importFromNpp(*dialog.source(), dialog.items());
+    });
+    import->addSeparator();
     addAction(import, tr("Import &plugin(s)…"), "actionImportPlugins", QKeySequence(), [this] {
         importPlugins(_prompter->openFileNames(this, QDir::homePath(), tr("Edita plugin (*.so *.zip)")));
     });
@@ -8031,6 +8038,36 @@ int MainWindow::importThemes(const QStringList& files)
     if (!imported.isEmpty())
         statusBar()->showMessage(tr("Imported themes: %1").arg(imported.join(QStringLiteral(", "))), 5000);
     return static_cast<int>(imported.size());
+}
+
+nppimport::Report MainWindow::importFromNpp(const nppimport::Source& source, const std::set<nppimport::Item>& items)
+{
+    const nppimport::Report report = nppimport::run(source, items, paths::configDir());
+    if (items.count(nppimport::Item::UserLanguages)) {
+        // Los escribió nppimport en el disco: se vuelven a leer
+        _syntax.userLanguages().load(paths::configDir());
+        userLanguagesChanged();
+    }
+    auto list = [](const QStringList& lines) {
+        QString out;
+        for (const QString& line : lines)
+            out += QStringLiteral("\n• ") + line;
+        return out;
+    };
+    QString text = report.imported.isEmpty() ? tr("Nothing was imported.") : tr("Imported:") + list(report.imported);
+    if (!report.skipped.isEmpty())
+        text += QStringLiteral("\n\n") + tr("Not imported:") + list(report.skipped);
+    if (!report.backupDir.isEmpty())
+        text += QStringLiteral("\n\n") + tr("The files that were replaced are in %1").arg(QDir::toNativeSeparators(report.backupDir));
+    if (!report.problems.isEmpty())
+        _prompter->warn(this, tr("Import from Notepad++"), text + QStringLiteral("\n\n") + tr("Problems:") + list(report.problems));
+    else
+        _prompter->inform(this, tr("Import from Notepad++"), text);
+    if (report.needsRestart
+        && _prompter->confirm(this, tr("Import from Notepad++"),
+                              tr("Edita has to be restarted to use the imported shortcuts, styles and menus. Restart now?")))
+        restartApplication();
+    return report;
 }
 
 void MainWindow::refreshBeginEndSelect(bool column)

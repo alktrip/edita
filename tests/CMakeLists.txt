@@ -42,6 +42,8 @@ edita_add_test(tst_session LIBS edita_core)
 edita_add_test(tst_lineops LIBS edita_core)
 # Fase 117: lectores con archivos dañados (fuzzing por mutación)
 edita_add_test(tst_robustness LIBS edita_ui)
+# Fase 120: importar la configuración de Notepad++
+edita_add_test(tst_nppimport LIBS edita_ui pugixml)
 
 # Sintaxis (lexers y estilos sobre Scintilla)
 edita_add_test(tst_syntax LIBS edita_syntax)

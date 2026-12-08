@@ -112,6 +112,33 @@ Edita keeps its configuration in `~/.config/edita/` (or in `$XDG_CONFIG_HOME/edi
 | `snippets/` | Your snippets. |
 | `backup/` | The copies of unsaved documents (snapshot mode). |
 | `plugins/` | Installed plugins and their configuration. |
+| `npp-import/` | Copies of the files replaced by **Import from Notepad++**. |
 
 To start with the default configuration, close Edita and rename the folder. To keep several
 independent configurations, start Edita with another `XDG_CONFIG_HOME`.
+
+## Importing from Notepad++
+
+{{actionImportFromNpp}} (in **Settings › Import**) brings your Notepad++ settings to Edita in one
+step. Edita looks for them in Wine (`~/.wine`, `$WINEPREFIX`, `~/.local/share/wineprefixes`,
+Bottles and PlayOnLinux) and in Windows partitions mounted in `/media`, `/run/media` or `/mnt`.
+If they are not found, copy the folder `%APPDATA%\Notepad++` from Windows (type `%APPDATA%` in
+the Explorer address bar) and choose it with **Choose folder…**. For a portable Notepad++,
+choose the folder of `notepad++.exe`.
+
+Choose what to import:
+
+- **Shortcuts, macros and Run commands** (`shortcuts.xml`): they are added to yours. A macro
+  with the same name as one of yours replaces it. Run commands that only work on Windows (with
+  `.exe`, `C:\` or `%VARIABLE%`) are left out, and the report lists them. The shortcuts of
+  Notepad++ plugins go to the same plugins of Edita.
+- **Colors and fonts of the default theme** (`stylers.xml`) and **context menu of the editor**
+  (`contextMenu.xml`): they replace Edita's.
+- **Style themes**, **user defined languages**, **Function List parsers** and
+  **auto-completion files**: they are added. The ones Edita already includes are not imported,
+  because Edita has a newer version.
+
+The files of Edita that are replaced are saved first in `~/.config/edita/npp-import/`, in a folder
+with the date and time. The report says what was imported and what was not, and why. Edita
+offers to restart to use the new shortcuts, styles and menus. The themes and the languages can
+be used right away.

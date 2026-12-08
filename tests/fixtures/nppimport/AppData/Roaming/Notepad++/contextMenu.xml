@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<NotepadPlus>
+    <ScintillaContextMenu>
+        <Item MenuEntryName="Edit" MenuItemName="Cut" />
+        <Item MenuEntryName="Edit" MenuItemName="Copy" />
+        <Item id="0" />
+        <Item MenuEntryName="Edit" MenuItemName="Select all" ItemNameAs="Fixture select all" />
+    </ScintillaContextMenu>
+</NotepadPlus>

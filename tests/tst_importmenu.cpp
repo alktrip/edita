@@ -13,8 +13,10 @@
 #include "syntax/SyntaxManager.h"
 #include "ui/EditorView.h"
 #include "ui/MainWindow.h"
+#include "ui/NppImportDialog.h"
 
 #include <QAction>
+#include <QCheckBox>
 #include <QApplication>
 #include <QContextMenuEvent>
 #include <QDir>
@@ -230,7 +232,7 @@ private slots:
         auto w = window();
         auto* import = w->findChild<QMenu*>(QStringLiteral("menuImport"));
         QVERIFY(import);
-        QCOMPARE(contents(import), (QStringList{"actionImportPlugins", "actionImportThemes"}));
+        QCOMPARE(contents(import), (QStringList{"actionImportFromNpp", "-", "actionImportPlugins", "actionImportThemes"}));
         QVERIFY(w->findChild<QAction*>(QStringLiteral("actionEditMacros")));
         // Editar el menú contextual: avisa y abre contextMenu.xml
         w->findChild<QAction*>(QStringLiteral("actionEditContextMenu"))->trigger();
@@ -238,6 +240,48 @@ private slots:
         const Buffer* buf = w->documents().buffer(w->currentBuffer());
         QVERIFY(buf);
         QCOMPARE(buf->filePath(), w->contextMenuPath());
+    }
+
+    // Fase 120: Configuración › Importar › Importar desde Notepad++
+    void importFromNotepadPlusPlus()
+    {
+        auto w = window();
+        auto* import = w->findChild<QMenu*>(QStringLiteral("menuImport"));
+        QVERIFY(import);
+        QCOMPARE(contents(import).value(0), QStringLiteral("actionImportFromNpp"));
+
+        // El diálogo: sin nada encontrado, Importar desactivado; con la carpeta, lo que hay
+        const QString roaming = QStringLiteral(EDITA_FIXTURES_DIR "/nppimport/AppData/Roaming/Notepad++");
+        NppImportDialog dialog({}, w.get());
+        QCOMPARE(dialog.sourceCount(), 0);
+        QVERIFY(!dialog.source());
+        QVERIFY(dialog.items().empty());
+        QVERIFY(!dialog.setFolder(_tmp.path()));
+        QVERIFY(dialog.setFolder(roaming));
+        QVERIFY(dialog.source());
+        QVERIFY(dialog.checkBox(nppimport::Item::Shortcuts)->isChecked());
+        QVERIFY(dialog.checkBox(nppimport::Item::Shortcuts)->text().contains(QLatin1String("2")));
+        QVERIFY(dialog.checkBox(nppimport::Item::Themes)->text().contains(QLatin1String("My Fixture Theme")));
+        QVERIFY(!dialog.checkBox(nppimport::Item::AutoCompletion)->isEnabled()); // sin la carpeta del programa
+        dialog.checkBox(nppimport::Item::Styles)->setChecked(false);
+        dialog.checkBox(nppimport::Item::ContextMenu)->setChecked(false);
+        QCOMPARE(dialog.items(), (std::set<nppimport::Item>{nppimport::Item::Shortcuts, nppimport::Item::Themes,
+                                                             nppimport::Item::UserLanguages, nppimport::Item::FunctionList}));
+        QVERIFY(dialog.setFolder(roaming)); // la misma: no se repite
+        QCOMPARE(dialog.sourceCount(), 1);
+
+        // Importar: el informe y la pregunta de reiniciar (que aquí se rechaza)
+        _prompter->confirmations.enqueue(false);
+        const nppimport::Report report = w->importFromNpp(*dialog.source(), dialog.items());
+        QVERIFY(report.problems.isEmpty());
+        QCOMPARE(_prompter->informations.size(), 1);
+        QVERIFY(_prompter->informations.front().contains(QLatin1String("2 macro")));
+        QVERIFY(_prompter->informations.front().contains(QLatin1String("Open in Explorer")));
+        QVERIFY(_prompter->asked.contains(QStringLiteral("confirm:Import from Notepad++")));
+        // Los lenguajes ya se pueden usar, sin reiniciar
+        QVERIFY(w->syntax().userLanguages().find(QStringLiteral("Fixture Lang A")));
+        QVERIFY(QFile::exists(QDir(paths::configDir()).filePath(QStringLiteral("themes/My Fixture Theme.xml"))));
+        QVERIFY(!QFile::exists(QDir(paths::configDir()).filePath(QStringLiteral("contextMenu.xml.importing"))));
     }
 };
 

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<NotepadPlus>
+    <AutoComplete language="Fixture">
+        <Environment ignoreCase="no" startFunc="(" stopFunc=")" paramSeparator="," terminal=";" />
+        <KeyWord name="fixture_call" func="yes">
+            <Overload retVal="void"><Param name="x" /></Overload>
+        </KeyWord>
+    </AutoComplete>
+</NotepadPlus>
