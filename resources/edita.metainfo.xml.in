@@ -131,11 +131,11 @@
   </requires>
 
   <releases>
-    <release version="1.0.0" date="2026-11-28" type="stable">
+    <release version="1.0.0" date="2026-12-14" type="stable">
       <url type="details">https://github.com/alktrip/edita/releases/tag/v1.0.0</url>
       <description>
-        <p>The first stable release. Since 1.0.0-rc.7: word wrap per document, the Bash Function List with quoted here-documents, an icon for monitored documents, and AppStream metadata for the Linux software stores.</p>
-        <p xml:lang="es">La primera versión estable. Desde la 1.0.0-rc.7: ajuste de línea por documento, la lista de funciones de Bash con here-documents entre comillas, un icono para los documentos en seguimiento y los metadatos de AppStream para las tiendas de Linux.</p>
+        <p>The first stable release. Since 1.0.0-rc.8, only fixes: rainbow brackets follow the theme, path completion with non-ASCII names, faster function completion, Structured Text colors in every theme, and a snippet overflow.</p>
+        <p xml:lang="es">La primera versión estable. Desde la 1.0.0-rc.8, solo correcciones: los paréntesis por colores siguen al tema, el autocompletado de rutas con nombres no ASCII, el autocompletado de funciones más rápido, los colores de Structured Text en todos los temas y un desbordamiento en los snippets.</p>
       </description>
     </release>
     <release version="1.0.0~rc.8" date="2026-11-28" type="development">
