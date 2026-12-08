@@ -171,21 +171,63 @@ class TestRobustness : public QObject
         for (int i = 0; i < iterations(); ++i) {
             const QByteArray data = mutator.mutate(seed);
             QVERIFY(writeAll(path, data));
+            markCurrent(fileName, data);
             read(path, data);
             if (QTest::currentTestFailed()) {
-                writeAll(_tmp.filePath(fileName + QStringLiteral(".failed")), data);
+                saveFailure(fileName, data);
                 qWarning("%s: variante %d", what, i);
                 return;
             }
         }
+        clearCurrent(fileName);
     }
 
     void fuzzText(const char* what, const QByteArray& seed, const std::function<void(const QByteArray&)>& read)
     {
         Mutator mutator(baseSeed() ^ static_cast<std::uint32_t>(qHash(QByteArray(what))));
         read(seed);
-        for (int i = 0; i < iterations(); ++i)
-            read(mutator.mutate(seed));
+        for (int i = 0; i < iterations(); ++i) {
+            const QByteArray data = mutator.mutate(seed);
+            markCurrent(QString::fromLatin1(what), data);
+            read(data);
+            if (QTest::currentTestFailed()) {
+                saveFailure(QString::fromLatin1(what), data);
+                qWarning("%s: variante %d", what, i);
+                return;
+            }
+        }
+        clearCurrent(QString::fromLatin1(what));
+    }
+
+    // Con EDITA_FUZZ_OUTPUT, la variante que se está probando queda en <nombre>.current antes de
+    // leerla: si un sanitizer detiene el proceso, ese archivo es el culpable
+    static QString currentFile(const QString& name)
+    {
+        const QString out = qEnvironmentVariable("EDITA_FUZZ_OUTPUT");
+        if (out.isEmpty() || !QDir().mkpath(out))
+            return {};
+        return QDir(out).filePath(name + QStringLiteral(".current"));
+    }
+    static void markCurrent(const QString& name, const QByteArray& data)
+    {
+        if (const QString file = currentFile(name); !file.isEmpty())
+            writeAll(file, data);
+    }
+    static void clearCurrent(const QString& name)
+    {
+        if (const QString file = currentFile(name); !file.isEmpty())
+            QFile::remove(file);
+    }
+
+    // La variante que hizo fallar a un lector: junto a la prueba y, si EDITA_FUZZ_OUTPUT nombra una
+    // carpeta (el fuzzing nocturno de la CI), también ahí, para adjuntarla al issue
+    void saveFailure(const QString& name, const QByteArray& data)
+    {
+        const QString file = name + QStringLiteral(".failed");
+        writeAll(_tmp.filePath(file), data);
+        const QString out = qEnvironmentVariable("EDITA_FUZZ_OUTPUT");
+        if (!out.isEmpty() && QDir().mkpath(out))
+            writeAll(QDir(out).filePath(file), data);
     }
 
     static QByteArray source(const char* relative) { return readAll(QStringLiteral(EDITA_SOURCE_DIR "/") + QLatin1String(relative)); }

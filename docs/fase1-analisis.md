@@ -391,6 +391,7 @@ Pedidas después de terminar el MVP; cada una con el mismo método (estudiar el 
 | 115 — Al día con N++ (dic.) | 12 commits hasta fa3c58a54: autocompletado de rutas con SC_ORDER_CUSTOM (CJK, acentos, `_`), autocompletado de funciones sin coincidencias no muestra lista, fcST en 20 temas; prueba de foco con clic central | ✅ [fase115.md](fase115.md) |
 | 116 — Aceptación obligatoria | `publicar` de `linux.yml` espera a `aceptacion` (7 distribuciones) | ✅ [fase116.md](fase116.md) |
 | 117 — Robustez | Fuzzing por mutación de los lectores (`tst_robustness`); desbordamiento de tabstops en snippets | ✅ [fase117.md](fase117.md) |
+| 118 — Fuzzing nocturno | `fuzzing.yml` diario con ASan/UBSan, 20 000 variantes, issue automático | ✅ [fase118.md](fase118.md) |
 
 ---
 
