@@ -384,6 +384,16 @@ Pedidas después de terminar el MVP; cada una con el mismo método (estudiar el 
 | 108 — Marca y confianza | No afiliación (README, Acerca de, AppStream, web), eslogan y alcance, README.es.md rehecho, comparación ampliada, congelación y criterio de la 1.0, `test-report.yml`, sección de IA en CONTRIBUTING, `SECURITY.md` | ✅ [fase108.md](fase108.md) |
 | 109 — Snap | `snap/snapcraft.yaml` (core24, classic, envuelve el AppImage), `sandbox::isSnap`/`isStorePackage`/`updateCheckEnabled`, trabajo `snap` en la CI de Linux | ✅ [fase109.md](fase109.md) |
 | 110 — AM | `packaging/am` (scripts de AM para x86_64 y aarch64 desde su plantilla, con `releases/latest`), probados en Ubuntu 22.04 | ✅ [fase110.md](fase110.md) |
+| 111 — Aceptación | `tests/acceptance` (acceptance.py en Python Script, run.sh con Xvfb y Openbox), trabajo `aceptacion` en 7 distribuciones; `actionForCommand` con las órdenes no grabables y 42019; manual sin macOS | ✅ [fase111.md](fase111.md) |
+| 112 — Snap estricto | `packaging/snap-strict` (variante estricta edita-strict, probe.sh dentro del perfil de AppArmor), workflow `snap-strict.yml` en Ubuntu 24.04: la shell, git, make, gcc y clangd no existen; AppArmor deniega ~/.local/bin, ~/.gitconfig y hostfs | ✅ [fase112.md](fase112.md) |
+| 113 — Snap manual | classic rechazado por la tienda (2026-12-03); trabajo `snap` de `linux.yml` pasa a `snap.yml` (solo a mano, con el release continuo, sin subir); `snap-strict.yml` solo a mano | ✅ [fase113.md](fase113.md) |
+| 114 — Desde Notepad++ | README y página: «¿Vienes de Notepad++?» (atajos, traer configuración, plugins, lo que falta); GIF `tools/demo` (Xvfb + Python Script + ffmpeg); Discussions; criterio 1.0 con las pruebas de aceptación | ✅ [fase114.md](fase114.md) |
+| 115 — Al día con N++ (dic.) | 12 commits hasta fa3c58a54: autocompletado de rutas con SC_ORDER_CUSTOM (CJK, acentos, `_`), autocompletado de funciones sin coincidencias no muestra lista, fcST en 20 temas; prueba de foco con clic central | ✅ [fase115.md](fase115.md) |
+| 116 — Aceptación obligatoria | `publicar` de `linux.yml` espera a `aceptacion` (7 distribuciones) | ✅ [fase116.md](fase116.md) |
+| 117 — Robustez | Fuzzing por mutación de los lectores (`tst_robustness`); desbordamiento de tabstops en snippets | ✅ [fase117.md](fase117.md) |
+| 118 — Fuzzing nocturno | `fuzzing.yml` diario con ASan/UBSan, 20 000 variantes, issue automático | ✅ [fase118.md](fase118.md) |
+| 119 — Preparar la 1.0 | Notas y metainfo de `release/1.0.0` desde la rc 8; lista del lanzamiento | ✅ [fase119.md](fase119.md) |
+| 122 — libexpat con Python | El paquete lleva el libexpat que necesita su libpython (Debian 12, Fedora 41) | ✅ [fase122.md](fase122.md) |
 
 ---
 

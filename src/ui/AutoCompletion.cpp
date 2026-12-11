@@ -278,6 +278,14 @@ bool AutoCompletion::showAutoComplete(Type type, bool autoInsert)
     if (type == Type::Func) {
         if (len >= _keywordMaxLen)
             return false;
+        // Como N++ (d8602570e, #18134): si ninguna palabra empieza así, no se le pasa a Scintilla la
+        // lista entera, que con API grandes hacía lenta cada tecla
+        const std::string begin = text(startPos, curPos);
+        const bool any = std::any_of(_keywordArray.begin(), _keywordArray.end(), [&](const std::string& keyword) {
+            return startsWith(keyword, begin, _api.ignoreCase);
+        });
+        if (!any)
+            return false;
         showList(curPos - startPos, _keywords);
         return true;
     }
@@ -462,7 +470,11 @@ void AutoCompletion::showPathCompletion()
     _view.sci(SCI_AUTOCSETSEPARATOR, '\n');
     _view.sci(SCI_AUTOCSETIGNORECASE, 1);
     _view.sci(SCI_AUTOCSETCASEINSENSITIVEBEHAVIOUR, SC_CASEINSENSITIVEBEHAVIOUR_IGNORECASE);
+    // Como N++ (b32f629d8, #16828): la lista va en el orden de QDir, no en el que compara Scintilla
+    // byte a byte; con nombres no ASCII o con "_" la búsqueda binaria no encontraba la entrada
+    _view.sci(SCI_AUTOCSETORDER, SC_ORDER_CUSTOM);
     _view.sends(SCI_AUTOCSHOW, rawPath.size(), entries.c_str());
+    _view.sci(SCI_AUTOCSETORDER, SC_ORDER_PRESORTED);
 }
 
 void AutoCompletion::update(int ch)

@@ -7,10 +7,6 @@ necesitan FUSE 2: si tu sistema solo tiene FUSE 3, instala el paquete `libfuse2`
 ejecuta `./Edita-*.AppImage --appimage-extract-and-run`. Al ejecutarlo desde una terminal se ve el
 motivo cuando falla.
 
-**macOS dice que no se puede abrir la aplicación.** Edita no está notarizada por Apple. Ábrela con
-clic derecho › Abrir, o permítela en Ajustes del Sistema › Privacidad y seguridad › Abrir
-igualmente (ver [Instalación](01-introduction.md#instalacion)).
-
 **Los archivos se abren en la ventana que ya está abierta, y quería otra.** Edita funciona como una
 sola instancia. Usa `--multiInst`, o elige **Abrir siempre una ventana nueva** en **Instancias**
 (página General de {{actionPreferences}}).

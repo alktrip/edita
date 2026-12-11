@@ -1,6 +1,6 @@
 # Introducción
 
-Edita es un editor de texto y de código fuente para Linux y macOS, inspirado en Notepad++. Usa el
+Edita es un editor de texto y de código fuente para Linux, inspirado en Notepad++. Usa el
 mismo motor de edición que Notepad++ (Scintilla y Lexilla, con expresiones regulares de Boost) y
 una interfaz nativa en Qt 6. Lee los formatos de configuración de Notepad++ (`langs.xml`,
 `stylers.xml`, temas, `shortcuts.xml`, lenguajes definidos por el usuario, archivos de
@@ -42,13 +42,7 @@ el archivo `README.md` del proyecto explica los pasos y los paquetes necesarios.
 
 ### macOS
 
-Descarga `Edita-<versión>-macos-universal.dmg` (funciona en Mac con Apple Silicon y con Intel),
-ábrelo y arrastra **Edita** a la carpeta Aplicaciones. La aplicación no está notarizada por
-Apple, así que la primera vez hay que abrirla con clic derecho › **Abrir**, o permitirla en
-Ajustes del Sistema › Privacidad y seguridad › **Abrir igualmente**.
-
-En macOS, los atajos que en Linux usan Ctrl usan la tecla Comando (⌘). Este manual muestra
-siempre los atajos del sistema en el que estás.
+Todavía no hay versión para macOS: está prevista después de Edita 1.0 para Linux.
 
 ## Iniciar Edita
 

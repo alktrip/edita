@@ -1,0 +1,78 @@
+# El snap de Edita (fases 109 y 113). La Snap Store rechazó el confinamiento classic el
+# 2026-12-03 (lo reserva a proyectos maduros y conocidos; véase docs/fase109.md), así que el snap
+# ya no va en la CI de cada push ni se sube a la tienda: se construye y se prueba a mano, con el
+# AppImage y el .deb del release continuo, para tenerlo listo el día que se pueda publicar.
+# Para reactivar la subida, véase «Reactivar» en docs/fase109.md
+name: Snap (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  snap:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arch: x86_64, deb: amd64, runner: ubuntu-24.04}
+          - {arch: aarch64, deb: arm64, runner: ubuntu-24.04-arm}
+    name: snap (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: AppImage y .deb del release continuo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir dist
+          gh release download continuous -R "$GITHUB_REPOSITORY" -D dist \
+            -p "Edita-*-${{ matrix.arch }}.AppImage" -p "edita_*_${{ matrix.deb }}.deb"
+          ls -l dist
+
+      - name: Construir
+        run: |
+          # Un snap classic usa las bibliotecas gráficas del sistema (EGL, OpenGL, X11, fontconfig),
+          # como el AppImage. Este equipo no tiene escritorio: se instalan las que el .deb declara,
+          # las que tiene cualquier escritorio
+          deps=$(dpkg-deb -f dist/*.deb Depends | sed -e 's/([^)]*)//g' -e 's/|[^,]*//g' -e 's/,/ /g')
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends $deps
+          rm -f dist/*.deb dist/*.rpm
+          # La Snap Store a veces no responde unos minutos: se reintenta antes de dar el trabajo por perdido
+          for i in 1 2 3 4 5; do
+            sudo snap install snapcraft --classic && break
+            [ "$i" = 5 ] && exit 1
+            echo "::warning::la Snap Store no respondió (intento $i de 5); nuevo intento en $((i * 60)) s"
+            sleep $((i * 60))
+          done
+          # Ubuntu 24.04 es la base del snap (core24): se construye en el propio equipo
+          sudo snapcraft pack --destructive-mode
+          ls -l ./*.snap
+
+      - name: Instalar y arrancar
+        run: |
+          # Instalar el snap descarga core24 de la Snap Store: mismos reintentos que en la construcción
+          for i in 1 2 3 4 5; do
+            sudo snap install --dangerous --classic ./edita_*.snap && break
+            [ "$i" = 5 ] && exit 1
+            echo "::warning::la Snap Store no respondió (intento $i de 5); nuevo intento en $((i * 60)) s"
+            sleep $((i * 60))
+          done
+          out=$(QT_QPA_PLATFORM=offscreen /snap/bin/edita --version)
+          echo "$out"
+          [[ $out == edita* ]]
+          test -f /var/lib/snapd/desktop/applications/edita_edita.desktop
+          # Lo que la Snap Store rechaza de entrada: enlaces que salen del snap
+          ext=$(find /snap/edita/current/ -type l -lname '/*' | head -5)
+          if [ -n "$ext" ]; then echo "Enlaces fuera del snap: $ext"; exit 1; fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Edita-snap-${{ matrix.arch }}
+          path: ./*.snap
+          if-no-files-found: error

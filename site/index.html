@@ -35,8 +35,8 @@
       <a class="btn primary" href="#download">Download</a>
       <a class="btn" href="https://github.com/alktrip/edita">Source code</a>
     </div>
-    <p class="note">Free software (GPL-3.0) · x86_64 and arm64 · AppImage, .deb and .rpm, Flatpak soon · English and Spanish</p>
-    <div class="shot"><img src="images/edita-light.png" width="2560" height="1520" alt="Edita with Folder as Workspace, C++ code with breadcrumbs and the Document Map"></div>
+    <p class="note">Free software (GPL-3.0) · x86_64 and arm64 · AppImage, .deb and .rpm · English and Spanish</p>
+    <div class="shot"><img src="images/edita-demo.gif" width="960" height="600" alt="Edita in action: writing Python, duplicating a line with Ctrl+D, the Function List and Document Map, the Monokai theme and the integrated terminal"></div>
   </div>
 
   <section id="features">
@@ -108,7 +108,7 @@
         <tr><td>Debian, Ubuntu, Linux Mint</td><td><code>.deb</code></td><td><code>sudo apt install ./edita_*.deb</code></td></tr>
         <tr><td>Fedora, openSUSE</td><td><code>.rpm</code></td><td><code>sudo dnf install ./edita-*.rpm</code></td></tr>
         <tr><td>Any distribution</td><td><code>.AppImage</code></td><td><code>chmod +x Edita-*.AppImage</code>, then open it</td></tr>
-        <tr><td>Flatpak</td><td>Flathub</td><td>Coming soon to Flathub</td></tr>
+        <tr><td>Flatpak</td><td>Manifest</td><td><code>packaging/flatpak/build.sh</code> in <a href="https://github.com/alktrip/edita/tree/main/packaging/flatpak">packaging/flatpak</a></td></tr>
         <tr><td>Arch Linux</td><td><code>PKGBUILD</code></td><td><code>makepkg -si</code> in <a href="https://github.com/alktrip/edita/tree/main/packaging/aur">packaging/aur</a></td></tr>
       </table>
       </div>
@@ -121,9 +121,10 @@
       <h2>Questions</h2>
       <details><summary>Is Edita Notepad++?</summary><p>No. Edita is an independent project, derived from Notepad++ under the GNU GPL v3. It is not affiliated with or endorsed by Don Ho or the Notepad++ project. It is a Linux application written in C++ with Qt that follows the Notepad++ workflow and is compatible with its configuration files and its plugin API. Notepad++ is a trademark of its owner.</p></details>
       <details><summary>Why not run Notepad++ with Wine?</summary><p>Wine works, but the result does not feel like a Linux application: fonts, scaling, file dialogs, Wayland and the clipboard behave differently, and plugins that touch the system often fail. Edita is native: it uses your desktop's look, your files and your tools.</p></details>
-      <details><summary>Can I bring my Notepad++ settings?</summary><p>Yes. Edita uses the same files (<code>config.xml</code>, <code>langs.xml</code>, <code>stylers.xml</code>, <code>shortcuts.xml</code>, themes and user defined languages) in <code>~/.config/edita/</code>.</p></details>
+      <details><summary>Can I bring my Notepad++ settings?</summary><p>Yes. Edita uses the same file formats, in <code>~/.config/edita/</code>. From <code>%APPDATA%\Notepad++</code> on Windows: copy <code>shortcuts.xml</code> (your shortcuts and macros) and the <code>autoCompletion</code> files to <code>~/.config/edita/</code>; import your themes with <b>Settings › Import › Import style theme(s)…</b> and your user defined languages with <b>Language › User Defined Language › Import…</b>.</p></details>
       <details><summary>Will it run my Notepad++ plugins?</summary><p>Notepad++ plugins are Windows programs, so they have to be compiled for Linux. Edita's compatibility layer makes that possible without rewriting them, and the signed catalog already has the ones that build. Plugin authors can port theirs with the SDK.</p></details>
       <details><summary>How do I report a problem?</summary><p>Help › Report a Problem opens a GitHub issue with your version and system filled in. You can also <a href="https://github.com/alktrip/edita/issues/new/choose">open one directly</a>.</p></details>
+      <details><summary>Where can I ask a question or share an idea?</summary><p>In <a href="https://github.com/alktrip/edita/discussions">Discussions</a>. Feedback from people coming from Notepad++ is especially welcome: tell us what you miss.</p></details>
     </div>
   </section>
 </main>

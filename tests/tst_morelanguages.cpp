@@ -20,6 +20,7 @@
 #include <QDir>
 #include <QFile>
 #include <QRegularExpression>
+#include <QSet>
 #include "core/Paths.h"
 #include <QTemporaryDir>
 #include <QTest>
@@ -248,6 +249,37 @@ private slots:
         auto w = window();
         QCOMPARE(w->syntax().detect(_tmp.filePath("x.dpk"), {}), LangType::Pascal);
         QVERIFY(readFile(_tmp.filePath("config/edita/langs.xml")).contains(QStringLiteral("modelDate=\"%1\"").arg(modelDate).toUtf8()));
+    }
+
+    // Fase 115: cada tema incluido tiene todos los lenguajes del modelo (N++ 6a5127c0a añadió
+    // Structured Text a sus temas); sin ellos, ese lenguaje se ve con los colores del tema claro
+    void bundledThemesHaveEveryLexerOfTheModel()
+    {
+        const QRegularExpression lexer(QStringLiteral("<LexerType name=\"([^\"]+)\""));
+        auto lexersOf = [&](const QString& path) {
+            QSet<QString> names;
+            QFile f(path);
+            if (!f.open(QIODevice::ReadOnly))
+                return names;
+            const QString xml = QString::fromUtf8(f.readAll());
+            for (auto it = lexer.globalMatch(xml); it.hasNext();)
+                names.insert(it.next().captured(1));
+            return names;
+        };
+        const QSet<QString> model = lexersOf(QStringLiteral(EDITA_SOURCE_DIR "/data/stylers.model.xml"));
+        QVERIFY(model.contains(QStringLiteral("fcST")));
+        const QDir themes(QStringLiteral(EDITA_SOURCE_DIR "/data/themes"));
+        const QStringList files = themes.entryList({QStringLiteral("*.xml")}, QDir::Files);
+        QVERIFY(files.size() >= 30);
+        QStringList missing;
+        for (const QString& name : files) {
+            const QSet<QString> have = lexersOf(themes.filePath(name));
+            for (const QString& l : model)
+                if (!have.contains(l))
+                    missing << name + QStringLiteral(": ") + l;
+        }
+        missing.sort();
+        QVERIFY2(missing.isEmpty(), qPrintable(missing.join(QLatin1Char('\n'))));
     }
 
     // Fase 102: el estilo de los literales de usuario de C++ (USERLITERAL, 25), nuevo en N++, y

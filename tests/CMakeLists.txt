@@ -40,6 +40,8 @@ edita_add_test(tst_paths LIBS edita_core)
 edita_add_test(tst_catalog LIBS edita_core)
 edita_add_test(tst_session LIBS edita_core)
 edita_add_test(tst_lineops LIBS edita_core)
+# Fase 117: lectores con archivos dañados (fuzzing por mutación)
+edita_add_test(tst_robustness LIBS edita_ui)
 
 # Sintaxis (lexers y estilos sobre Scintilla)
 edita_add_test(tst_syntax LIBS edita_syntax)

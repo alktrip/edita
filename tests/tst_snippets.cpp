@@ -98,6 +98,19 @@ private slots:
         QCOMPARE(defs[2].prefix, QStringLiteral("b"));
     }
 
+    // Fase 117 (encontrado con tst_robustness y UBSan): un número enorme en un tabstop
+    // desbordaba un int. Se queda en el tope y el snippet sigue funcionando
+    void hugeTabstopNumbers()
+    {
+        const snippet::Parsed parsed = snippet::parse(QStringLiteral("a${99999999999999:b}c $1 $99999999999"));
+        // Los dos números enormes quedan en el mismo tope: el segundo refleja el texto del primero
+        QCOMPARE(parsed.text, QStringLiteral("abc  b"));
+        QVERIFY(!parsed.tabstops.empty());
+        for (const snippet::Tabstop& stop : parsed.tabstops)
+            QVERIFY(stop.index >= 0 && stop.index <= snippet::kMaxTabstop);
+        QCOMPARE(parsed.tabstops.back().index, 0);
+    }
+
     void tabExpandsAndNavigates()
     {
         writeFile(_tmp.filePath("a.cpp"), "int f()\n{\n\t\n}\n"); // (con tabuladores, los de Edita de serie)

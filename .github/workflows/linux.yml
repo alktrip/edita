@@ -41,7 +41,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Paquetes
         run: |
@@ -81,7 +81,7 @@ jobs:
 
       - name: Resultados de las pruebas
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tests-linux-${{ matrix.arch }}
           path: build/Testing/Temporary/LastTest.log
@@ -96,7 +96,7 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Paquetes
         run: |
@@ -136,7 +136,7 @@ jobs:
 
       - name: Resultados de las pruebas
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tests-linux-sanitizers
           path: build/Testing/Temporary/LastTest.log
@@ -160,14 +160,14 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Paquetes
         run: |
           .github/scripts/apt-mirror.sh
           sudo apt-get update
           # dpkg-dev: dpkg-shlibdeps calcula las dependencias del paquete .deb; rpm: rpmbuild
-          sudo apt-get install -y --no-install-recommends ninja-build pkg-config g++-12 file dpkg-dev rpm libhunspell-dev \
+          sudo apt-get install -y --no-install-recommends ninja-build pkg-config g++-12 file dpkg-dev rpm patchelf libhunspell-dev \
             libzip-dev zlib1g-dev libssl-dev python3-dev libgl-dev libegl-dev libxkbcommon-dev libxkbcommon-x11-0 \
             libfontconfig1-dev libfreetype-dev libxcb-cursor0 libxcb-icccm4 libxcb-image0 \
             libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 \
@@ -205,7 +205,7 @@ jobs:
           [[ $out == edita* ]]
 
       - name: Subir los paquetes
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Edita-linux-${{ matrix.arch }}
           path: |
@@ -232,7 +232,7 @@ jobs:
     container: ${{ matrix.system }}
     timeout-minutes: 30
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: Edita-linux-${{ matrix.arch }}
           path: dist
@@ -253,71 +253,90 @@ jobs:
           case $out in edita*) ;; *) exit 1 ;; esac
           test -f /usr/share/applications/edita.desktop
 
-  # El snap de la Snap Store (fase 109): envuelve el AppImage de esta misma ejecución, se instala
-  # como lo haría un usuario y arranca. Con una etiqueta v* y la credencial de la tienda
-  # (secreto SNAPCRAFT_STORE_CREDENTIALS, de «snapcraft export-login»), se sube: una versión de
-  # prueba al canal beta, una estable al stable. Sin la credencial, solo se construye y se prueba
-  snap:
+  # Pruebas de aceptación (fase 111): tests/acceptance recorre PROBAR.md dentro de Edita, el
+  # paquete instalado como lo instalaría un usuario de cada distribución, en una pantalla
+  # virtual con un gestor de ventanas, y guarda las capturas para revisarlas. Es la red para lo
+  # que las pruebas unitarias no ven (bibliotecas, fuentes, paquetes). Desde la fase 116 frena la
+  # publicación: es parte del criterio de la 1.0 (ROADMAP)
+  aceptacion:
     needs: appimage
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {arch: x86_64, runner: ubuntu-24.04}
-          - {arch: aarch64, runner: ubuntu-24.04-arm}
-    name: snap (${{ matrix.arch }})
+          - {arch: x86_64, runner: ubuntu-24.04, system: 'ubuntu:22.04', package: appimage}
+          - {arch: x86_64, runner: ubuntu-24.04, system: 'ubuntu:24.04', package: deb}
+          - {arch: x86_64, runner: ubuntu-24.04, system: 'debian:12', package: deb}
+          - {arch: x86_64, runner: ubuntu-24.04, system: 'fedora:41', package: rpm}
+          - {arch: x86_64, runner: ubuntu-24.04, system: 'archlinux:latest', package: appimage}
+          - {arch: x86_64, runner: ubuntu-24.04, system: 'opensuse/tumbleweed', package: rpm}
+          - {arch: aarch64, runner: ubuntu-24.04-arm, system: 'debian:13', package: deb}
+    name: aceptación (${{ matrix.system }}, ${{ matrix.package }})
     runs-on: ${{ matrix.runner }}
+    container: ${{ matrix.system }}
     timeout-minutes: 30
-    env:
-      SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: Edita-linux-${{ matrix.arch }}
           path: dist
 
-      - name: Construir
+      - name: Herramientas y Edita
         run: |
-          # Un snap classic usa las bibliotecas gráficas del sistema (EGL, OpenGL, X11, fontconfig),
-          # como el AppImage. Este equipo no tiene escritorio: se instalan las que el .deb declara,
-          # las que tiene cualquier escritorio
-          deps=$(dpkg-deb -f dist/*.deb Depends | sed -e 's/([^)]*)//g' -e 's/|[^,]*//g' -e 's/,/ /g')
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends $deps
-          rm -f dist/*.deb dist/*.rpm
-          sudo snap install snapcraft --classic
-          # Ubuntu 24.04 es la base del snap (core24): se construye en el propio equipo
-          sudo snapcraft pack --destructive-mode
-          ls -l ./*.snap
+          if command -v apt-get >/dev/null; then
+            apt-get update
+            DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends xvfb imagemagick git openbox \
+              python3 fonts-dejavu-core ca-certificates
+            [ "${{ matrix.package }}" = deb ] && DEBIAN_FRONTEND=noninteractive apt-get install -y ./dist/*.deb
+            # El AppImage usa las bibliotecas gráficas del sistema (EGL, OpenGL, X11): las que
+            # declara el .deb, las de cualquier escritorio, que un contenedor mínimo no trae
+            if [ "${{ matrix.package }}" = appimage ]; then
+              deps=$(dpkg-deb -f dist/*.deb Depends | sed -e 's/([^)]*)//g' -e 's/|[^,]*//g' -e 's/,/ /g')
+              DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends $deps
+            fi
+          elif command -v dnf >/dev/null; then
+            dnf install -y xorg-x11-server-Xvfb ImageMagick git openbox python3 dejavu-sans-fonts dejavu-sans-mono-fonts
+            [ "${{ matrix.package }}" = rpm ] && dnf install -y ./dist/*.rpm
+          elif command -v zypper >/dev/null; then
+            zypper --non-interactive install xorg-x11-server-Xvfb ImageMagick git openbox python3 dejavu-fonts
+            [ "${{ matrix.package }}" = rpm ] && zypper --non-interactive install --allow-unsigned-rpm ./dist/*.rpm
+          elif command -v pacman >/dev/null; then
+            pacman -Syu --noconfirm xorg-server-xvfb imagemagick git openbox python ttf-dejavu
+          fi
+          true
 
-      - name: Instalar y arrancar
-        run: |
-          sudo snap install --dangerous --classic ./edita_*.snap
-          out=$(QT_QPA_PLATFORM=offscreen /snap/bin/edita --version)
-          echo "$out"
-          [[ $out == edita* ]]
-          test -f /var/lib/snapd/desktop/applications/edita_edita.desktop
-
-      - uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v7
         with:
-          name: Edita-snap-${{ matrix.arch }}
-          path: ./*.snap
-          if-no-files-found: error
+          path: src
 
-      - name: Subir a la Snap Store
-        if: startsWith(github.ref, 'refs/tags/v') && env.SNAPCRAFT_STORE_CREDENTIALS != ''
+      - name: Recorrer PROBAR.md
         run: |
-          case "$GITHUB_REF_NAME" in
-            *-*) channel=beta ;;
-            *) channel=stable ;;
-          esac
-          snapcraft upload --release="$channel" ./edita_*.snap
+          if [ "${{ matrix.package }}" = appimage ]; then
+            chmod +x dist/*.AppImage
+            set -- "$(ls "$PWD"/dist/*.AppImage)"
+          else
+            set -- edita
+          fi
+          src/tests/acceptance/run.sh "$PWD/aceptacion" "$@"
+
+      - name: Resumen
+        if: always()
+        run: cat aceptacion/summary.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: aceptacion-${{ matrix.arch }}-${{ strategy.job-index }}
+          path: |
+            aceptacion/shots/*.png
+            aceptacion/results.json
+            aceptacion/summary.md
+            aceptacion/edita.log
+          if-no-files-found: ignore
 
   # Lo que se publica: los paquetes de las dos arquitecturas, una vez instalados bien
   publicar:
-    needs: [appimage, instalar, sanitizers]
+    needs: [appimage, instalar, sanitizers, aceptacion]
     if: github.event_name == 'push'
     runs-on: ubuntu-22.04
     # Uno a la vez por rama: dos pushes seguidos no se pisan al publicar el release continuo
@@ -325,9 +344,9 @@ jobs:
       group: publicar-${{ github.ref }}
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: Edita-linux-*
           path: dist
@@ -359,7 +378,7 @@ jobs:
       # se publica como versión normal (la última): es la que hay que descargar para probar
       - name: Publicar en la release
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           name: Edita ${{ github.ref_name }}
           body_path: packaging/release-notes/${{ github.ref_name }}.md

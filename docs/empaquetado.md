@@ -82,11 +82,11 @@ El catálogo de plugins publica binarios de x86_64. En arm64, el administrador d
 
 El manifiesto vive en este repositorio, en [`packaging/flatpak/io.github.alktrip.Edita.yml`](../packaging/flatpak/io.github.alktrip.Edita.yml). Compila Edita con el runtime de KDE de Flathub y añade libzip y host-spawn. `packaging/flatpak/build.sh` lo compila e instala para el usuario. La CI (`.github/workflows/flatpak.yml`) lo compila en cada cambio, pasa el linter de Flathub y guarda el `.flatpak` como artefacto.
 
-Cuando Edita esté en Flathub, Flathub compilará cada versión desde su propio repositorio, `flathub/io.github.alktrip.Edita`, con una copia de este manifiesto que apunta a la etiqueta de la versión. Los pasos para enviarlo y para publicar versiones nuevas están en [`packaging/flatpak/README.md`](../packaging/flatpak/README.md). Cómo funciona Edita dentro de la sandbox está en la [fase 105](fase105.md), y las pruebas del paquete, en la [fase 106](fase106.md).
+Edita no se envía a Flathub por ahora (2026-12-03, fase 113): Flathub no acepta manifiestos ni solicitudes hechos o asistidos con IA y pide un historial de desarrollo más largo. Los detalles están en [`packaging/flatpak/README.md`](../packaging/flatpak/README.md). Cómo funciona Edita dentro de la sandbox está en la [fase 105](fase105.md), y las pruebas del paquete, en la [fase 106](fase106.md).
 
 ## Snap
 
-`snap/snapcraft.yaml` arma el snap a partir del AppImage de la misma versión: los mismos binarios, con su Qt. Es classic, para poder ejecutar los programas del usuario. La CI de Linux (trabajo `snap`) lo construye, lo instala y comprueba que arranca, en x86_64 y arm64. Con la credencial de la tienda, también lo sube. Las decisiones y los pasos para publicarlo están en la [fase 109](fase109.md).
+`snap/snapcraft.yaml` arma el snap a partir del AppImage de la misma versión: los mismos binarios, con su Qt. Es classic, para poder ejecutar los programas del usuario. La Snap Store rechazó el confinamiento classic (2026-12-03), así que no se publica: `.github/workflows/snap.yml` lo construye, lo instala y comprueba que arranca, en x86_64 y arm64, cuando se lanza a mano. Las decisiones, el rechazo y cómo reactivarlo están en la [fase 109](fase109.md) y la [fase 113](fase113.md).
 
 ## AM y Portable Linux Apps
 

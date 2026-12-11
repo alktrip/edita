@@ -38,7 +38,7 @@ La Snap Store es la tienda de Ubuntu y la que ven por defecto muchos de sus usua
 
 ## Para publicarlo
 
-1. Pedir el confinamiento classic en el [foro de Snapcraft](https://forum.snapcraft.io/c/store-requests/19), con la justificación de este documento.
+1. Pedir el confinamiento classic en el foro de Snapcraft, en la categoría [classic-confinement](https://forum.snapcraft.io/c/store-requests/classic-confinement/26), con la justificación de este documento. Una cuenta nueva del foro admite solo dos enlaces por mensaje.
 2. Generar la credencial de la tienda (`snapcraft export-login --snaps=edita --acls=package_access,package_push,package_update,package_release credenciales.txt`) y guardarla como secreto `SNAPCRAFT_STORE_CREDENTIALS` del repositorio.
 3. Con la siguiente etiqueta, la CI lo sube; tras la primera subida, hacerlo público en el panel de la tienda.
 
@@ -46,3 +46,25 @@ La Snap Store es la tienda de Ubuntu y la que ven por defecto muchos de sus usua
 
 - `tst_sandbox`: la detección del snap (también que otro snap no cuenta), que no avise de versiones y que la página de asociaciones se desactive.
 - La CI construye, instala y arranca el snap en x86_64 y arm64.
+
+## La primera subida
+
+La primera revisión (`1.0.0-rc.8`, al canal edge, 2026-12-01) la rechazó la revisión automática de la tienda por dos motivos:
+
+- **`confinement 'classic' not allowed`**: lo esperado. Un snap classic no se publica hasta que la tienda aprueba la solicitud del foro.
+- **`external symlinks`**: `usr/lib/python3.10/sitecustomize.py` era un enlace a `/etc/python3.10/sitecustomize.py`. La biblioteca estándar de Python que el AppImage copia de Ubuntu 22.04 lo trae; en Debian y Ubuntu carga su informador de errores, y fuera de Ubuntu no existe. Ahora `build-appimage.sh` no lo copia (tampoco quedaba bien en el `.deb` ni en el `.rpm`, donde era un enlace roto fuera de Ubuntu). El `snapcraft.yaml` borra cualquier enlace que salga del snap, y la CI falla si queda alguno.
+
+
+## Classic rechazado (2026-12-03)
+
+La [solicitud de classic](https://forum.snapcraft.io/t/54723), con la evidencia de la fase 112, la rechazó un revisor de la tienda. El confinamiento classic está reservado para aplicaciones maduras y conocidas, publicadas por proyectos o entidades con trayectoria. La única vía para un publicador individual («Well-known project») es para proyectos con años de historia, comunidades grandes y muchos mantenedores. La tienda dice que prepara otras formas de verificar a publicadores individuales, pero todavía no existen.
+
+Desde la fase 113, el snap no se publica ni corre en la CI de cada push: `.github/workflows/snap.yml` lo construye y lo prueba a mano. El nombre `edita` sigue registrado en la tienda.
+
+### Reactivar
+
+Cuando haya una vía de verificación para publicadores individuales, o el proyecto cumpla la de «Well-known project»:
+
+1. Lanzar `snap.yml` y `snap-strict.yml` a mano para comprobar que el snap sigue bien.
+2. Pedir el classic otra vez en [classic-confinement](https://forum.snapcraft.io/c/store-requests/classic-confinement/26) con su formulario. La imagen de la fase 112 sirve de evidencia.
+3. Con la aprobación, volver a poner el paso «Subir a la Snap Store» (está en el historial de `linux.yml` hasta la fase 112) y el secreto `SNAPCRAFT_STORE_CREDENTIALS`.

@@ -1,0 +1,119 @@
+# Fuzzing nocturno (fase 118): corre tst_robustness con AddressSanitizer y UndefinedBehaviorSanitizer,
+# con muchas más variantes que en cada push y una semilla distinta cada día. Si un lector falla, sube
+# el archivo dañado como artefacto y abre un issue (o comenta en el que ya está abierto) con la
+# semilla para repetirlo:
+#   EDITA_FUZZ_SEED=<semilla> EDITA_FUZZ_ITERATIONS=<iteraciones> build/tests/tst_robustness
+name: Fuzzing
+
+on:
+  schedule:
+    - cron: '17 7 * * *' # todos los días, 07:17 UTC
+  workflow_dispatch:
+    inputs:
+      iterations:
+        description: Variantes por lector
+        default: '20000'
+      seed:
+        description: Semilla (vacío = la fecha de hoy)
+        default: ''
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  QT_VERSION: '6.8.3'
+  CC: gcc-12
+  CXX: g++-12
+
+jobs:
+  fuzzing:
+    name: fuzzing (ASan + UBSan)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Paquetes
+        run: |
+          .github/scripts/apt-mirror.sh
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ninja-build pkg-config g++-12 libhunspell-dev \
+            libzip-dev zlib1g-dev libssl-dev python3-dev libgl-dev libegl-dev libxkbcommon-dev \
+            libfontconfig1-dev libfreetype-dev
+
+      - name: Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: linux
+          target: desktop
+          arch: linux_gcc_64
+          modules: qt5compat
+          cache: true
+
+      - name: Compilar
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DEDITA_WERROR=ON -DEDITA_SANITIZE=address,undefined
+          cmake --build build --target tst_robustness
+
+      - name: Fuzzing
+        id: fuzz
+        env:
+          ITERATIONS: ${{ inputs.iterations || '20000' }}
+          SEED_INPUT: ${{ inputs.seed }}
+          ASAN_OPTIONS: detect_leaks=0:halt_on_error=1:detect_stack_use_after_return=0
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+          QT_QPA_PLATFORM: offscreen
+          EDITA_FUZZ_OUTPUT: ${{ github.workspace }}/fuzz-failures
+        run: |
+          seed=${SEED_INPUT:-$(date -u +%Y%m%d)}
+          echo "seed=$seed" >> "$GITHUB_OUTPUT"
+          echo "iterations=$ITERATIONS" >> "$GITHUB_OUTPUT"
+          EDITA_FUZZ_SEED=$seed EDITA_FUZZ_ITERATIONS=$ITERATIONS build/tests/tst_robustness 2>&1 | tee fuzz.log
+          exit "${PIPESTATUS[0]}"
+
+      - name: Archivos que fallaron
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: fuzz-failures
+          path: |
+            fuzz-failures/
+            fuzz.log
+          if-no-files-found: ignore
+
+      - name: Issue
+        # Solo si falló el fuzzing (no la compilación ni los paquetes) y solo en el repositorio principal
+        if: failure() && steps.fuzz.outcome == 'failure' && github.repository == 'alktrip/edita'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SEED: ${{ steps.fuzz.outputs.seed }}
+          ITERATIONS: ${{ steps.fuzz.outputs.iterations }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create fuzzing --color B60205 --description "Encontrado por el fuzzing nocturno" --force
+          {
+            echo "El fuzzing nocturno encontró un fallo en un lector: $RUN_URL"
+            echo
+            echo "Para repetirlo con una compilación con sanitizers (\`-DEDITA_SANITIZE=address,undefined\`):"
+            echo
+            echo '```'
+            echo "EDITA_FUZZ_SEED=$SEED EDITA_FUZZ_ITERATIONS=$ITERATIONS build/tests/tst_robustness"
+            echo '```'
+            echo
+            echo "El archivo dañado está en el artefacto \`fuzz-failures\` de la ejecución (\`.failed\` si falló una comprobación, \`.current\` si el proceso se detuvo)."
+            echo
+            echo '<details><summary>Final del registro</summary>'
+            echo
+            echo '```'
+            grep -E 'FAIL|runtime error|ERROR: AddressSanitizer|SUMMARY|variante|Loc:' fuzz.log | tail -40
+            echo '```'
+            echo '</details>'
+          } > body.md
+          open=$(gh issue list --label fuzzing --state open --json number --jq '.[0].number')
+          if [[ -n $open ]]; then
+            gh issue comment "$open" --body-file body.md
+          else
+            gh issue create --title "Fuzzing: un lector falla con la semilla $SEED" --label fuzzing --body-file body.md
+          fi

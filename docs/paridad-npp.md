@@ -88,9 +88,9 @@ Fecha: 2026-11-05, revisado el 2026-11-11 con Notepad++ 8.9.9 ([fase 78](fase78.
 | ✅ Scintilla 5.6.9, Lexilla 5.5.5, boost 1.92 | Las versiones de los componentes |
 | ✅ Lista de funciones de Bash, INI y PowerShell; escapes de R; puntos de los espacios con el zoom | Arreglos pequeños |
 
-## Novedades de Notepad++ 8.9.9.1 y posteriores (hasta el 28 de noviembre de 2026)
+## Novedades de Notepad++ 8.9.9.1 y posteriores (hasta el 7 de diciembre de 2026)
 
-Revisadas en las fases [102](fase102.md) y [103](fase103.md).
+Revisadas en las fases [102](fase102.md), [103](fase103.md) y [115](fase115.md).
 
 | Novedad | Qué hace |
 |---|---|
@@ -103,6 +103,10 @@ Revisadas en las fases [102](fase102.md) y [103](fase103.md).
 | ✅ Lista de funciones de Bash con `<<'EOF'` | El `bash.xml` de N++ |
 | ✅ Iconos de estado iguales en pestañas y Lista de documentos | Con un icono propio para Seguimiento |
 | ✅ Structured Text en Deep Black | El tema de N++ |
+| ✅ Structured Text en todos los temas (6a5127c0a) | Los 20 temas que vienen de N++ ([fase 115](fase115.md)) |
+| ✅ Autocompletado de rutas con nombres CJK (b32f629d8) | También con acentos y «_» |
+| ✅ Sin lentitud al escribir cuando nada coincide con la API (d8602570e) | La lista no se le pasa a Scintilla |
+| ✅ El editor no pierde el foco al cerrar una pestaña con el clic central (907276dab) | Ya era así; con prueba |
 
 ## No aplican en Linux, o se descartaron
 

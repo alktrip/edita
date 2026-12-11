@@ -31,7 +31,7 @@
   <a href="README.es.md">Español</a>
 </p>
 
-![Edita with the light theme: Folder as Workspace, C++ code with breadcrumbs and the Document Map](docs/images/en/edita-light.png)
+![Edita in action: writing Python with syntax highlighting, duplicating a line with Ctrl+D, the Function List and Document Map of Notepad++, the Monokai theme and the integrated terminal](docs/images/en/edita-demo.gif)
 
 > [!NOTE]
 > **Edita is an independent project, derived from Notepad++ under the GNU GPL v3. It is not affiliated with or endorsed by Don Ho or the Notepad++ project.** Download the [latest release](https://github.com/alktrip/edita/releases/latest), and [tell us what you find](https://github.com/alktrip/edita/issues/new/choose).
@@ -51,6 +51,25 @@ Notepad++ is one of the most loved editors on Windows, and it only runs on Windo
 | **Coming from Notepad++** | The same menus, shortcuts, search modes, macros, sessions, themes and `langs.xml` / `stylers.xml` / `shortcuts.xml` files. |
 | **A developer on Linux** | A fast native editor with LSP, Git, a terminal, project tasks and file comparison, for when an IDE is more than you need. |
 | **A plugin author** | A documented C API compatible with Notepad++ messages, an SDK and a toolchain to port existing Notepad++ plugins. |
+
+---
+
+## Coming from Notepad++?
+
+Your habits carry over. Edita uses the same editing engine and the same file formats as Notepad++, so most of what you know works on day one:
+
+- **Same shortcuts and menus.** Ctrl+D duplicates the line, Ctrl+F opens Find with its Normal, Extended and Regular expression modes, F11 goes full screen. Menus follow the Notepad++ layout.
+- **Bring your files.** On Windows they are in `%APPDATA%\Notepad++`. On Linux, Edita keeps them in `~/.config/edita/`:
+
+  | From Notepad++ | In Edita |
+  |---|---|
+  | `shortcuts.xml` (your shortcuts and macros) | copy it to `~/.config/edita/` |
+  | Themes (`themes\*.xml`) | **Settings › Import › Import style theme(s)…** |
+  | User Defined Languages | **Language › User Defined Language › Import…** |
+  | Auto-completion files (`autoCompletion\*.xml`) | copy them to `~/.config/edita/autoCompletion/` |
+
+- **Plugins.** Notepad++ plugins are Windows DLLs, so they cannot be loaded on Linux. Instead, **Plugins › Plugins Admin** installs Linux builds of 22 of them made from their original source (XML Tools, JSON Viewer, MIME Tools…), and Python Script runs many Notepad++ scripts unchanged.
+- **What is missing.** Project Panels and right-to-left text are not available yet. The [comparison with Notepad++](docs/paridad-npp.md) lists every command.
 
 ---
 
@@ -170,7 +189,7 @@ Every [release](https://github.com/alktrip/edita/releases/latest) ships an AppIm
 | **Fedora, openSUSE** and compatible | `edita-<version>-1.x86_64.rpm` / `.aarch64.rpm` | `sudo dnf install ./edita-*.rpm`<br>`sudo zypper install ./edita-*.rpm` |
 | **Any distribution** | `Edita-<version>-x86_64.AppImage` / `-aarch64.AppImage` | `chmod +x Edita-*.AppImage && ./Edita-*.AppImage` |
 | **Arch Linux** | [`packaging/aur/PKGBUILD`](packaging/aur/) (builds with Arch's Qt) | `makepkg -si` in that folder |
-| **Flatpak** | coming to Flathub; meanwhile [`packaging/flatpak`](packaging/flatpak/) builds it | `packaging/flatpak/build.sh` |
+| **Flatpak** | not on Flathub; [`packaging/flatpak`](packaging/flatpak/) builds it | `packaging/flatpak/build.sh` |
 
 **Requirements.** On x86_64: Ubuntu 22.04 or newer, Debian 12, Fedora 36 and later, openSUSE Tumbleweed, and in general any distribution with glibc 2.35 or newer. On arm64: Ubuntu 24.04, Debian 13, Raspberry Pi OS 13 (trixie), Fedora 40 or newer (glibc 2.39). Wayland and X11 are both supported.
 

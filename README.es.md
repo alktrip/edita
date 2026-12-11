@@ -31,7 +31,7 @@
   <a href="README.md">English</a>
 </p>
 
-![Edita con el tema claro: Carpeta como espacio de trabajo, código C++ con la ruta de navegación y el mapa del documento](docs/images/edita-light.png)
+![Edita en uso (interfaz en inglés): escribir Python con su color, duplicar una línea con Ctrl+D, la Lista de funciones y el Mapa del documento de Notepad++, el tema Monokai y la terminal integrada](docs/images/en/edita-demo.gif)
 
 > [!NOTE]
 > **Edita es un proyecto independiente, derivado de Notepad++ bajo la GPL v3 de GNU. No está afiliado a Don Ho ni al proyecto Notepad++, ni cuenta con su aval.** Descarga la [última versión](https://github.com/alktrip/edita/releases/latest) y [cuéntanos qué encuentras](https://github.com/alktrip/edita/issues/new/choose).
@@ -51,6 +51,25 @@ Notepad++ es uno de los editores más queridos en Windows, y solo funciona en Wi
 | **Vienes de Notepad++** | Los mismos menús, atajos, modos de búsqueda, macros, sesiones, temas y archivos `langs.xml` / `stylers.xml` / `shortcuts.xml`. |
 | **Programas en Linux** | Un editor nativo y rápido con LSP, Git, terminal, tareas del proyecto y comparar archivos, para cuando un IDE es más de lo que necesitas. |
 | **Escribes plugins** | Una API en C documentada, compatible con los mensajes de Notepad++, un SDK y herramientas para portar plugins de Notepad++. |
+
+---
+
+## ¿Vienes de Notepad++?
+
+Tus costumbres te acompañan. Edita usa el mismo motor de edición y los mismos formatos de archivo que Notepad++, así que casi todo lo que sabes funciona desde el primer día:
+
+- **Los mismos atajos y menús.** Ctrl+D duplica la línea, Ctrl+F abre Buscar con sus modos Normal, Extendido y Expresión regular, F11 pone la pantalla completa. Los menús siguen el orden de los de Notepad++.
+- **Trae tus archivos.** En Windows están en `%APPDATA%\Notepad++`. En Linux, Edita los guarda en `~/.config/edita/`:
+
+  | De Notepad++ | En Edita |
+  |---|---|
+  | `shortcuts.xml` (tus atajos y macros) | cópialo a `~/.config/edita/` |
+  | Temas (`themes\*.xml`) | **Configuración › Importar › Importar temas…** |
+  | Lenguajes definidos por el usuario | **Lenguaje › Definido por el usuario › Importar…** |
+  | Archivos de autocompletado (`autoCompletion\*.xml`) | cópialos a `~/.config/edita/autoCompletion/` |
+
+- **Plugins.** Los plugins de Notepad++ son DLL de Windows y no se pueden cargar en Linux. A cambio, **Plugins › Administrador de plugins** instala versiones para Linux de 22 de ellos, compiladas desde su código original (XML Tools, JSON Viewer, MIME Tools…), y Python Script ejecuta sin cambios muchos scripts de Notepad++.
+- **Lo que falta.** Todavía no están los paneles de proyecto ni el texto de derecha a izquierda. La [comparación con Notepad++](docs/paridad-npp.md) revisa cada orden.
 
 ---
 
@@ -172,7 +191,7 @@ Cada [versión](https://github.com/alktrip/edita/releases/latest) trae un AppIma
 | **Fedora, openSUSE** y compatibles | `edita-<versión>-1.x86_64.rpm` / `.aarch64.rpm` | `sudo dnf install ./edita-*.rpm`<br>`sudo zypper install ./edita-*.rpm` |
 | **Cualquier distribución** | `Edita-<versión>-x86_64.AppImage` / `-aarch64.AppImage` | `chmod +x Edita-*.AppImage && ./Edita-*.AppImage` |
 | **Arch Linux** | [`packaging/aur/PKGBUILD`](packaging/aur/) (compila con el Qt de Arch) | `makepkg -si` en esa carpeta |
-| **Flatpak** | pronto en Flathub; mientras tanto, [`packaging/flatpak`](packaging/flatpak/) lo compila | `packaging/flatpak/build.sh` |
+| **Flatpak** | no está en Flathub; [`packaging/flatpak`](packaging/flatpak/) lo compila | `packaging/flatpak/build.sh` |
 
 **Requisitos.** En x86_64: Ubuntu 22.04 o más nuevo, Debian 12, Fedora 36 y posteriores, openSUSE Tumbleweed y, en general, cualquier distribución con glibc 2.35 o más nueva. En arm64: Ubuntu 24.04, Debian 13, Raspberry Pi OS 13 (trixie), Fedora 40 o más nuevos (glibc 2.39). Funciona con Wayland y con X11.
 

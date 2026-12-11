@@ -111,13 +111,34 @@ if [[ -f $PLUGINS/PythonScript/PythonScript.so ]]; then
     fi
     log "Copiando la biblioteca estándar de Python $PYVER"
     mkdir -p "$APPDIR/usr/lib/python$PYVER"
-    # Sin pruebas, IDLE, Tk, ejemplos ni paquetes de terceros (site-packages)
+    # Sin pruebas, IDLE, Tk, ejemplos ni paquetes de terceros (site-packages). Tampoco
+    # sitecustomize.py: en Debian y Ubuntu es un enlace a /etc/python3.x/sitecustomize.py (el
+    # informador de errores de Ubuntu), que fuera de Ubuntu no existe y que la Snap Store rechaza
+    # por apuntar fuera del paquete (fase 109)
     tar -C "$STDLIB" \
         --exclude=__pycache__ --exclude='./test' --exclude='./idlelib' --exclude='./tkinter' \
+        --exclude='./sitecustomize.py' \
         --exclude='./turtledemo' --exclude='./ensurepip' --exclude='./site-packages' \
         --exclude='./lib-dynload/_tkinter*' --exclude='./config-*' \
         -cf - . | tar -C "$APPDIR/usr/lib/python$PYVER" -xf -
     DEPS_ONLY+=(--deploy-deps-only "$APPDIR/usr/lib/python$PYVER/lib-dynload")
+    # libexpat va con libpython (fase 122). linuxdeploy no la copia: está en la lista de exclusión
+    # de AppImage, la de las bibliotecas que «todo sistema tiene». Pero una actualización de
+    # seguridad del libpython3.10 de Ubuntu 22.04 (diciembre de 2026) usa XML_SetHashSalt16Bytes,
+    # que el libexpat de Debian 12 y Fedora 41 no tiene, y Python Script no se cargaba. La del
+    # sistema de compilación va en usr/lib, y el ejecutable la pide directamente: si no, la carga
+    # antes el fontconfig del sistema (con la suya, más antigua) y libpython reutiliza esa. Es
+    # compatible hacia atrás: fontconfig funciona igual con la nuestra
+    LIBPYTHON=$(ldd "$PLUGINS/PythonScript/PythonScript.so" | awk '/libpython3/ {print $3; exit}')
+    EXPAT=$(ldd "$LIBPYTHON" | awk '/libexpat\.so\.1/ {print $3; exit}')
+    if [[ -z $EXPAT ]]; then
+        echo "No se encuentra el libexpat de $LIBPYTHON" >&2
+        exit 1
+    fi
+    mkdir -p "$APPDIR/usr/lib"
+    cp -L "$EXPAT" "$APPDIR/usr/lib/libexpat.so.1"
+    command -v patchelf >/dev/null || { echo "Falta patchelf" >&2; exit 1; }
+    patchelf --add-needed libexpat.so.1 "$APPDIR/usr/bin/edita"
 fi
 
 # --- 3 y 4. Dependencias, Qt y AppImage ---------------------------------------------------

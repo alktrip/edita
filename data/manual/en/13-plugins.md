@@ -1,7 +1,7 @@
 # Plugins
 
 Plugins add commands to Edita. They appear in the **Plugins** menu, each with its own submenu.
-Edita plugins are native Linux (or macOS) libraries with an interface modeled on the one of
+Edita plugins are native Linux libraries with an interface modeled on the one of
 Notepad++; the Windows DLLs of Notepad++ cannot be loaded, but several Notepad++ plugins are
 available ported or built from their source code.
 
@@ -87,7 +87,7 @@ folder and loaded when Edita restarts. Windows `.dll` files do not work.
 | Plugin | What it does |
 |---|---|
 | **MarkdownViewer++** | Shows a preview of the Markdown document in a panel (Ctrl+Shift+M), with synchronized scrolling, and exports it to HTML or PDF, prints it or copies it as HTML. |
-| **Python Script** | Runs Python scripts that control the editor, with the API of the PythonScript plugin of Notepad++ (`notepad`, `editor`, `console`), so many of its scripts work unchanged. It has an interactive console. (Not included in the macOS version yet.) |
+| **Python Script** | Runs Python scripts that control the editor, with the API of the PythonScript plugin of Notepad++ (`notepad`, `editor`, `console`), so many of its scripts work unchanged. It has an interactive console. |
 | **Hex Editor** | Shows and edits the bytes of a file, binary files included. See below. |
 | **Secret Scanner** | Underlines in red the API keys, tokens, private keys and passwords written in your files, and warns before a commit from the Git panel if the staged changes contain one. See below. |
 

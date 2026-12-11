@@ -5,7 +5,6 @@ These are the shortcuts of the menu commands, as they are now: if you change one
 from the [command palette](05-views.md#command-palette) ({{key:actionCommandPalette}}), or you can
 give them one.
 
-On macOS, Ctrl is the Command key (⌘).
 {{shortcuts}}
 
 ## Editor keys

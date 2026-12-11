@@ -1,5 +1,5 @@
-# El resultado de recorrer PROBAR.md (fase 108). Cuenta para el criterio de la 1.0 del ROADMAP:
-# al menos dos personas ajenas al proyecto
+# El resultado de recorrer PROBAR.md (fase 108). Desde la fase 114 ya no es parte del criterio de
+# la 1.0 (lo cubren las pruebas de aceptación), pero sigue siendo la mejor forma de opinar
 name: Informe de pruebas / Test report
 description: Recorriste la guía de pruebas, con o sin problemas / You went through the testing guide, with or without problems
 labels: [test-report]

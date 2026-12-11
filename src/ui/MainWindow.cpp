@@ -739,6 +739,12 @@ void MainWindow::connectPane(EditorPane* pane)
     connect(&_syntax, &SyntaxManager::stylesChanged, pane, &EditorPane::restyle);
     // Después de restyle: los colores de las marcas según el tema ya aplicado
     connect(&_syntax, &SyntaxManager::stylesChanged, pane, [this, pane] { applyIndentOverride(pane); });
+    // Los paréntesis por colores eligen la paleta por el fondo del tema: al cambiarlo, otra vez
+    // (si no, con un tema oscuro quedaban los colores del claro hasta editar; fase 111)
+    connect(&_syntax, &SyntaxManager::stylesChanged, this, [this, index] {
+        if (_rainbow[index])
+            _rainbow[index]->schedule();
+    });
     connect(&_syntax, &SyntaxManager::stylesChanged, _git[index], [this, index] {
         if (_git[index])
             _git[index]->applyColors();
@@ -5451,8 +5457,19 @@ void MainWindow::runMenuCommand(int idm, const std::function<void()>& command)
 
 QAction* MainWindow::actionForCommand(int idm) const
 {
-    for (QAction* action : findChildren<QAction*>()) {
+    // IDM_MACRO_STOPRECORDINGMACRO: en N++ es el mismo conmutador que STARTRECORDINGMACRO
+    // (NppCommands.cpp); sin él, un plugin o un script no podía detener la grabación (fase 111)
+    if (idm == 42019)
+        idm = 42018;
+    const QList<QAction*> actions = findChildren<QAction*>();
+    for (QAction* action : actions) {
         if (action->property("nppCommand").toInt() == idm)
+            return action;
+    }
+    // Las que tienen su IDM_* pero no se graban en las macros (Macro, Acerca de, Preferencias…):
+    // antes NPPM_MENUCOMMAND no las encontraba (fase 111)
+    for (QAction* action : actions) {
+        if (!action->objectName().isEmpty() && shortcutOnlyCommandFor(action->objectName()) == idm)
             return action;
     }
     return nullptr;

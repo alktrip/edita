@@ -17,7 +17,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Qt 6.8 (la misma versión que el AppImage); los binarios de Qt para macOS son universales
       - name: Qt
@@ -44,7 +44,7 @@ jobs:
         run: packaging/macos/build-dmg.sh "$GITHUB_WORKSPACE/build-macos"
 
       - name: Subir el .dmg
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Edita-macos
           path: dist/*.dmg
@@ -52,7 +52,7 @@ jobs:
 
       - name: Resultados de las pruebas
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tests-macos
           path: build-macos/Testing/Temporary/LastTest.log
@@ -60,6 +60,6 @@ jobs:
 
       - name: Publicar en la release
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: dist/*.dmg

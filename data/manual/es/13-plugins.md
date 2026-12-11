@@ -1,7 +1,7 @@
 # Plugins
 
 Los plugins añaden órdenes a Edita. Aparecen en el menú **Plugins**, cada uno con su submenú. Los
-plugins de Edita son bibliotecas nativas de Linux (o de macOS) con una interfaz calcada de la de
+plugins de Edita son bibliotecas nativas de Linux con una interfaz calcada de la de
 Notepad++; los DLL de Windows de Notepad++ no se pueden cargar, pero varios plugins de Notepad++
 están disponibles adaptados o compilados desde su código.
 
@@ -86,7 +86,7 @@ copia a la carpeta de plugins y se carga al reiniciar Edita. Los `.dll` de Windo
 | Plugin | Qué hace |
 |---|---|
 | **MarkdownViewer++** | Muestra una vista previa del documento Markdown en un panel (Ctrl+Mayús+M), con desplazamiento sincronizado, y lo exporta a HTML o PDF, lo imprime o lo copia como HTML. |
-| **Python Script** | Ejecuta scripts de Python que controlan el editor, con la API del plugin PythonScript de Notepad++ (`notepad`, `editor`, `console`), así que muchos de sus scripts funcionan sin cambios. Tiene una consola interactiva. (Aún no se incluye en la versión para macOS.) |
+| **Python Script** | Ejecuta scripts de Python que controlan el editor, con la API del plugin PythonScript de Notepad++ (`notepad`, `editor`, `console`), así que muchos de sus scripts funcionan sin cambios. Tiene una consola interactiva. |
 | **Editor hexadecimal** | Muestra y edita los bytes de un archivo, también de un binario. Ver abajo. |
 | **Detector de secretos** | Subraya en rojo las claves de API, tokens, claves privadas y contraseñas escritas en tus archivos, y avisa antes de un commit desde el panel Git si lo preparado contiene alguno. Ver abajo. |
 
