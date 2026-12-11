@@ -1812,11 +1812,8 @@ void MainWindow::createMenus()
     settings->addSeparator();
     QMenu* import = settings->addMenu(tr("&Import"));
     import->setObjectName(QStringLiteral("menuImport"));
-    addAction(import, tr("Import from &Notepad++…"), "actionImportFromNpp", QKeySequence(), [this] {
-        NppImportDialog dialog(nppimport::detect(QDir::homePath()), this);
-        if (dialog.exec() == QDialog::Accepted && dialog.source())
-            importFromNpp(*dialog.source(), dialog.items());
-    });
+    addAction(import, tr("Import from &Notepad++…"), "actionImportFromNpp", QKeySequence(),
+              [this] { showNppImport(nppimport::detect(QDir::homePath())); });
     import->addSeparator();
     addAction(import, tr("Import &plugin(s)…"), "actionImportPlugins", QKeySequence(), [this] {
         importPlugins(_prompter->openFileNames(this, QDir::homePath(), tr("Edita plugin (*.so *.zip)")));
@@ -8040,9 +8037,45 @@ int MainWindow::importThemes(const QStringList& files)
     return static_cast<int>(imported.size());
 }
 
+void MainWindow::showNppImport(std::vector<nppimport::Source> found)
+{
+    if (_nppImportRunner) {
+        _nppImportRunner(std::move(found));
+        return;
+    }
+    NppImportDialog dialog(std::move(found), this);
+    if (dialog.exec() == QDialog::Accepted && dialog.source())
+        importFromNpp(*dialog.source(), dialog.items());
+}
+
+bool MainWindow::offerNppImport(const QString& home, const QStringList& mountRoots)
+{
+    ConfigXml& config = _syntax.config();
+    if (config.guiConfig(QStringLiteral("EditaNppImport"), QStringLiteral("offered")) == QLatin1String("yes"))
+        return false;
+    std::vector<nppimport::Source> found = nppimport::detect(home, mountRoots);
+    if (found.empty())
+        return false; // se vuelve a mirar en el próximo arranque
+    config.setGuiConfig(QStringLiteral("EditaNppImport"), QStringLiteral("offered"), QStringLiteral("yes"));
+    config.save();
+    if (_prompter->confirm(this, tr("Import from Notepad++"),
+                           tr("Edita found your Notepad++ settings in %1. Import your shortcuts, macros, themes and "
+                              "languages now?\n\nYou can do it later in Settings › Import › Import from Notepad++.")
+                               .arg(found.front().label)))
+        showNppImport(std::move(found));
+    return true;
+}
+
 nppimport::Report MainWindow::importFromNpp(const nppimport::Source& source, const std::set<nppimport::Item>& items)
 {
     const nppimport::Report report = nppimport::run(source, items, paths::configDir());
+    if (!report.imported.isEmpty()) {
+        // Ya no hace falta el enlace de la página de inicio
+        _syntax.config().setGuiConfig(QStringLiteral("EditaNppImport"), QStringLiteral("imported"), QStringLiteral("yes"));
+        _syntax.config().save();
+        if (_welcome)
+            _welcome->setNppImportVisible(false);
+    }
     if (items.count(nppimport::Item::UserLanguages)) {
         // Los escribió nppimport en el disco: se vuelven a leer
         _syntax.userLanguages().load(paths::configDir());
@@ -8497,6 +8530,9 @@ void MainWindow::createWelcomePage()
             editor()->sends(SCI_REPLACESEL, 0, text.toUtf8().constData());
     });
     connect(_welcome, &WelcomePage::dismissRequested, this, [this] { hideWelcome(true); });
+    connect(_welcome, &WelcomePage::importFromNppRequested, this, [this] { showNppImport(nppimport::detect(QDir::homePath())); });
+    _welcome->setNppImportVisible(_syntax.config().guiConfig(QStringLiteral("EditaNppImport"), QStringLiteral("imported"))
+                                  != QLatin1String("yes"));
     updateWelcome();
 }
 

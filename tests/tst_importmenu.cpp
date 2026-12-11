@@ -283,6 +283,59 @@ private slots:
         QVERIFY(QFile::exists(QDir(paths::configDir()).filePath(QStringLiteral("themes/My Fixture Theme.xml"))));
         QVERIFY(!QFile::exists(QDir(paths::configDir()).filePath(QStringLiteral("contextMenu.xml.importing"))));
     }
+
+    // Fase 121: al arrancar, si hay una configuración de Notepad++, se ofrece importarla una vez
+    void offerImportOnceAtStartup()
+    {
+        const QString roaming = QStringLiteral(EDITA_FIXTURES_DIR "/nppimport/AppData/Roaming/Notepad++");
+        const QString home = _tmp.filePath(QStringLiteral("offer-home"));
+        const QString appData = home + QStringLiteral("/.wine/drive_c/users/bob/AppData/Roaming/Notepad++");
+        QVERIFY(QDir().mkpath(appData));
+        QVERIFY(QFile::copy(roaming + QStringLiteral("/shortcuts.xml"), appData + QStringLiteral("/shortcuts.xml")));
+        const QStringList noMounts{_tmp.filePath(QStringLiteral("no-mounts"))};
+
+        auto w = window();
+        std::vector<nppimport::Source> shown;
+        int runs = 0;
+        w->setNppImportRunner([&](std::vector<nppimport::Source> found) {
+            ++runs;
+            shown = std::move(found);
+        });
+        // Sin Notepad++: no pregunta (y lo volverá a mirar la próxima vez)
+        QVERIFY(!w->offerNppImport(_tmp.filePath(QStringLiteral("empty-home")), noMounts));
+        QVERIFY(_prompter->asked.isEmpty());
+
+        // Con Notepad++ en Wine: pregunta; «no» no abre el asistente
+        _prompter->confirmations.enqueue(false);
+        QVERIFY(w->offerNppImport(home, noMounts));
+        QCOMPARE(_prompter->asked, QStringList{QStringLiteral("confirm:Import from Notepad++")});
+        QCOMPARE(runs, 0);
+        // Solo una vez, también en otra ventana (queda en config.xml)
+        QVERIFY(!w->offerNppImport(home, noMounts));
+        QCOMPARE(_prompter->asked.size(), 1);
+        w->close();
+        auto again = window();
+        again->setNppImportRunner([&](std::vector<nppimport::Source>) { ++runs; });
+        QVERIFY(!again->offerNppImport(home, noMounts));
+        QVERIFY(_prompter->asked.isEmpty());
+        again->close();
+
+        // Una configuración nueva: «sí» abre el asistente con lo encontrado
+        QFile::remove(QDir(paths::configDir()).filePath(QStringLiteral("config.xml")));
+        auto fresh = window();
+        fresh->setNppImportRunner([&](std::vector<nppimport::Source> found) {
+            ++runs;
+            shown = std::move(found);
+        });
+        _prompter->confirmations.enqueue(true);
+        QVERIFY(fresh->offerNppImport(home, noMounts));
+        QCOMPARE(runs, 1);
+        QCOMPARE(shown.size(), size_t(1));
+        QCOMPARE(shown.front().dir, QDir::cleanPath(appData));
+        // El menú usa el mismo camino
+        fresh->findChild<QAction*>(QStringLiteral("actionImportFromNpp"))->trigger();
+        QCOMPARE(runs, 2);
+    }
 };
 
 QTEST_MAIN(TestImportMenu)

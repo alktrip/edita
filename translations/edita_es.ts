@@ -2688,18 +2688,18 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
     <name>edita::MainWindow</name>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="+552"/>
-        <location line="+5473"/>
+        <location line="+5470"/>
         <source>Macros</source>
         <translation>Macros</translation>
     </message>
     <message>
-        <location line="-5473"/>
-        <location line="+2623"/>
+        <location line="-5470"/>
+        <location line="+2620"/>
         <source>Could not read %1</source>
         <translation>No se pudo leer %1</translation>
     </message>
     <message>
-        <location line="-2523"/>
+        <location line="-2520"/>
         <source>Settings</source>
         <translation>Configuración</translation>
     </message>
@@ -3135,7 +3135,7 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
         <translation>&amp;Preferencias…</translation>
     </message>
     <message>
-        <location line="+114"/>
+        <location line="+111"/>
         <source>&amp;About %1</source>
         <translation>&amp;Acerca de %1</translation>
     </message>
@@ -3368,7 +3368,7 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
         <translation>Ir al anterior estilo</translation>
     </message>
     <message>
-        <location line="-3161"/>
+        <location line="-3158"/>
         <source>&amp;Reverse Line Order</source>
         <translation>Invertir el &amp;orden</translation>
     </message>
@@ -3454,12 +3454,12 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
     </message>
     <message>
         <location line="+849"/>
-        <location line="+1393"/>
+        <location line="+1390"/>
         <source>Open Folder as Workspace</source>
         <translation>Abrir carpeta como espacio de trabajo</translation>
     </message>
     <message>
-        <location line="-1335"/>
+        <location line="-1332"/>
         <source>Close &amp;Multiple Documents</source>
         <translation>Cerrar &amp;varios documentos</translation>
     </message>
@@ -3485,12 +3485,12 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+6309"/>
+        <location line="+6306"/>
         <source>All types (*)</source>
         <translation>Todos los tipos (*)</translation>
     </message>
     <message>
-        <location line="-6308"/>
+        <location line="-6305"/>
         <source>Session file (*.%1)</source>
         <translation>Archivo de sesión (*.%1)</translation>
     </message>
@@ -4238,7 +4238,7 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
         <translation>Importar desde &amp;Notepad++…</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+3"/>
         <source>Import &amp;plugin(s)…</source>
         <translation>Importar &amp;plugins…</translation>
     </message>
@@ -5964,7 +5964,16 @@ Keep this file in editor?</source>
         <translation>Temas importados: %1</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+26"/>
+        <source>Edita found your Notepad++ settings in %1. Import your shortcuts, macros, themes and languages now?
+
+You can do it later in Settings › Import › Import from Notepad++.</source>
+        <translation>Edita encontró tu configuración de Notepad++ en %1. ¿Importar ahora tus atajos, macros, temas y lenguajes?
+
+Puedes hacerlo después en Configuración › Importar › Importar desde Notepad++.</translation>
+    </message>
+    <message>
+        <location line="+28"/>
         <source>Nothing was imported.</source>
         <translation>No se importó nada.</translation>
     </message>
@@ -5984,7 +5993,8 @@ Keep this file in editor?</source>
         <translation>Los archivos que se reemplazaron están en %1</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-33"/>
+        <location line="+35"/>
         <location line="+2"/>
         <location line="+2"/>
         <source>Import from Notepad++</source>
@@ -6102,7 +6112,7 @@ Continue?</source>
         <translation>Configurar la sangría…</translation>
     </message>
     <message>
-        <location line="+161"/>
+        <location line="+164"/>
         <source>The YAML is not valid</source>
         <translation>El YAML no es válido</translation>
     </message>
@@ -10106,7 +10116,17 @@ Do you want to save your changes before switching themes?</source>
         <translation>Todas las órdenes, con buscador</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+36"/>
+        <source>Coming from Notepad++?</source>
+        <translation>¿Vienes de Notepad++?</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Import your shortcuts, macros, themes and languages →</source>
+        <translation>Importa tus atajos, macros, temas y lenguajes →</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>Recent files</source>
         <translation>Archivos recientes</translation>
     </message>
@@ -10146,12 +10166,12 @@ Do you want to save your changes before switching themes?</source>
         <translation>Atajos útiles</translation>
     </message>
     <message>
-        <location line="-125"/>
+        <location line="-140"/>
         <source>Show this page when there are no documents</source>
         <translation>Mostrar esta página cuando no hay documentos</translation>
     </message>
     <message>
-        <location line="+142"/>
+        <location line="+157"/>
         <source>Start typing to write in a new document · Esc to close</source>
         <translation>Escribe para empezar un documento nuevo · Esc para cerrar</translation>
     </message>

@@ -210,6 +210,21 @@ WelcomePage::WelcomePage(QWidget* parent)
     }
     main->addLayout(cards);
 
+    // ¿Vienes de Notepad++? Una franja que abre Configuración › Importar › Importar desde Notepad++
+    auto* importNpp = new Clickable(_content, [this] { emit importFromNppRequested(); });
+    importNpp->setObjectName(QStringLiteral("welcomeImportNpp"));
+    importNpp->setProperty("welcomePanel", true);
+    auto* importLayout = new QHBoxLayout(importNpp);
+    importLayout->setContentsMargins(18, 10, 18, 10);
+    auto* importTitle = new QLabel(tr("Coming from Notepad++?"), importNpp);
+    importTitle->setObjectName(QStringLiteral("welcomeCardTitle"));
+    importLayout->addWidget(importTitle);
+    auto* importText = new QLabel(tr("Import your shortcuts, macros, themes and languages →"), importNpp);
+    importText->setObjectName(QStringLiteral("welcomeDim"));
+    importLayout->addWidget(importText, 1);
+    main->addWidget(importNpp);
+    _importNpp = importNpp;
+
     // Dos columnas: recientes | apariencia y atajos
     auto* columns = new QHBoxLayout;
     columns->setSpacing(18);
@@ -429,6 +444,11 @@ QStringList WelcomePage::recentFileTexts() const
 QStringList WelcomePage::recentFolderTexts() const
 {
     return _folderPaths;
+}
+
+void WelcomePage::setNppImportVisible(bool visible)
+{
+    _importNpp->setVisible(visible);
 }
 
 bool WelcomePage::clickCard(const QString& objectName)

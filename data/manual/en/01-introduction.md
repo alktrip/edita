@@ -114,6 +114,9 @@ has shortcuts to create a file, open a file or a folder, the recent files and fo
 appearance (light, dark or follow the system, and the color theme) and a list of useful
 shortcuts. Start typing to write in a new document, or press Esc to close the page.
 
+**Coming from Notepad++?** opens {{actionImportFromNpp}}. It disappears once you have imported
+something.
+
 The page can be opened at any moment with {{actionWelcomePage}}, and turned off with the option
 at the bottom of the page or in {{actionPreferences}} (General page).
 

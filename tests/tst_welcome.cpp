@@ -12,6 +12,7 @@
 #include "ui/EditorView.h"
 #include "ui/Appearance.h"
 #include "ui/MainWindow.h"
+#include "ui/NppImport.h"
 #include "ui/WelcomePage.h"
 
 #include <QAction>
@@ -302,6 +303,34 @@ private slots:
         p.lightThemeName.clear();
         again->setPreferences(p);
         QTRY_VERIFY(again->isWelcomeVisible());
+    }
+
+    // Fase 121: «¿Vienes de Notepad++?» abre el asistente; desaparece después de importar algo
+    void importFromNotepadPlusPlusLink()
+    {
+        auto w = std::make_unique<MainWindow>();
+        auto owned = std::make_unique<FakePrompter>();
+        FakePrompter* prompter = owned.get();
+        w->setPrompter(std::move(owned));
+        QCoreApplication::processEvents();
+        QTRY_VERIFY(w->isWelcomeVisible());
+        WelcomePage* page = w->welcomePage();
+        auto* link = page->findChild<QWidget*>(QStringLiteral("welcomeImportNpp"));
+        QVERIFY(link);
+        QVERIFY(!link->isHidden());
+        int runs = 0;
+        w->setNppImportRunner([&](std::vector<nppimport::Source>) { ++runs; });
+        QVERIFY(page->clickCard(QStringLiteral("welcomeImportNpp")));
+        QCOMPARE(runs, 1);
+
+        prompter->confirmations.enqueue(false); // no reiniciar
+        const nppimport::Source source =
+            nppimport::scan(QStringLiteral(EDITA_FIXTURES_DIR "/nppimport/AppData/Roaming/Notepad++"));
+        QVERIFY(!w->importFromNpp(source, {nppimport::Item::Themes}).imported.isEmpty());
+        QVERIFY(link->isHidden());
+        w->close();
+        auto next = window(); // y no vuelve
+        QVERIFY(next->welcomePage()->findChild<QWidget*>(QStringLiteral("welcomeImportNpp"))->isHidden());
     }
 };
 

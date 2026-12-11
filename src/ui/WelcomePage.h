@@ -49,6 +49,8 @@ public:
     void setActionShortcuts(const QKeySequence& newFile, const QKeySequence& open, const QKeySequence& openFolder,
                             const QKeySequence& palette);
     void setShowOnStartup(bool show);
+    // «¿Vienes de Notepad++?»: se oculta después de importar algo (fase 121)
+    void setNppImportVisible(bool visible);
     // Al cambiar entre claro y oscuro: con hoja de estilo, la página no recibe PaletteChange
     void refreshStyle();
 
@@ -71,6 +73,7 @@ signals:
     // Se empezó a escribir sobre la página: el texto va al documento
     void typingStarted(const QString& text);
     void dismissRequested();
+    void importFromNppRequested();
 
 protected:
     void keyPressEvent(QKeyEvent* event) override;
@@ -90,6 +93,7 @@ private:
     QComboBox* _themes = nullptr;
     QButtonGroup* _modes = nullptr;
     QCheckBox* _showOnStartup = nullptr;
+    QWidget* _importNpp = nullptr;
     QStringList _filePaths;
     QStringList _folderPaths;
     QLabel* _cardKeys[4] = {};

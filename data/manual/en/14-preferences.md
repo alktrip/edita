@@ -120,7 +120,8 @@ independent configurations, start Edita with another `XDG_CONFIG_HOME`.
 ## Importing from Notepad++
 
 {{actionImportFromNpp}} (in **Settings › Import**) brings your Notepad++ settings to Edita in one
-step. Edita looks for them in Wine (`~/.wine`, `$WINEPREFIX`, `~/.local/share/wineprefixes`,
+step. The first time Edita starts and finds them, it asks whether to import them; the
+welcome page has a link too. Edita looks for them in Wine (`~/.wine`, `$WINEPREFIX`, `~/.local/share/wineprefixes`,
 Bottles and PlayOnLinux) and in Windows partitions mounted in `/media`, `/run/media` or `/mnt`.
 If they are not found, copy the folder `%APPDATA%\Notepad++` from Windows (type `%APPDATA%` in
 the Explorer address bar) and choose it with **Choose folder…**. For a portable Notepad++,

@@ -271,6 +271,12 @@ public:
     // Configuración › Importar › Importar desde Notepad++: importa, informa de lo hecho y ofrece
     // reiniciar si hace falta (fase 120)
     nppimport::Report importFromNpp(const nppimport::Source& source, const std::set<nppimport::Item>& items);
+    // Al arrancar (main.cpp): si hay una configuración de Notepad++ y nunca se ofreció, pregunta
+    // una vez si importarla. true si preguntó (fase 121)
+    bool offerNppImport(const QString& home, const QStringList& mountRoots = {});
+    // Cómo se abre el asistente con lo encontrado (el diálogo; las pruebas ponen el suyo)
+    void setNppImportRunner(std::function<void(std::vector<nppimport::Source>)> runner) { _nppImportRunner = std::move(runner); }
+    void showNppImport(std::vector<nppimport::Source> found);
     // Buscar › Buscar caracteres en un rango: el siguiente (o el anterior) con código Unicode entre
     // `low` y `high`, seleccionado. false si no hay
     bool findCharInRange(char32_t low, char32_t high, bool forward, bool wrap);
@@ -758,6 +764,7 @@ private:
     std::unique_ptr<Prompter> _prompter;
     std::function<bool(const QUrl&)> _openUrl = [](const QUrl& url) { return QDesktopServices::openUrl(url); };
     std::function<bool(const QString&)> _trashFile = [](const QString& path) { return QFile::moveToTrash(path); };
+    std::function<void(std::vector<nppimport::Source>)> _nppImportRunner;
     std::function<bool(const QStringList&)> _launchInstance;
     std::unique_ptr<SpellChecker> _spell;
     QStringList _spellCodes;                         // los diccionarios cargados

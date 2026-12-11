@@ -33,8 +33,10 @@
 
 #include <QApplication>
 #include <QCommandLineParser>
+#include <QDir>
 #include <QFileInfo>
 #include <QFileOpenEvent>
+#include <QTimer>
 
 #include <functional>
 
@@ -152,6 +154,9 @@ int main(int argc, char* argv[])
         window.openFromOtherInstance(r, /*raise*/ true);
     };
     window.notifyPluginsReady(); // NPPN_READY: todo listo
+    // ¿Vienes de Notepad++? Si su configuración está en Wine o en Windows, se ofrece una vez
+    if (firstInstance)
+        QTimer::singleShot(0, &window, [&window] { window.offerNppImport(QDir::homePath()); });
 
     edita::InstanceServer server;
     if (firstInstance && server.listen(socket))

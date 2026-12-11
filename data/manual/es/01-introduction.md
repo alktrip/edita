@@ -117,6 +117,8 @@ carpetas recientes, la apariencia (claro, oscuro o seguir al sistema, y el tema 
 lista de atajos útiles. Empieza a escribir para hacerlo en un documento nuevo, o pulsa Esc para
 cerrar la página.
 
+**¿Vienes de Notepad++?** abre {{actionImportFromNpp}}. Desaparece cuando ya importaste algo.
+
 La página se abre en cualquier momento con {{actionWelcomePage}}, y se desactiva con la casilla
 que está al pie de la página o en {{actionPreferences}} (página General).
 

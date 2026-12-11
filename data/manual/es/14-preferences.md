@@ -119,7 +119,8 @@ tener varias configuraciones independientes, arranca Edita con otro `XDG_CONFIG_
 ## Importar desde Notepad++
 
 {{actionImportFromNpp}} (en **Configuración › Importar**) trae tu configuración de Notepad++ a Edita
-en un solo paso. Edita la busca en Wine (`~/.wine`, `$WINEPREFIX`, `~/.local/share/wineprefixes`,
+en un solo paso. La primera vez que Edita arranca y la encuentra, pregunta si quieres importarla; la
+página de inicio también tiene un enlace. Edita la busca en Wine (`~/.wine`, `$WINEPREFIX`, `~/.local/share/wineprefixes`,
 Bottles y PlayOnLinux) y en las particiones de Windows montadas en `/media`, `/run/media` o `/mnt`.
 Si no la encuentra, copia la carpeta `%APPDATA%\Notepad++` desde Windows (escribe `%APPDATA%` en
 la barra de direcciones del Explorador) y elígela con **Elegir carpeta…**. Para un Notepad++
