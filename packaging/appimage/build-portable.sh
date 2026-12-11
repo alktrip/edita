@@ -72,7 +72,7 @@ if [[ ! -f $ROOT/.edita-ready ]]; then
     inside "
         set -e
         apt-get update
-        apt-get install -y --no-install-recommends ca-certificates curl file git g++-12 make ninja-build pkg-config \
+        apt-get install -y --no-install-recommends ca-certificates curl file git g++-12 make ninja-build patchelf pkg-config \
             python3-dev python3-pip python3-venv libzip-dev zlib1g-dev libssl-dev libhunspell-dev \
             libgl-dev libegl-dev libglx-dev libopengl-dev libxkbcommon-dev libxkbcommon-x11-0 \
             libfontconfig1-dev libfreetype-dev libdbus-1-3 libglib2.0-0 \
@@ -97,6 +97,11 @@ fi
 if [[ ! -x $ROOT/usr/bin/dpkg-shlibdeps ]]; then
     log "Añadiendo dpkg-shlibdeps (dpkg-dev) al sistema base, para el paquete .deb"
     inside "apt-get update && apt-get install -y --no-install-recommends dpkg-dev"
+fi
+
+if [[ ! -x $ROOT/usr/bin/patchelf ]]; then
+    log "Añadiendo patchelf al sistema base (fase 122: el ejecutable pide el libexpat incluido)"
+    inside "apt-get update && apt-get install -y --no-install-recommends patchelf"
 fi
 
 if [[ ! -x $ROOT/usr/bin/rpmbuild ]]; then

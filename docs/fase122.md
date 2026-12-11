@@ -18,8 +18,14 @@ No tiene que ver con el código de la fase 121. Afecta a cualquier paquete compi
 
 ## La corrección
 
-`packaging/appimage/build-appimage.sh` copia el `libexpat.so.1` del sistema de compilación (el que usa ese `libpython`) a `usr/lib`, junto a `libpython`, que tiene `RUNPATH $ORIGIN`. El `.deb` y el `.rpm` salen del mismo AppDir. Si no encuentra la biblioteca, el script se detiene.
+En dos pasos:
+
+1. `packaging/appimage/build-appimage.sh` copia el `libexpat.so.1` del sistema de compilación (el que usa ese `libpython`) a `usr/lib`, junto a `libpython`, que tiene `RUNPATH $ORIGIN`. Si no encuentra la biblioteca, el script se detiene. Con eso pasó Fedora 41, pero Debian 12 seguía fallando. Allí el `fontconfig` del sistema carga su `libexpat` (2.5.0, sin la función) al arrancar Edita. Cuando luego se carga Python Script, el enlazador reutiliza la biblioteca ya cargada con ese nombre (`libexpat.so.1`) en lugar de la del paquete.
+2. El ejecutable pide `libexpat.so.1` directamente (`patchelf --add-needed`). Así la nuestra se carga primero, desde `usr/lib`, y `fontconfig` usa también esa. libexpat es compatible hacia atrás. `patchelf` se añadió a la CI (trabajo `appimage`) y al sistema base de `build-portable.sh`.
+
+El `.deb` y el `.rpm` salen del mismo AppDir.
 
 ## Verificación
 
-Las pruebas de aceptación en las siete distribuciones de la CI, con Debian 12 y Fedora 41.
+- El paquete del primer paso, en un contenedor de Debian 12 con `patchelf --add-needed` aplicado a mano: 16 de 16 escenarios de aceptación.
+- Las pruebas de aceptación en las siete distribuciones de la CI.

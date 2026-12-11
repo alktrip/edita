@@ -126,7 +126,9 @@ if [[ -f $PLUGINS/PythonScript/PythonScript.so ]]; then
     # de AppImage, la de las bibliotecas que «todo sistema tiene». Pero una actualización de
     # seguridad del libpython3.10 de Ubuntu 22.04 (diciembre de 2026) usa XML_SetHashSalt16Bytes,
     # que el libexpat de Debian 12 y Fedora 41 no tiene, y Python Script no se cargaba. La del
-    # sistema de compilación va junto a libpython, que la busca ahí (RUNPATH $ORIGIN)
+    # sistema de compilación va en usr/lib, y el ejecutable la pide directamente: si no, la carga
+    # antes el fontconfig del sistema (con la suya, más antigua) y libpython reutiliza esa. Es
+    # compatible hacia atrás: fontconfig funciona igual con la nuestra
     LIBPYTHON=$(ldd "$PLUGINS/PythonScript/PythonScript.so" | awk '/libpython3/ {print $3; exit}')
     EXPAT=$(ldd "$LIBPYTHON" | awk '/libexpat\.so\.1/ {print $3; exit}')
     if [[ -z $EXPAT ]]; then
@@ -135,6 +137,8 @@ if [[ -f $PLUGINS/PythonScript/PythonScript.so ]]; then
     fi
     mkdir -p "$APPDIR/usr/lib"
     cp -L "$EXPAT" "$APPDIR/usr/lib/libexpat.so.1"
+    command -v patchelf >/dev/null || { echo "Falta patchelf" >&2; exit 1; }
+    patchelf --add-needed libexpat.so.1 "$APPDIR/usr/bin/edita"
 fi
 
 # --- 3 y 4. Dependencias, Qt y AppImage ---------------------------------------------------
