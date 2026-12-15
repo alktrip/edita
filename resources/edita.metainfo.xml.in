@@ -131,7 +131,7 @@
   </requires>
 
   <releases>
-    <release version="1.0.0" date="2026-12-14" type="stable">
+    <release version="1.0.0" date="2026-12-15" type="stable">
       <url type="details">https://github.com/alktrip/edita/releases/tag/v1.0.0</url>
       <description>
         <p>The first stable release. Since 1.0.0-rc.8, only fixes: rainbow brackets follow the theme, path completion with non-ASCII names, faster function completion, Structured Text colors in every theme, and a snippet overflow.</p>
