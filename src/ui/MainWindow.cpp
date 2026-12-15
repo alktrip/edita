@@ -10280,8 +10280,13 @@ void MainWindow::restoreSession(const Session& session, QStringList* missing)
                 }
             }
             Buffer* buf = _documents.buffer(id);
+            // Como N++ (#18755): un lenguaje del usuario con el nombre de uno incluido gana,
+            // igual que su extensión gana a la del incluido
+            const bool userNamed = _syntax.userLanguages().find(f.languageName) != nullptr;
             bool known = false;
             const LangType lang = langTypeFromMenuName(f.languageName.toStdString(), &known);
+            if (userNamed)
+                known = false;
             if (known && lang != buf->language() && !buf->isLargeFile())
                 buf->setLanguage(lang, /*fromMenu*/ true); // distinto del detectado: lo eligió el usuario
             else if (!known && _syntax.userLanguages().find(f.languageName) && buf->userLanguage() != f.languageName)

@@ -272,6 +272,50 @@ private slots:
         QCOMPARE(y.current()->userLanguage(), QStringLiteral("Mini"));
     }
 
+    // N++ #18755: un lenguaje del usuario con el nombre de uno incluido («PowerShell») gana
+    // al restaurar la sesión, igual que su extensión gana a la del lenguaje incluido
+    void sessionPrefersUserLanguageWithBuiltinName()
+    {
+        UserLanguage lang = sampleLanguage();
+        lang.name = QStringLiteral("PowerShell");
+        lang.extensions.clear();
+        UserLanguages::writeFile(QDir(configDir()).filePath("userDefineLangs/ps.xml"), {lang});
+        writeFile(file("script.txt"), "si fin\n");
+        {
+            Window x;
+            x.w().setSessionEnabled(true);
+            x.w().openFile(file("script.txt"));
+            x.w().setUserLanguage(QStringLiteral("PowerShell"));
+            QCOMPARE(x.current()->language(), LangType::User);
+            QVERIFY(x.w().close());
+        }
+        Session s;
+        QVERIFY(readSessionFile(QDir(configDir()).filePath("session.xml"), s));
+        QCOMPARE(s.mainView.at(0).languageName, QStringLiteral("PowerShell"));
+        Window y;
+        QVERIFY(y.w().restoreLastSession());
+        QCOMPARE(y.current()->language(), LangType::User);
+        QCOMPARE(y.current()->userLanguage(), QStringLiteral("PowerShell"));
+        QCOMPARE(y.styleAt(0), 4); // "si": Palabras 1 del lenguaje del usuario
+    }
+
+    // Sin un lenguaje del usuario con ese nombre, la sesión sigue eligiendo el incluido
+    void sessionKeepsBuiltinLanguageWithoutUserLanguage()
+    {
+        writeFile(file("script.txt"), "Write-Host 1\n");
+        {
+            Window x;
+            x.w().setSessionEnabled(true);
+            x.w().openFile(file("script.txt"));
+            x.w().setLanguage(LangType::PowerShell);
+            QVERIFY(x.w().close());
+        }
+        Window y;
+        QVERIFY(y.w().restoreLastSession());
+        QCOMPARE(y.current()->language(), LangType::PowerShell);
+        QVERIFY(y.current()->userLanguage().isEmpty());
+    }
+
     void dialogCreatesEditsAndRemovesLanguages()
     {
         writeFile(file("doc.nuevo"), "hola mundo // fin\n");
