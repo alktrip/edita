@@ -65,6 +65,9 @@ jobs:
           ASAN_OPTIONS: detect_leaks=0:halt_on_error=1:detect_stack_use_after_return=0
           UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
           QT_QPA_PLATFORM: offscreen
+          # Con los sanitizadores, textFiles (21 codificaciones x 20000 variantes) tarda unos 6 min:
+          # más que los 5 min que QtTest da por omisión a cada prueba (issue #1)
+          QTEST_FUNCTION_TIMEOUT: '3600000'
           EDITA_FUZZ_OUTPUT: ${{ github.workspace }}/fuzz-failures
         run: |
           seed=${SEED_INPUT:-$(date -u +%Y%m%d)}
