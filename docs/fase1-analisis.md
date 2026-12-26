@@ -395,6 +395,7 @@ Pedidas después de terminar el MVP; cada una con el mismo método (estudiar el 
 | 119 — Preparar la 1.0 | Notas y metainfo de `release/1.0.0` desde la rc 8; lista del lanzamiento | ✅ [fase119.md](fase119.md) |
 | 122 — libexpat con Python | El paquete lleva el libexpat que necesita su libpython (Debian 12, Fedora 41) | ✅ [fase122.md](fase122.md) |
 | 123 — UDL antes que el incluido en la sesión | Un lenguaje del usuario con el nombre de uno incluido se restaura como UDL (N++ #18755) | ✅ [fase123.md](fase123.md) |
+| 126 — Lista de funciones con `mainExpr` vacío | Un `<classRange>` sin expresión ya no deja la Lista de funciones en un ciclo infinito (N++ fe922d8ae) | ✅ [fase126.md](fase126.md) |
 
 ---
 

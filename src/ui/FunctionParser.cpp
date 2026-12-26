@@ -246,7 +246,8 @@ sptr_t FunctionZoneParser::bodyClosePos(ScintillaEditBase& view, sptr_t begin, c
 void FunctionZoneParser::classParse(ScintillaEditBase& view, std::vector<FunctionInfo>& found, Zones& scannedZones,
                                     const Zones& commentZones, sptr_t begin, sptr_t end)
 {
-    if (begin >= end)
+    // Una expresión vacía coincide siempre en el mismo sitio: el ciclo no avanzaría (N++ fe922d8ae)
+    if (begin >= end || _rangeExpr.empty())
         return;
     view.send(SCI_SETSEARCHFLAGS, kSearchFlags);
     sptr_t targetStart = searchInTarget(view, _rangeExpr, begin, end);
