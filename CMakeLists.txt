@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
 
 project(Edita
-    VERSION 1.0.0
+    VERSION 1.0.1
     DESCRIPTION "Editor de texto nativo para Linux inspirado en Notepad++"
     HOMEPAGE_URL "https://github.com/alktrip/edita"
     LANGUAGES C CXX)
