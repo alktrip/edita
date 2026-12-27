@@ -126,7 +126,7 @@ Después del MVP:
 - Fase 119: **la 1.0, lista para el 14 de diciembre**: las notas y el metainfo de la rama `release/1.0.0` cuentan las correcciones desde la rc 8, y [lanzamiento-1.0.md](lanzamiento-1.0.md) tiene la lista de pasos de ese día.
 - Fase 122: **Python Script en Debian 12 y Fedora 41**: una actualización de seguridad de Ubuntu hizo que el Python incluido necesitara un libexpat más nuevo que el de esas distribuciones; ahora el paquete lleva el suyo. Lo detectaron las pruebas de aceptación antes de publicar.
 - Fase 123: **un lenguaje del usuario gana al incluido del mismo nombre** al restaurar la sesión, como en Notepad++ (#18755).
-- Fase 126: **la Lista de funciones ya no se cuelga** con un analizador cuyo `<classRange>` tiene `mainExpr` vacío, como en Notepad++ (fe922d8ae).
+- Fase 126: **protección en la Lista de funciones** ante un `<classRange>` con `mainExpr` vacío, como en Notepad++ (fe922d8ae). En Edita no se podía provocar desde los archivos: el cargador ya ignoraba ese `<classRange>`.
 - Fase 127: **preparar la 1.0.1**: versión, notas y metainfo de `release/1.0.1`, solo con correcciones; el fuzzing nocturno da más tiempo a cada prueba (issue #1).
 
 Plan en [fase1-analisis.md](fase1-analisis.md);

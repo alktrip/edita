@@ -134,8 +134,8 @@
     <release version="1.0.1" date="2026-12-26" type="stable">
       <url type="details">https://github.com/alktrip/edita/releases/tag/v1.0.1</url>
       <description>
-        <p>Bug fixes from Notepad++: the Function List no longer hangs with an empty mainExpr, and a user-defined language named like a built-in one is kept when the session is restored.</p>
-        <p xml:lang="es">Correcciones traídas de Notepad++: la Lista de funciones ya no se cuelga con un mainExpr vacío, y un lenguaje del usuario con el nombre de uno incluido se conserva al restaurar la sesión.</p>
+        <p>Bug fixes from Notepad++: a user-defined language named like a built-in one is kept when the session is restored, and a safeguard in the Function List against an empty class expression.</p>
+        <p xml:lang="es">Correcciones traídas de Notepad++: un lenguaje del usuario con el nombre de uno incluido se conserva al restaurar la sesión, y una protección en la Lista de funciones ante una expresión de clases vacía.</p>
       </description>
     </release>
     <release version="1.0.0" date="2026-12-15" type="stable">

@@ -1,4 +1,4 @@
-# Fase 126 — La Lista de funciones ya no se cuelga con un `mainExpr` vacío
+# Fase 126 — Protección de la Lista de funciones ante un `mainExpr` vacío
 
 Fecha: 2026-12-26
 
@@ -10,10 +10,14 @@ La corrección: `FunctionZoneParser::classParse` sale sin buscar cuando la expre
 
 ## Edita
 
-`FunctionZoneParser::classParse` en `src/ui/FunctionParser.cpp` es una traducción del mismo código y tenía el mismo error. Un archivo de `functionList` hecho a mano, o uno de un plugin, con `mainExpr=""` dejaba a Edita sin responder al abrir un documento de ese lenguaje.
+`FunctionZoneParser::classParse` en `src/ui/FunctionParser.cpp` es una traducción del mismo código y tiene el mismo ciclo. Pero en Edita **no se podía provocar desde los archivos de configuración**: `FunctionParsers::load` solo crea un analizador de zonas cuando `<classRange>` tiene un `mainExpr` no vacío. Con `mainExpr=""` el `<classRange>` se ignora. Solo se llegaba al ciclo construyendo el analizador desde código con una expresión vacía.
 
-Se aplica la misma condición que en Notepad++: sin expresión, no hay zonas de clase que buscar.
+Se aplica la misma condición que en Notepad++ como protección: sin expresión, no hay zonas de clase que buscar. Así `classParse` no depende de que quien lo llama haya filtrado la expresión.
+
+Se comprobó además que una expresión no vacía que coincide con cero caracteres (`x*`) no provoca el ciclo: el analizador termina sin encontrar nada, con y sin símbolos de apertura y cierre.
+
+Esto se descubrió en la prueba a mano de la 1.0.1 (fase 127). Hasta entonces, esta página decía que un `functionList` hecho a mano con `mainExpr=""` dejaba a Edita sin responder. No era cierto.
 
 ## Pruebas
 
-En `tests/tst_panels.cpp`, `classRangeWithEmptyMainExpr`: un analizador de zonas con `mainExpr` vacío analiza un texto con una clase y termina sin encontrar funciones. Sin la corrección, la prueba no termina.
+En `tests/tst_panels.cpp`, `classRangeWithEmptyMainExpr`: un analizador de zonas con `mainExpr` vacío analiza un texto con una clase y termina sin encontrar funciones. Sin la corrección, la prueba no termina (el analizador se construye desde código, sin pasar por el cargador de XML).
