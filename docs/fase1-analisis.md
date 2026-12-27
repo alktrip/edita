@@ -394,6 +394,9 @@ Pedidas después de terminar el MVP; cada una con el mismo método (estudiar el 
 | 118 — Fuzzing nocturno | `fuzzing.yml` diario con ASan/UBSan, 20 000 variantes, issue automático | ✅ [fase118.md](fase118.md) |
 | 119 — Preparar la 1.0 | Notas y metainfo de `release/1.0.0` desde la rc 8; lista del lanzamiento | ✅ [fase119.md](fase119.md) |
 | 122 — libexpat con Python | El paquete lleva el libexpat que necesita su libpython (Debian 12, Fedora 41) | ✅ [fase122.md](fase122.md) |
+| 123 — UDL antes que el incluido en la sesión | Un lenguaje del usuario con el nombre de uno incluido se restaura como UDL (N++ #18755) | ✅ [fase123.md](fase123.md) |
+| 126 — Lista de funciones con `mainExpr` vacío | `classParse` no busca con una expresión vacía; protección, porque el cargador ya ignoraba ese `<classRange>` (N++ fe922d8ae) | ✅ [fase126.md](fase126.md) |
+| 127 — Preparar la 1.0.1 | Versión, notas y metainfo de `release/1.0.1`; revisión de los arreglos de N++ desde la base | ✅ [fase127.md](fase127.md) |
 
 ---
 

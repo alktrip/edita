@@ -204,6 +204,19 @@ private slots:
                                      "after_indented"}));
     }
 
+    // Fase 126: un <classRange> con mainExpr vacío ya no deja la Lista de funciones en un
+    // ciclo infinito (la búsqueda vacía coincide siempre en el mismo sitio; N++ fe922d8ae)
+    void classRangeWithEmptyMainExpr()
+    {
+        FunctionZoneParser parser("vacio", "Vacío", {}, {}, "{", "}", {"\\w+"}, "\\w+\\(\\)", {"\\w+"});
+        ScintillaEditBase view;
+        const char* text = "class Uno {\n  f()\n}\n";
+        view.send(SCI_SETTEXT, 0, reinterpret_cast<sptr_t>(text));
+        std::vector<FunctionInfo> found;
+        parser.parse(view, found, 0, view.send(SCI_GETLENGTH));
+        QVERIFY(found.empty());
+    }
+
     void functionListFollowsTheDocument()
     {
         Window x;
