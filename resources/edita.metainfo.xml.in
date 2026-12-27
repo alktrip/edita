@@ -131,7 +131,7 @@
   </requires>
 
   <releases>
-    <release version="1.0.1" date="2026-12-26" type="stable">
+    <release version="1.0.1" date="2026-12-27" type="stable">
       <url type="details">https://github.com/alktrip/edita/releases/tag/v1.0.1</url>
       <description>
         <p>Bug fixes from Notepad++: a user-defined language named like a built-in one is kept when the session is restored, and a safeguard in the Function List against an empty class expression.</p>

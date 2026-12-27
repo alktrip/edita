@@ -13,7 +13,7 @@ La rama `release/1.0.1` sale de la etiqueta `v1.0.0` y solo lleva correcciones. 
 ## Qué cambia en la rama
 
 - `CMakeLists.txt`: versión 1.0.1, sin sufijo.
-- `resources/edita.metainfo.xml.in`: `<release version="1.0.1">` con fecha provisional 2026-12-26. Si se publica otro día, se cambia la fecha.
+- `resources/edita.metainfo.xml.in`: `<release version="1.0.1">` con la fecha de publicación, 2026-12-27.
 - `packaging/release-notes/v1.0.1.md`: las notas, en español y en inglés.
 
 ## Otros arreglos de Notepad++ desde la base de Edita
@@ -48,4 +48,4 @@ Otro hallazgo, de antes de la 1.0.1 y no relacionado con estas correcciones: un 
 - [x] `ctest` completo con GCC 12 (`build-portable/ci12.sh`): 81 de 81, sin `tst_recipes`, que en ese chroot falla siempre.
 - [x] CI de la rama en verde (ejecución 52016815906), con las pruebas de aceptación en siete distribuciones. El fuzzing con la semilla 20261224 también pasa (ejecución 52016818488).
 - [x] Prueba a mano del AppImage de la CI.
-- [ ] El autor da el visto bueno. Entonces: fecha del metainfo, etiqueta `v1.0.1` y merge de la rama a `main`.
+- [x] El autor dio el visto bueno el 2026-12-27: fecha del metainfo, etiqueta `v1.0.1` y merge de la rama a `main`.
