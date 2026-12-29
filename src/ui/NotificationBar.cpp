@@ -6,6 +6,8 @@
 
 #include "ui/Appearance.h"
 
+#include <algorithm>
+
 #include <QApplication>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -84,9 +86,12 @@ void NotificationBar::present(const Notice& notice)
     _showing = true;
     applyColors(notice.kind);
     QStringList lines = notice.text.split(QLatin1Char('\n'), Qt::SkipEmptyParts);
-    QString body;
-    for (int i = 0; i < lines.size() && i < kMaxLines; ++i)
-        body += (i ? QStringLiteral("<br>") : QString()) + lines[i].toHtmlEscaped();
+    // Sin «i ? "<br>" : ""» dentro del bucle: Clang 17 (Xcode 16.4) lo compila mal con -O3 y Edita se
+    // cerraba con cualquier aviso de dos líneas o más
+    QStringList shown = lines.first(std::min<qsizetype>(lines.size(), kMaxLines));
+    for (QString& line : shown)
+        line = line.toHtmlEscaped();
+    QString body = shown.join(QStringLiteral("<br>"));
     if (lines.size() > kMaxLines)
         body += QStringLiteral("<br><i>") + tr("…and %n more", nullptr, static_cast<int>(lines.size() - kMaxLines)).toHtmlEscaped()
               + QStringLiteral("</i>");
