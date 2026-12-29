@@ -6652,8 +6652,7 @@ PluginsAdminContext MainWindow::pluginsAdminContext() const
         recipeDirs.prepend(extra);
     context.recipes = loadRecipes(recipeDirs);
     context.sdk = findPluginSdk();
-    context.buildRoot = QDir(QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation))
-                            .filePath(QString::fromUtf8(kAppId) + QStringLiteral("/plugin-builds"));
+    context.buildRoot = QDir(paths::cacheDir()).filePath(QStringLiteral("plugin-builds"));
     context.localPackagesDir = QDir(context.userPluginsDir).filePath(QStringLiteral("local"));
 
     if (_plugins) {

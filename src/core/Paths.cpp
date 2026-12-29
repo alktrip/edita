@@ -117,6 +117,14 @@ bool ensureConfigDir()
     return QDir().mkpath(configDir());
 }
 
+QString cacheDir()
+{
+    // Como baseConfigDir(): $XDG_CACHE_HOME manda también en macOS
+    const QString xdg = qEnvironmentVariable("XDG_CACHE_HOME");
+    const QString base = xdg.isEmpty() ? QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) : xdg;
+    return QDir(base).filePath(appId());
+}
+
 void useOwnQtSettings()
 {
     QSettings::setPath(QSettings::NativeFormat, QSettings::UserScope, configDir());
