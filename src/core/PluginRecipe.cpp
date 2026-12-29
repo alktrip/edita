@@ -389,7 +389,21 @@ QStringList missingRequirements(const QStringList& requirements)
                 && QStandardPaths::findExecutable(QStringLiteral("g++")).isEmpty()
                 && QStandardPaths::findExecutable(QStringLiteral("clang++")).isEmpty())
                 missing << QObject::tr("a C++ compiler (g++ or clang++)");
+#ifdef Q_OS_MACOS
+            // /usr/bin/c++ está siempre: sin las herramientas de Apple solo ofrece instalarlas
+            else if (QProcess xcode; [&] {
+                         xcode.start(QStringLiteral("/usr/bin/xcode-select"), {QStringLiteral("-p")});
+                         return !xcode.waitForFinished(10000) || xcode.exitCode() != 0;
+                     }())
+                missing << QObject::tr("Apple's developer tools (run “xcode-select --install” in Terminal)");
+#endif
         } else if (QStandardPaths::findExecutable(requirement).isEmpty()) {
+#ifdef Q_OS_MACOS
+            if (requirement == QLatin1String("cmake")) {
+                missing << QObject::tr("CMake (download it from cmake.org and drag it to Applications, or run “brew install cmake” in Terminal)");
+                continue;
+            }
+#endif
             missing << requirement;
         }
     }

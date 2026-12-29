@@ -514,6 +514,15 @@ private slots:
 
         QVERIFY(missingRequirements({"cmake", "c++"}).isEmpty());
         QCOMPARE(missingRequirements({"no-existe-esta-orden", "pkg-config:no-existe-este-modulo"}).size(), 2);
+#ifdef Q_OS_MACOS
+        // Sin CMake, el aviso dice cómo instalarlo
+        const QByteArray path = qgetenv("PATH");
+        qputenv("PATH", QFile::encodeName(_tmp.path()));
+        const QStringList missing = missingRequirements({"cmake"});
+        qputenv("PATH", path);
+        QCOMPARE(missing.size(), 1);
+        QVERIFY(missing.first().contains(QStringLiteral("cmake.org")));
+#endif
     }
 
     void builderCompilesAnUpstreamPlugin()

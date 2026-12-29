@@ -571,6 +571,7 @@ bool PluginsAdminDialog::buildFromRecipe(const PluginRecipe& recipe, QByteArray&
     requirements << QStringLiteral("cmake") << QStringLiteral("c++");
     if (!recipe.patches.isEmpty())
         requirements << QStringLiteral("patch");
+    requirements.removeDuplicates();
     if (const QStringList missing = missingRequirements(requirements); !missing.isEmpty()) {
         *error = tr("to build it, the system is missing: %1").arg(missing.join(QStringLiteral(", ")));
         return false;

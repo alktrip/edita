@@ -72,7 +72,7 @@ void addUserToolsToPath()
 {
     QByteArrayList path = qgetenv("PATH").split(':');
     for (const char* dir : {"/opt/homebrew/bin", "/usr/local/bin", "/Applications/CMake.app/Contents/bin"}) {
-        if (!path.contains(dir) && QFileInfo(QString::fromLatin1(dir)).isDir())
+        if (!path.contains(dir)) // aunque aún no exista: CMake se puede instalar con Edita abierto
             path << dir;
     }
     path.removeAll(QByteArray());

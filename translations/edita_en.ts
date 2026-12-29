@@ -4,7 +4,7 @@
 <context>
     <name>edita::CommandPalette</name>
     <message numerus="yes">
-        <location filename="../src/ui/CommandPalette.cpp" line="+340"/>
+        <location filename="../../../src/ui/CommandPalette.cpp" line="+340"/>
         <source>%n result(s)</source>
         <translation>
             <numerusform>%n result</numerusform>
@@ -15,7 +15,7 @@
 <context>
     <name>edita::FindBar</name>
     <message numerus="yes">
-        <location filename="../src/ui/FindBar.cpp" line="+279"/>
+        <location filename="../../../src/ui/FindBar.cpp" line="+279"/>
         <source>%n result(s)</source>
         <translation>
             <numerusform>%n result</numerusform>
@@ -34,7 +34,7 @@
 <context>
     <name>edita::GitBlame</name>
     <message numerus="yes">
-        <location filename="../src/ui/GitBlame.cpp" line="+209"/>
+        <location filename="../../../src/ui/GitBlame.cpp" line="+209"/>
         <source>%n minute(s) ago</source>
         <translation>
             <numerusform>%n minute ago</numerusform>
@@ -77,7 +77,7 @@
 <context>
     <name>edita::GitChanges</name>
     <message numerus="yes">
-        <location filename="../src/ui/GitChanges.cpp" line="+332"/>
+        <location filename="../../../src/ui/GitChanges.cpp" line="+332"/>
         <source>Added since the last commit: %n line(s)</source>
         <translation>
             <numerusform>Added since the last commit: %n line</numerusform>
@@ -88,7 +88,7 @@
 <context>
     <name>edita::LocalHistoryPanel</name>
     <message numerus="yes">
-        <location filename="../src/ui/LocalHistoryPanel.cpp" line="+99"/>
+        <location filename="../../../src/ui/LocalHistoryPanel.cpp" line="+99"/>
         <source>%1: %n saved version(s)</source>
         <translation>
             <numerusform>%1: %n saved version</numerusform>
@@ -99,7 +99,7 @@
 <context>
     <name>edita::MainWindow</name>
     <message numerus="yes">
-        <location filename="../src/ui/MainWindow.cpp" line="+3224"/>
+        <location filename="../../../src/ui/MainWindow.cpp" line="+3230"/>
         <source>Compare: %1 changed, %2 added, %3 removed lines in %n block(s)</source>
         <translation>
             <numerusform>Compare: %1 changed, %2 added, %3 removed lines in %n block</numerusform>
@@ -131,7 +131,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location line="+2296"/>
+        <location line="+2307"/>
         <source> time(s)</source>
         <translation>
             <numerusform> time</numerusform>
@@ -139,7 +139,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location line="+3659"/>
+        <location line="+3658"/>
         <source>Replace All: %Ln occurrence(s) were replaced %1</source>
         <translation>
             <numerusform>Replace All: %Ln occurrence was replaced %1</numerusform>
@@ -231,7 +231,7 @@
 <context>
     <name>edita::NotificationBar</name>
     <message numerus="yes">
-        <location filename="../src/ui/NotificationBar.cpp" line="+91"/>
+        <location filename="../../../src/ui/NotificationBar.cpp" line="+91"/>
         <source>…and %n more</source>
         <translation>
             <numerusform>…and %n more</numerusform>
@@ -242,7 +242,7 @@
 <context>
     <name>edita::PluginsAdminDialog</name>
     <message numerus="yes">
-        <location filename="../src/ui/PluginsAdminDialog.cpp" line="+446"/>
+        <location filename="../../../src/ui/PluginsAdminDialog.cpp" line="+446"/>
         <source>%n plugin(s) will be installed.</source>
         <translation>
             <numerusform>%n plugin will be installed.</numerusform>
@@ -258,7 +258,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location line="+189"/>
+        <location line="+190"/>
         <source>%n plugin(s) will be removed.</source>
         <translation>
             <numerusform>%n plugin will be removed.</numerusform>
@@ -285,7 +285,7 @@
 <context>
     <name>edita::RecipeBuilder</name>
     <message numerus="yes">
-        <location filename="../src/core/PluginRecipe.cpp" line="+612"/>
+        <location filename="../../../src/core/PluginRecipe.cpp" line="+637"/>
         <source>Fixed the Windows #include lines (case, \) in %n file(s)</source>
         <translation>
             <numerusform>Fixed the Windows #include lines (case, \) in %n file</numerusform>
@@ -296,7 +296,7 @@
 <context>
     <name>edita::RegexTesterPanel</name>
     <message numerus="yes">
-        <location filename="../src/ui/RegexTester.cpp" line="+351"/>
+        <location filename="../../../src/ui/RegexTester.cpp" line="+351"/>
         <source>%n match(es)</source>
         <translation>
             <numerusform>%n match</numerusform>
@@ -315,7 +315,7 @@
 <context>
     <name>edita::SearchResultsPanel</name>
     <message numerus="yes">
-        <location filename="../src/ui/SearchResultsPanel.cpp" line="+42"/>
+        <location filename="../../../src/ui/SearchResultsPanel.cpp" line="+42"/>
         <source>(%Ln hit(s))</source>
         <translation>
             <numerusform>(%Ln hit)</numerusform>
@@ -350,7 +350,7 @@
 <context>
     <name>edita::TaskOutputPanel</name>
     <message numerus="yes">
-        <location filename="../src/ui/TaskOutputPanel.cpp" line="+108"/>
+        <location filename="../../../src/ui/TaskOutputPanel.cpp" line="+108"/>
         <source>%n error(s)</source>
         <translation>
             <numerusform>%n error</numerusform>
@@ -369,7 +369,7 @@
 <context>
     <name>edita::TodoPanel</name>
     <message numerus="yes">
-        <location filename="../src/ui/TodoPanel.cpp" line="+115"/>
+        <location filename="../../../src/ui/TodoPanel.cpp" line="+115"/>
         <source>%n comment(s)</source>
         <translation>
             <numerusform>%n comment</numerusform>
