@@ -86,11 +86,23 @@ extern "C" NppFuncItem* npp_plugin_getFuncsArray(int*);
 extern "C" const char* npp_plugin_getName();
 extern "C" EditaFuncItem* npp_plugin_getFuncsArray(int*);
 #endif
+// Las opcionales. DllMain, con enlace de C++ (lo habitual) o de C
+#ifdef __APPLE__
+// El enlazador de Apple no deja sin definir una función débil: aquí tienen una definición
+// débil que no hace nada, y la del plugin, si la hay, la sustituye al enlazar. Ocultas: el
+// cargador no las une con las de otro plugin
+#define EDITA_COMPAT_OPTIONAL __attribute__((weak, visibility("hidden")))
+extern "C" EDITA_COMPAT_OPTIONAL void npp_plugin_beNotified(SCNotification*) {}
+extern "C" EDITA_COMPAT_OPTIONAL LRESULT npp_plugin_messageProc(UINT, WPARAM, LPARAM) { return 0; }
+EDITA_COMPAT_OPTIONAL BOOL DllMain(HANDLE, DWORD, LPVOID) { return TRUE; }
+extern "C" BOOL edita_compat_DllMain_c(HANDLE, DWORD, LPVOID) __asm__("_DllMain");
+extern "C" EDITA_COMPAT_OPTIONAL BOOL edita_compat_DllMain_c(HANDLE, DWORD, LPVOID) { return TRUE; }
+#else
 extern "C" void npp_plugin_beNotified(SCNotification*) __attribute__((weak));
 extern "C" LRESULT npp_plugin_messageProc(UINT, WPARAM, LPARAM) __attribute__((weak));
-// DllMain con enlace de C++ (lo habitual) o de C
 BOOL DllMain(HANDLE, DWORD, LPVOID) __attribute__((weak));
 extern "C" BOOL edita_compat_DllMain_c(HANDLE, DWORD, LPVOID) __asm__("DllMain") __attribute__((weak));
+#endif
 
 namespace {
 
@@ -471,10 +483,16 @@ EDITA_PLUGIN_EXPORT void setInfo(EditaData data)
     static bool attached = false;
     if (!attached) {
         attached = true;
+#ifdef __APPLE__
+        // La que el plugin no define no hace nada
+        DllMain(edita_compat_module(), DLL_PROCESS_ATTACH, nullptr);
+        edita_compat_DllMain_c(edita_compat_module(), DLL_PROCESS_ATTACH, nullptr);
+#else
         if (DllMain)
             DllMain(edita_compat_module(), DLL_PROCESS_ATTACH, nullptr);
         else if (edita_compat_DllMain_c)
             edita_compat_DllMain_c(edita_compat_module(), DLL_PROCESS_ATTACH, nullptr);
+#endif
     }
     npp_plugin_setInfo(NppDataMirror{data.host, data.mainEditor, data.subEditor});
 }
@@ -525,14 +543,19 @@ EDITA_PLUGIN_EXPORT void beNotified(SCNotification* notification)
 #ifdef UNICODE
     syncCommandIds();
 #endif
-    if (npp_plugin_beNotified)
-        npp_plugin_beNotified(notification);
+#ifndef __APPLE__ // ahí siempre está definida
+    if (!npp_plugin_beNotified)
+        return;
+#endif
+    npp_plugin_beNotified(notification);
 }
 
 EDITA_PLUGIN_EXPORT intptr_t messageProc(unsigned int message, uintptr_t wParam, intptr_t lParam)
 {
+#ifndef __APPLE__ // ahí siempre está definida
     if (!npp_plugin_messageProc)
         return 0;
+#endif
 #ifdef UNICODE
     syncCommandIds();
     if (message == NPPM_MSGTOPLUGIN && lParam) {

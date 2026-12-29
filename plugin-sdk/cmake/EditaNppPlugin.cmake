@@ -55,17 +55,29 @@ function(_edita_link_qt name)
             set(libraries "")
             foreach(module Core Gui Widgets)
                 list(APPEND includes "${EDITA_QT_INCLUDE}/Qt${module}")
-                list(APPEND libraries "${EDITA_QT_LIBDIR}/libQt6${module}.so.6")
+                if(APPLE)
+                    list(APPEND libraries "-framework Qt${module}")
+                else()
+                    list(APPEND libraries "${EDITA_QT_LIBDIR}/libQt6${module}.so.6")
+                endif()
             endforeach()
+            if(APPLE) # Qt son frameworks: Edita.app/Contents/Frameworks/QtCore.framework…
+                set(linkOptions "-F${EDITA_QT_LIBDIR}")
+            else()
+                set(linkOptions "-Wl,-rpath-link,${EDITA_QT_LIBDIR}")
+            endif()
             set_target_properties(EditaQt::Widgets PROPERTIES
                 INTERFACE_INCLUDE_DIRECTORIES "${includes}"
                 INTERFACE_COMPILE_DEFINITIONS "QT_CORE_LIB;QT_GUI_LIB;QT_WIDGETS_LIB;QT_NO_DEBUG"
                 INTERFACE_LINK_LIBRARIES "${libraries}"
-                INTERFACE_LINK_OPTIONS "-Wl,-rpath-link,${EDITA_QT_LIBDIR}")
+                INTERFACE_LINK_OPTIONS "${linkOptions}")
         endif()
         target_link_libraries(${name} PRIVATE EditaQt::Widgets)
     else()
         set(OpenGL_GL_PREFERENCE LEGACY) # libGL.so.1 y no libOpenGL + libGLX (ver --as-needed)
+        if(APPLE) # Qt 6.8 pide el framework AGL, que el SDK de macOS 26 ya no trae
+            set(WrapOpenGL_AGL "-framework OpenGL" CACHE STRING "En lugar de AGL")
+        endif()
         find_package(Qt6 REQUIRED COMPONENTS Widgets)
         target_link_libraries(${name} PRIVATE Qt6::Widgets)
     endif()
@@ -180,8 +192,9 @@ function(edita_npp_plugin name)
 endfunction()
 
 # Un .def de Windows (EXPORTS y un nombre por línea, quizá con @ordinal, =alias o PRIVATE)
-# como version script: esos nombres y la API de Edita son globales, lo demás local. Con un
-# version script, la visibilidad oculta sobra (y ocultaría los nombres del .def)
+# como version script (en macOS, una lista de símbolos exportados): esos nombres y la API de
+# Edita son globales, lo demás local. Con un version script, la visibilidad oculta sobra (y
+# ocultaría los nombres del .def)
 function(_edita_def_exports name def)
     get_filename_component(def "${def}" ABSOLUTE)
     file(STRINGS "${def}" lines)
@@ -201,12 +214,20 @@ function(_edita_def_exports name def)
         endif()
     endforeach()
     list(REMOVE_DUPLICATES symbols)
-    list(JOIN symbols ";\n        " globals)
     set(script "${CMAKE_CURRENT_BINARY_DIR}/${name}.exports")
-    file(WRITE "${script}" "{\n    global:\n        ${globals};\n    local: *;\n};\n")
+    if(APPLE) # un nombre por línea, con el «_» que C antepone en Mach-O
+        list(TRANSFORM symbols PREPEND "_")
+        list(JOIN symbols "\n" globals)
+        file(WRITE "${script}" "${globals}\n")
+        set(linkerOption "LINKER:-exported_symbols_list,${script}")
+    else()
+        list(JOIN symbols ";\n        " globals)
+        file(WRITE "${script}" "{\n    global:\n        ${globals};\n    local: *;\n};\n")
+        set(linkerOption "LINKER:--version-script=${script}")
+    endif()
     set_target_properties(${name} PROPERTIES C_VISIBILITY_PRESET default CXX_VISIBILITY_PRESET default
         LINK_DEPENDS "${script}")
-    target_link_options(${name} PRIVATE "LINKER:--version-script=${script}")
+    target_link_options(${name} PRIVATE "${linkerOption}")
 endfunction()
 
 # Un port escrito para la API de Edita (edita_plugin.h) que reutiliza partes

@@ -513,7 +513,11 @@ private slots:
         QVERIFY(plugin_installer::installPackage(readFile(builder.packagePath()), "Win32Demo", builder.packageSha256(),
                                                  userPlugins(), false));
         QProcess nm;
+#ifdef Q_OS_MACOS
+        nm.start(QStringLiteral("nm"), {QStringLiteral("-gU"), userPlugins() + "/Win32Demo/Win32Demo.so"});
+#else
         nm.start(QStringLiteral("nm"), {QStringLiteral("-D"), QStringLiteral("--defined-only"), userPlugins() + "/Win32Demo/Win32Demo.so"});
+#endif
         QVERIFY(nm.waitForFinished());
         const QByteArray symbols = nm.readAll();
         for (const char* symbol : {"edita_plugin_api_version", "edita_plugin_version", "setInfo", "getFuncsArray", "beNotified"})
@@ -738,10 +742,16 @@ private slots:
             QVERIFY(!binary.contains(_tmp.filePath(dir).toUtf8()));
             QVERIFY(!binary.contains(findPluginSdk().sdkDir.toUtf8()));
             QProcess readelf;
+#ifdef Q_OS_MACOS
+            readelf.start(QStringLiteral("otool"), {QStringLiteral("-l"), so});
+            const QByteArray needed = "LC_LOAD_DYLIB";
+#else
             readelf.start(QStringLiteral("readelf"), {QStringLiteral("-d"), so});
+            const QByteArray needed = "NEEDED";
+#endif
             QVERIFY(readelf.waitForFinished());
             const QByteArray dynamic = readelf.readAll();
-            QVERIFY(dynamic.contains("NEEDED"));
+            QVERIFY(dynamic.contains(needed));
             QVERIFY(!dynamic.contains("RUNPATH") && !dynamic.contains("RPATH"));
         }
         QCOMPARE(shas[0], shas[1]);
@@ -841,9 +851,14 @@ private slots:
         const QDir scintilla(QStringLiteral(EDITA_SOURCE_DIR "/third_party/scintilla/include"));
         for (const QString& name : scintilla.entryList(QDir::Files))
             QVERIFY(QFile::link(scintilla.filePath(name), sdkDir + '/' + name));
-        const QString headers = QLibraryInfo::path(QLibraryInfo::HeadersPath);
-        for (const char* module : {"QtCore", "QtGui", "QtWidgets"})
-            QVERIFY(QFile::link(headers + '/' + module, sdkDir + "/qt/include/" + module));
+        for (const QString& module : {QStringLiteral("QtCore"), QStringLiteral("QtGui"), QStringLiteral("QtWidgets")}) {
+#ifdef Q_OS_MACOS // Qt son frameworks, con las cabeceras dentro
+            const QString headers = QLibraryInfo::path(QLibraryInfo::LibrariesPath) + '/' + module + ".framework/Headers";
+#else
+            const QString headers = QLibraryInfo::path(QLibraryInfo::HeadersPath) + '/' + module;
+#endif
+            QVERIFY(QFile::link(headers, sdkDir + "/qt/include/" + module));
+        }
         qputenv("EDITA_PLUGIN_SDK", QFile::encodeName(sdkDir));
         const PluginSdk sdk = findPluginSdk();
         qunsetenv("EDITA_PLUGIN_SDK");
