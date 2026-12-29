@@ -52,6 +52,7 @@ edita_add_test(tst_search LIBS edita_search)
 # Documentos sobre Scintilla
 edita_add_test(tst_documentmanager LIBS edita_doc)
 edita_add_test(tst_perf LIBS edita_ui LABELS perf)
+set_tests_properties(tst_perf PROPERTIES RUN_SERIAL TRUE) # mide tiempos: sin otras pruebas a la vez
 
 # Motor de edición y UI
 edita_add_test(tst_engine LIBS edita_ui)
