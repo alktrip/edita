@@ -33,7 +33,7 @@ En un Mac Intel con macOS 26 (Apple Clang 21, SDK 26.5) y Qt 6.8.3, el código d
 
 ## CI
 
-`macos.yml` vuelve a correr al subir a `main` y en los pull requests: las pruebas en Apple Silicon (`macos-15`) y en Intel (`macos-15-intel`), y solo si pasan, el `.dmg` universal, que se abre para comprobar que arranca. Todavía no publica en los releases.
+`macos.yml` vuelve a correr al subir a `main` y en los pull requests: las pruebas en Apple Silicon (`macos-15`) y en Intel (`macos-15-intel`), y solo si pasan, el `.dmg` universal, que se abre para comprobar que arranca. Al subir a `main`, el `.dmg` va al release `continuous`; en las versiones, todavía no.
 
 ## Edita, para Mac y Linux
 
@@ -44,7 +44,27 @@ Dos sitios daban Linux por hecho:
 - **Reportar un problema** escribía «Linux» como sistema también en un Mac: ahora, «Darwin», y sin mencionar el AppImage.
 - **Importar plugins** solo aceptaba bibliotecas ELF: en macOS, Mach-O.
 
+## Plugins
+
+Las 23 recetas del catálogo se compilaron en macOS y sus órdenes se ejecutaron dentro de Edita: que compile y cargue (`--check-plugin`) no basta para saber si hace lo suyo. Se ejecutaron en un Mac Intel; para Apple Silicon solo se comprobó que compilan. Cinco no compilaban, y al ejecutarlas salieron fallos de la capa de compatibilidad que también afectaban a Linux.
+
+| Problema | Arreglo |
+|---|---|
+| Un nombre del `.def` que el plugin no define (`isUnicode`, en los lexers) rompe el enlace con `-exported_symbols_list` (HLASM Lexer, OCaml Lexer) | Los nombres se exportan como patrón, que puede no coincidir con nada |
+| `__declspec(selectany)` (ElasticTabstops) | `__attribute__((selectany))` si el compilador lo admite; si no, `weak` |
+| `PeekNamedPipe` siempre decía que no había datos: Pork to Sausage no leía la salida del programa | Lee de verdad, sin consumir |
+| «HTML Format» y «Rich Text Format» se copiaban con su nombre de Windows, que ningún programa de Linux o Mac busca (NppExport) | Se publican además como `text/html` y `text/rtf`; en macOS, `public.rtf` (`MacPasteboard`) |
+| Rutas con `\` en `NPPM_DOOPEN` y otros mensajes con rutas: «Edit Configuration File» no encontraba el archivo | Se pasan a `/` |
+| `NPPM_GETOPENFILENAMES` y sus variantes por vista no existían: ElasticTabstops cerraba la aplicación | Existen en la capa de compatibilidad |
+| Abierta desde el Finder, la aplicación no ve `cmake` (el `PATH` no incluye Homebrew ni CMake.app) y no puede compilar recetas | Esas carpetas se agregan al final del `PATH` |
+
+El `.dmg` lleva ahora las cabeceras de Qt, como el AppImage, y la plataforma `offscreen`, que usan `--build-recipe` y `--check-plugin`: sin ella, esas órdenes se cerraban al arrancar.
+
+Los arreglos propios de cada plugin (XML Tools, JSON Viewer, MZC8051, NppExport) están en su receta, en `edita-plugins`. La CI de ese repositorio compila el catálogo también para Mac, con el `.dmg` que `macos.yml` sube al release `continuous`; hasta que se publique, el administrador ofrece compilar los plugins en el equipo.
+
 ## Pendiente
 
+- Ejecutar Edita y los plugins en un Mac con Apple Silicon.
 - Python Script no se compila en macOS.
-- El catálogo de plugins no tiene lista para macOS, y el `.dmg` no lleva las cabeceras de Qt para compilar recetas.
+- Publicar el primer catálogo con las listas de macOS.
+- MZC8051 busca `MZC8051.exe`, un compilador de Windows: fuera de Windows el plugin carga, pero no puede compilar.

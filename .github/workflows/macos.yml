@@ -1,7 +1,8 @@
 # Edita para macOS: compila con -Werror y pasa todas las pruebas en Apple Silicon y en Intel, y
 # genera un .dmg universal firmado ad hoc. Si una prueba falla, no se empaqueta.
-# Se lanza al subir a main, en los pull requests y a mano. Todavía no publica nada en los
-# releases: el .dmg queda como artefacto «Edita-macos» de la corrida.
+# Se lanza al subir a main, en los pull requests y a mano. El .dmg queda como artefacto
+# «Edita-macos» de la corrida y, al subir a main, en el release «continuous»: con él compila sus
+# plugins la CI del catálogo (alktrip/edita-plugins). Todavía no va en las versiones.
 name: macOS
 
 on:
@@ -115,6 +116,9 @@ jobs:
         run: |
           hdiutil attach -nobrowse -mountpoint "$RUNNER_TEMP/dmg" dist/*.dmg
           env -i HOME="$HOME" PATH=/usr/bin:/bin "$RUNNER_TEMP/dmg/Edita.app/Contents/MacOS/Edita" --version
+          # Sin pantalla, como compila las recetas la CI del catálogo
+          env -i HOME="$HOME" PATH=/usr/bin:/bin QT_QPA_PLATFORM=offscreen \
+            "$RUNNER_TEMP/dmg/Edita.app/Contents/MacOS/Edita" --version
           hdiutil detach "$RUNNER_TEMP/dmg"
 
       - name: Subir el .dmg
@@ -123,3 +127,33 @@ jobs:
           name: Edita-macos
           path: dist/*.dmg
           if-no-files-found: error
+
+  publicar:
+    needs: dmg
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: publicar-macos
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: Edita-macos
+          path: dist
+
+      - name: Publicar en el release continuo
+        # El release lo crea linux.yml; el .dmg anterior puede ser de otra versión
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if ! gh release view continuous >/dev/null 2>&1; then
+            echo "::warning::No existe el release continuous (lo crea linux.yml): no se publica el .dmg"
+            exit 0
+          fi
+          for asset in $(gh release view continuous --json assets -q '.assets[].name' | grep '\.dmg$' || true); do
+            gh release delete-asset continuous "$asset" -y
+          done
+          gh release upload continuous dist/*.dmg

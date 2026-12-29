@@ -369,7 +369,8 @@ jobs:
             gh release create continuous --prerelease --title "Edita (versión en desarrollo)" \
               --notes "El AppImage del último cambio en main, generado por la CI. No es una versión estable."
           fi
-          for asset in $(gh release view continuous --json assets -q '.assets[].name'); do
+          # El .dmg lo sube macos.yml
+          for asset in $(gh release view continuous --json assets -q '.assets[].name' | grep -v '\.dmg$'); do
             gh release delete-asset continuous "$asset" -y
           done
           gh release upload continuous dist/*.AppImage dist/*.deb dist/*.rpm

@@ -128,7 +128,7 @@ Después del MVP:
 - Fase 123: **un lenguaje del usuario gana al incluido del mismo nombre** al restaurar la sesión, como en Notepad++ (#18755).
 - Fase 126: **protección en la Lista de funciones** ante un `<classRange>` con `mainExpr` vacío, como en Notepad++ (fe922d8ae). En Edita no se podía provocar desde los archivos: el cargador ya ignoraba ese `<classRange>`.
 - Fase 127: **preparar la 1.0.1**: versión, notas y metainfo de `release/1.0.1`, solo con correcciones; el fuzzing nocturno da más tiempo a cada prueba (issue #1).
-- Fase 128: **macOS, otra vez en marcha**: Edita compila y pasa las pruebas en macOS 26; las bibliotecas que no trae el sistema, universales; la CI de macOS prueba en Apple Silicon y en Intel, y sin pruebas en verde no hay `.dmg`.
+- Fase 128: **macOS, otra vez en marcha**: Edita compila y pasa las pruebas en macOS 26; las bibliotecas que no trae el sistema, universales; la CI de macOS prueba en Apple Silicon y en Intel, y sin pruebas en verde no hay `.dmg`; los 23 plugins del catálogo, compilados y probados en macOS.
 
 Plan en [fase1-analisis.md](fase1-analisis.md);
 registro de cada fase: [0](fase0.md), [1](fase1.md), [2](fase2.md),

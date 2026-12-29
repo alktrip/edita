@@ -51,6 +51,15 @@ mkdir -p "$CONTENTS/Resources/edita/plugin-sdk"
 cp "$SRC/plugin-sdk/edita_plugin.h" "$SRC/third_party/scintilla/include/Scintilla.h" \
    "$SRC/third_party/scintilla/include/Sci_Position.h" "$CONTENTS/Resources/edita/plugin-sdk/"
 cp -R "$SRC/plugin-sdk/compat" "$SRC/plugin-sdk/cmake" "$SRC/plugin-sdk/tools" "$CONTENTS/Resources/edita/plugin-sdk/"
+# Las cabeceras de Qt (Core, Gui y Widgets, sin las privadas) para las recetas de plugins, como en el
+# AppImage: se compilan con el Qt del paquete, sin otro Qt en el equipo
+QMAKE=$(command -v qmake || echo "${QT_ROOT_DIR:-}/bin/qmake")
+QT_LIBS=$("$QMAKE" -query QT_INSTALL_LIBS)
+for module in QtCore QtGui QtWidgets; do
+    dest=$CONTENTS/Resources/edita/plugin-sdk/qt/include/$module
+    mkdir -p "$dest"
+    tar -C "$QT_LIBS/$module.framework/Headers/" --exclude='./[0-9]*' -cf - . | tar -C "$dest" -xf -
+done
 EXTRA=()
 for dir in "$BUILD"/plugins/*/; do
     name=$(basename "$dir")
@@ -77,6 +86,11 @@ for size in 16 32 128 256 512; do
     sips -z $double $double "$SRC/resources/icons/hicolor/512x512/apps/edita.png" --out "$ICONSET/icon_${size}x${size}@2x.png" >/dev/null
 done
 iconutil -c icns "$ICONSET" -o "$CONTENTS/Resources/edita.icns"
+
+# macdeployqt solo pone «cocoa»; las recetas (--build-recipe y --check-plugin) corren sin pantalla
+mkdir -p "$CONTENTS/PlugIns/platforms"
+cp "$("$QMAKE" -query QT_INSTALL_PLUGINS)/platforms/libqoffscreen.dylib" "$CONTENTS/PlugIns/platforms/"
+EXTRA+=("-executable=$CONTENTS/PlugIns/platforms/libqoffscreen.dylib")
 
 log "Qt dentro del paquete (macdeployqt)"
 MACDEPLOYQT=$(command -v macdeployqt || echo "${QT_ROOT_DIR:-}/bin/macdeployqt")
