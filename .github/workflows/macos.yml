@@ -71,6 +71,19 @@ jobs:
           git config --global user.email "ci@example.invalid"
           ctest --test-dir build -j3 --output-on-failure --timeout 900
 
+      - name: Dónde se cerraron las pruebas que fallaron
+        if: failure()
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          [ -f build/Testing/Temporary/LastTestsFailed.log ] || exit 0
+          for test in $(cut -d: -f2 build/Testing/Temporary/LastTestsFailed.log); do
+            echo "::group::$test"
+            (cd build/tests && perl -e 'alarm 300; exec @ARGV' \
+              lldb --batch -o run -k 'bt' -k 'quit 1' "./$test" 2>&1 | tail -n 90) || true
+            echo "::endgroup::"
+          done
+
       - name: Resultados de las pruebas
         if: failure()
         uses: actions/upload-artifact@v7
