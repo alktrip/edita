@@ -1252,8 +1252,8 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
     </message>
     <message>
         <location line="+9"/>
-        <source>A native text and code editor for Linux, inspired by Notepad++: its engine (Scintilla), its settings files and its plugin interface, with LSP, Git, a terminal and project tasks.</source>
-        <translation>Un editor de texto y código nativo para Linux, inspirado en Notepad++: su motor (Scintilla), sus archivos de configuración y su interfaz de plugins, con LSP, Git, una terminal y tareas del proyecto.</translation>
+        <source>A native text and code editor for Mac and Linux, inspired by Notepad++: its engine (Scintilla), its settings files and its plugin interface, with LSP, Git, a terminal and project tasks.</source>
+        <translation>Un editor de texto y código nativo para Mac y Linux, inspirado en Notepad++: su motor (Scintilla), sus archivos de configuración y su interfaz de plugins, con LSP, Git, una terminal y tareas del proyecto.</translation>
     </message>
     <message>
         <location line="+16"/>
@@ -5794,8 +5794,8 @@ Keep this file in editor?</source>
     </message>
     <message>
         <location line="+10"/>
-        <source>%1: it is not a Linux plugin (.so)</source>
-        <translation>%1: no es un plugin para Linux (.so)</translation>
+        <source>%1: it is not a plugin for this system (.so)</source>
+        <translation>%1: no es un plugin para este sistema (.so)</translation>
     </message>
     <message>
         <location line="+17"/>
@@ -9780,8 +9780,8 @@ Do you want to save your changes before switching themes?</source>
     <name>edita::WelcomePage</name>
     <message>
         <location filename="../src/ui/WelcomePage.cpp" line="+151"/>
-        <source>A native text and code editor for Linux, inspired by Notepad++</source>
-        <translation>Editor nativo de texto y código para Linux, inspirado en Notepad++</translation>
+        <source>A native text and code editor for Mac and Linux, inspired by Notepad++</source>
+        <translation>Editor nativo de texto y código para Mac y Linux, inspirado en Notepad++</translation>
     </message>
     <message>
         <location line="+29"/>

@@ -85,6 +85,12 @@ private slots:
         system.appImage = false;
         QVERIFY(issue_report::describe(system).endsWith(QStringLiteral("wayland, Qt 6.8.3, not an AppImage")));
 
+        system.os = QStringLiteral("macOS Tahoe (26.7)");
+        system.kernelName = QStringLiteral("Darwin");
+        system.kernel = QStringLiteral("25.6.0");
+        system.platform = QStringLiteral("cocoa");
+        QCOMPARE(issue_report::describe(system), QStringLiteral("macOS Tahoe (26.7) (x86_64, Darwin 25.6.0), cocoa, Qt 6.8.3"));
+
         // El formulario de GitHub, con la versión y el sistema en los campos con ese id
         auto w = window();
         const QUrl url = w->issueReportUrl();

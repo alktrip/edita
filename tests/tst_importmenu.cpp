@@ -184,10 +184,21 @@ private slots:
     void importPlugins()
     {
         auto w = window();
-        const QString so = file(QStringLiteral("descargas/MiPlugin.so"), QByteArray("\x7f" "ELF") + QByteArray(64, '\0'));
-        const QString fake = file(QStringLiteral("descargas/Falso.so"), "no es un ELF");
+        // Una biblioteca de este sistema; la del otro no vale
+        const QByteArray elf("\x7f" "ELF");
+        const QByteArray machO("\xCF\xFA\xED\xFE");
+#ifdef Q_OS_MACOS
+        const QByteArray& native = machO;
+        const QByteArray& foreign = elf;
+        QVERIFY(plugin_installer::isNativeLibrary("\xCA\xFE\xBA\xBE")); // universal
+#else
+        const QByteArray& native = elf;
+        const QByteArray& foreign = machO;
+#endif
+        const QString so = file(QStringLiteral("descargas/MiPlugin.so"), native + QByteArray(64, '\0'));
+        const QString fake = file(QStringLiteral("descargas/Falso.so"), foreign + QByteArray(64, '\0'));
         // Un paquete como los del catálogo
-        const QString inner = file(QStringLiteral("paquete/OtroPlugin.so"), QByteArray("\x7f" "ELF") + QByteArray(8, '\1'));
+        const QString inner = file(QStringLiteral("paquete/OtroPlugin.so"), native + QByteArray(8, '\1'));
         const QString zip = _tmp.filePath(QStringLiteral("descargas/OtroPlugin-1.0.zip"));
         QString error;
         QVERIFY2(plugin_installer::createZip(zip, {{QStringLiteral("OtroPlugin.so"), inner}}, &error), qPrintable(error));

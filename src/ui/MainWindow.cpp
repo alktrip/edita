@@ -7972,8 +7972,8 @@ int MainWindow::importPlugins(const QStringList& files)
             }
             imported << folder;
         } else {
-            if (!bytes.startsWith("\x7f" "ELF")) {
-                problems << tr("%1: it is not a Linux plugin (.so)").arg(QFileInfo(file).fileName());
+            if (!plugin_installer::isNativeLibrary(bytes)) {
+                problems << tr("%1: it is not a plugin for this system (.so)").arg(QFileInfo(file).fileName());
                 continue;
             }
             const QString folder = QFileInfo(file).completeBaseName();
