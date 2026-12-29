@@ -2,7 +2,7 @@
 
 *[English below](#testing-edita)*
 
-Gracias por probar Edita, un editor de texto para Linux inspirado en Notepad++. Lo que encuentres nos dice qué arreglar. Antes de cada versión estable se publica una versión de prueba (beta o rc): si usas una, tus reportes llegan a tiempo para la estable.
+Gracias por probar Edita, un editor de texto para Mac y Linux inspirado en Notepad++. Lo que encuentres nos dice qué arreglar. Antes de cada versión estable se publica una versión de prueba (beta o rc): si usas una, tus reportes llegan a tiempo para la estable.
 
 ## Instalar
 
@@ -14,7 +14,7 @@ En Debian y Ubuntu también puedes instalar el paquete `.deb` de la misma págin
 
 En x86_64 funciona en Ubuntu 22.04 o más nuevo, Debian 12, Fedora 36 y posteriores y openSUSE Tumbleweed. En arm64, en Ubuntu 24.04, Debian 13, Raspberry Pi OS 13 (trixie), Fedora 40 y posteriores. Tu configuración se guarda en `~/.config/edita/`.
 
-> **macOS: todavía no hay versión.** Por limitaciones en el desarrollo, por ahora Edita es solo para Linux. El `.dmg` del release 0.0.1 se retiró; macOS se retomará cuando haya una versión estable para Linux.
+> **Mac:** la versión para Mac es preliminar y todavía no tiene descarga publicada. El [README](README.es.md#compilar) explica cómo generar el `.dmg`. Tu configuración se guarda en `~/Library/Preferences/edita/`.
 
 Si al abrirlo dice que falta una biblioteca, repórtalo con el mensaje completo. Para ver todas las que faltan de una vez: `./Edita-*.AppImage --appimage-extract >/dev/null && ldd squashfs-root/usr/bin/edita | grep "not found"`.
 
@@ -46,7 +46,7 @@ Si Edita se cierra de golpe, al volver a abrirlo te ofrece reportar el fallo con
 
 ### Plugins
 
-En **Plugins › Administrador de plugins › Disponibles** están los plugins del catálogo: plugins de Notepad++ compilados para Linux desde su código original. Los DLL de Windows de Notepad++ no funcionan en Linux.
+En **Plugins › Administrador de plugins › Disponibles** están los plugins del catálogo: plugins de Notepad++ compilados desde su código original, por ahora solo para Linux. Los DLL de Windows de Notepad++ no funcionan en Mac ni en Linux.
 
 Para cada plugin que instales, revisa: que se instale sin errores, que sus órdenes aparezcan en el menú Plugins, que hagan lo que dicen y que sus ventanas (opciones, «Acerca de») se vean bien y respondan. Los plugins de lenguaje (HLASM Lexer, OCaml Lexer) agregan un lenguaje en vez de órdenes: abre un archivo con su extensión y revisa que se coloree.
 
@@ -87,7 +87,7 @@ Cuando hayas recorrido esta guía (o la parte que te toque), cuéntalo en un [in
 
 # Testing Edita
 
-Thank you for testing Edita, a text editor for Linux inspired by Notepad++. What you find tells us what to fix. Before each stable version there is a test version (beta or rc): if you use one, your reports arrive in time for the stable one.
+Thank you for testing Edita, a text editor for Mac and Linux inspired by Notepad++. What you find tells us what to fix. Before each stable version there is a test version (beta or rc): if you use one, your reports arrive in time for the stable one.
 
 ## Install
 
@@ -99,7 +99,7 @@ On Debian and Ubuntu you can also install the `.deb` package from the same page 
 
 On x86_64 it works on Ubuntu 22.04 or newer, Debian 12, Fedora 36 and later and openSUSE Tumbleweed. On arm64, on Ubuntu 24.04, Debian 13, Raspberry Pi OS 13 (trixie), Fedora 40 and later. Your settings are stored in `~/.config/edita/`.
 
-> **macOS: there is no version yet.** Because of development limitations, for now Edita is only for Linux. The `.dmg` of release 0.0.1 has been removed; macOS will resume once there is a stable Linux version.
+> **Mac:** the Mac version is a preview and has no published download yet. The [README](README.md#build-from-source) explains how to build the `.dmg`. Your settings are kept in `~/Library/Preferences/edita/`.
 
 If it says that a library is missing when opening it, report it with the full message. To see all the missing ones at once: `./Edita-*.AppImage --appimage-extract >/dev/null && ldd squashfs-root/usr/bin/edita | grep "not found"`.
 
@@ -131,7 +131,7 @@ Use it as your everyday editor: that helps the most. If you have time, also chec
 
 ### Plugins
 
-**Plugins › Plugins Admin › Available** lists the catalog plugins: Notepad++ plugins compiled for Linux from their original source code. The Windows DLLs of Notepad++ do not work on Linux.
+**Plugins › Plugins Admin › Available** lists the catalog plugins: Notepad++ plugins compiled from their original source code, for Linux only for now. The Windows DLLs of Notepad++ do not work on Mac or Linux.
 
 For each plugin you install, check that it installs without errors, that its commands appear in the Plugins menu, that they do what they say, and that its windows (options, "About") look right and respond. Language plugins (HLASM Lexer, OCaml Lexer) add a language instead: open a file with their extension (`.mlc`, `.ml`) and check that it is highlighted, and that you can change its colors in the Style Configurator. The table above lists what to try in each one; the commands have the same names in the menu.
 

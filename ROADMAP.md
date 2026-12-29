@@ -19,6 +19,8 @@ This is the planned work, not a promise of dates. Priorities change with what te
 
 ## Next: 1.1
 
+**macOS.** Edita is an application for Mac and Linux. It already builds and passes its tests on a Mac ([phase 128](docs/fase128.md)); what is left before the first published version is Mac shortcuts and menus, the plugin catalog, and signing.
+
 Planned features, none of them in Notepad++ yet:
 
 - More interface languages, from the Notepad++ translation files
@@ -36,7 +38,6 @@ Almost every Notepad++ command is in Edita. What is still missing is listed in [
 
 ## Later
 
-- **macOS**, once 1.0 for Linux is out.
 - **AUR package**, when AUR registration reopens (the `PKGBUILD` is ready in [packaging/aur](packaging/aur)).
 - **AM and Portable Linux Apps.** The AM install scripts are ready ([packaging/am](packaging/am)) and will be submitted with 1.0.
 - **Snap package.** The name `edita` is registered in the Snap Store and the package is ready ([snap/snapcraft.yaml](snap/snapcraft.yaml)), but the store declined classic confinement in December 2026: it is reserved for long-established projects. It will be requested again when the store offers vetting for individual publishers.

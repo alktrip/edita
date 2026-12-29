@@ -148,7 +148,7 @@ WelcomePage::WelcomePage(QWidget* parent)
     auto* title = new QLabel(QStringLiteral("Edita"), _content);
     title->setObjectName(QStringLiteral("welcomeTitle"));
     titles->addWidget(title);
-    auto* tagline = new QLabel(tr("A native text and code editor for Linux, inspired by Notepad++"), _content);
+    auto* tagline = new QLabel(tr("A native text and code editor for Mac and Linux, inspired by Notepad++"), _content);
     tagline->setObjectName(QStringLiteral("welcomeTagline"));
     titles->addWidget(tagline);
     _version = new QLabel(_content);

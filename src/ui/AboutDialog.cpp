@@ -110,7 +110,7 @@ QWidget* AboutDialog::aboutPage()
     header->addLayout(titles, 1);
     layout->addLayout(header);
 
-    layout->addWidget(wrappingLabel(tr("A native text and code editor for Linux, inspired by Notepad++: its engine (Scintilla), "
+    layout->addWidget(wrappingLabel(tr("A native text and code editor for Mac and Linux, inspired by Notepad++: its engine (Scintilla), "
                                        "its settings files and its plugin interface, with LSP, Git, a terminal and project tasks."),
                                     page));
 

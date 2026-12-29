@@ -1,7 +1,7 @@
 # Plugins
 
 Plugins add commands to Edita. They appear in the **Plugins** menu, each with its own submenu.
-Edita plugins are native Linux libraries with an interface modeled on the one of
+Edita plugins are native Mac or Linux libraries with an interface modeled on the one of
 Notepad++; the Windows DLLs of Notepad++ cannot be loaded, but several Notepad++ plugins are
 available ported or built from their source code.
 
@@ -36,8 +36,8 @@ Before using a list, Edita checks that it is signed by the catalog and that it i
 the last one it accepted. Each package is checked with its SHA-256, which comes in the signed
 list. Without a connection, the last accepted list is used.
 
-The plugins of the catalog are Notepad++ plugins built for Linux from their original source
-code. They are installed already built, except in two cases where they are built on your
+The plugins of the catalog are Notepad++ plugins built from their original source
+code. For now there are binaries for Linux; those for Mac are not published yet. They are installed already built, except in two cases where they are built on your
 computer, like the ones marked **(from source)**: when their binaries do not work on your
 computer (another architecture or another version of Qt), or when their license does not allow
 distributing the binary.
@@ -64,7 +64,7 @@ distributing the binary.
 | **HLASM Lexer** | Highlights HLASM, the IBM mainframe assembler (`.mlc`, `.mac`, `.cpy`). |
 | **OCaml Lexer** | Highlights OCaml (`.ml`, `.mli`, `.mll`, `.mly`) and, if you have `olint`, marks its warnings. |
 
-The plugins you download for Notepad++ are Windows DLLs and cannot be loaded on Linux. A Notepad++
+The plugins you download for Notepad++ are Windows DLLs and cannot be loaded on Mac or Linux. A Notepad++
 plugin comes to Edita when it is compiled from its source code, and then it appears in the catalog.
 If you copy a DLL to the plugins folder, it shows up under **Incompatible**.
 
@@ -79,7 +79,7 @@ The other entries of the Plugins menu open the plugins folder and show informati
 loaded plugins. The plugins you install go to `~/.config/edita/plugins/`.
 
 {{actionImportPlugins}} (in **Settings › Import**) installs a plugin you have in a file: a `.so`
-library built for Linux or a `.zip` package like those of the catalog. It is copied to the plugins
+library built for your system (Mac or Linux) or a `.zip` package like those of the catalog. It is copied to the plugins
 folder and loaded when Edita restarts. Windows `.dll` files do not work.
 
 ## Included plugins

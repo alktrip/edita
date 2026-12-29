@@ -1,7 +1,7 @@
 # Plugins
 
 Los plugins añaden órdenes a Edita. Aparecen en el menú **Plugins**, cada uno con su submenú. Los
-plugins de Edita son bibliotecas nativas de Linux con una interfaz calcada de la de
+plugins de Edita son bibliotecas nativas de Mac o Linux con una interfaz calcada de la de
 Notepad++; los DLL de Windows de Notepad++ no se pueden cargar, pero varios plugins de Notepad++
 están disponibles adaptados o compilados desde su código.
 
@@ -36,8 +36,8 @@ Antes de usar una lista, Edita comprueba que esté firmada por el catálogo y qu
 que la última que aceptó. Cada paquete se comprueba con su SHA-256, que viene en la lista firmada.
 Sin conexión, se usa la última lista aceptada.
 
-Los plugins del catálogo son plugins de Notepad++ compilados para Linux desde su código original.
-Se instalan ya compilados, salvo dos casos en que se compilan en tu computadora, como los que
+Los plugins del catálogo son plugins de Notepad++ compilados desde su código original.
+Por ahora hay binarios para Linux; para Mac todavía no se publican. Se instalan ya compilados, salvo dos casos en que se compilan en tu computadora, como los que
 llevan **(se compila)**: si sus binarios no sirven para tu computadora (otra arquitectura u otra
 versión de Qt) o si su licencia no permite distribuir el binario.
 
@@ -63,7 +63,7 @@ versión de Qt) o si su licencia no permite distribuir el binario.
 | **HLASM Lexer** | Colorea HLASM, el ensamblador de IBM para mainframe (`.mlc`, `.mac`, `.cpy`). |
 | **OCaml Lexer** | Colorea OCaml (`.ml`, `.mli`, `.mll`, `.mly`) y, si tienes `olint`, marca sus avisos. |
 
-Los plugins que se descargan para Notepad++ son DLL de Windows y no se pueden cargar en Linux. Un
+Los plugins que se descargan para Notepad++ son DLL de Windows y no se pueden cargar en Mac ni en Linux. Un
 plugin de Notepad++ llega a Edita cuando se compila desde su código, y entonces aparece en el
 catálogo. Si copias un DLL a la carpeta de plugins, sale en **Incompatibles**.
 
@@ -78,7 +78,7 @@ Las demás entradas del menú Plugins abren la carpeta de plugins y muestran inf
 plugins cargados. Los plugins que instalas van a `~/.config/edita/plugins/`.
 
 {{actionImportPlugins}} (en **Configuración › Importar**) instala un plugin que tienes en un
-archivo: una biblioteca `.so` compilada para Linux o un paquete `.zip` como los del catálogo. Se
+archivo: una biblioteca `.so` compilada para tu sistema (Mac o Linux) o un paquete `.zip` como los del catálogo. Se
 copia a la carpeta de plugins y se carga al reiniciar Edita. Los `.dll` de Windows no funcionan.
 
 ## Plugins incluidos

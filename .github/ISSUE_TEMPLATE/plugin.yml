@@ -5,9 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Los plugins del catálogo son plugins de Notepad++ compilados para Linux desde su código original.
+        Los plugins del catálogo son plugins de Notepad++ compilados desde su código original.
         Si el problema también ocurre en Notepad++, repórtalo a su autor.
-        Catalog plugins are Notepad++ plugins compiled for Linux from their original source code.
+        Catalog plugins are Notepad++ plugins compiled from their original source code.
         If the problem also happens in Notepad++, report it to its author.
   - type: input
     id: plugin

@@ -18,13 +18,13 @@
 
   <description>
     <p>
-      Edita is a native Linux editor for people who know Notepad++: the same menus, shortcuts,
+      Edita is a native editor for Mac and Linux, for people who know Notepad++: the same menus, shortcuts,
       search modes, macros, sessions, themes and configuration files, on the same editing engine
       (Scintilla and Lexilla). It also offers Notepad++ plugins ported from their source code,
       through a compatible plugin API.
     </p>
     <p xml:lang="es">
-      Edita es un editor nativo para Linux para quien conoce Notepad++: los mismos menús, atajos,
+      Edita es un editor nativo para Mac y Linux, para quien conoce Notepad++: los mismos menús, atajos,
       modos de búsqueda, macros, sesiones, temas y archivos de configuración, sobre el mismo motor
       de edición (Scintilla y Lexilla). También ofrece plugins de Notepad++ portados desde su
       código fuente, con una API de plugins compatible.

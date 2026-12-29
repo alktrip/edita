@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Edita — a Notepad++-style editor, built for Linux</title>
-<meta name="description" content="Edita is a native Linux text and code editor inspired by Notepad++: its menus, shortcuts, search, macros and themes, Notepad++ plugins ported from source, plus LSP, Git and a terminal.">
-<meta property="og:title" content="Edita — a Notepad++-style editor, built for Linux">
-<meta property="og:description" content="A native Linux editor inspired by Notepad++: its menus, shortcuts, search, macros and themes, Notepad++ plugins ported from source, plus LSP, Git and a terminal. Free software (GPL-3.0).">
+<title>Edita — a Notepad++-style editor, built for Mac and Linux</title>
+<meta name="description" content="Edita is a native text and code editor for Mac and Linux inspired by Notepad++: its menus, shortcuts, search, macros and themes, Notepad++ plugins ported from source, plus LSP, Git and a terminal.">
+<meta property="og:title" content="Edita — a Notepad++-style editor, built for Mac and Linux">
+<meta property="og:description" content="A native editor for Mac and Linux inspired by Notepad++: its menus, shortcuts, search, macros and themes, Notepad++ plugins ported from source, plus LSP, Git and a terminal. Free software (GPL-3.0).">
 <meta property="og:image" content="images/edita-light.png">
 <link rel="icon" href="images/edita.png">
 <link rel="alternate" hreflang="es" href="es/">
@@ -29,7 +29,7 @@
 
 <main>
   <div class="hero wrap">
-    <h1>A Notepad++-style editor,<br>built for Linux</h1>
+    <h1>A Notepad++-style editor,<br>built for Mac and Linux</h1>
     <p class="lead">Edita keeps the menus, shortcuts, search modes, macros, sessions, themes and configuration files you know from Notepad++, on the same editing engine, with Notepad++ plugins ported from their source code. And it adds what a developer expects today: language servers, Git and a terminal.</p>
     <div class="buttons">
       <a class="btn primary" href="#download">Download</a>
@@ -84,8 +84,8 @@
 
   <section id="plugins">
     <div class="wrap">
-      <h2>Notepad++ plugins, on Linux</h2>
-      <p class="sub">Edita speaks the Notepad++ plugin API. Plugins written for Windows are compiled for Linux with Edita's compatibility layer and published in a <a href="https://github.com/alktrip/edita-plugins">signed catalog</a>, for x86_64 and arm64. Install them from Plugins › Plugins Admin.</p>
+      <h2>Notepad++ plugins, on Mac and Linux</h2>
+      <p class="sub">Edita speaks the Notepad++ plugin API. Plugins written for Windows are compiled with Edita's compatibility layer and published in a <a href="https://github.com/alktrip/edita-plugins">signed catalog</a>, for Linux on x86_64 and arm64; Mac builds are not published yet. Install them from Plugins › Plugins Admin.</p>
       <div class="grid">
         <div class="card"><h3>From the Notepad++ world</h3><p>XML Tools, JSON Viewer, MIME Tools, Npp Converter, Elastic Tabstops, Format SQL and more.</p></div>
         <div class="card"><h3>Included with Edita</h3><p>Python Script, MarkdownViewer++, a hex editor and the secret scanner.</p></div>
@@ -98,7 +98,7 @@
   <section id="download">
     <div class="wrap">
       <h2>Download</h2>
-      <p class="sub">Every <a href="https://github.com/alktrip/edita/releases/latest">release</a> has packages for PCs (x86_64) and 64-bit ARM (arm64: Raspberry Pi 4 and 5, ARM laptops). <code>uname -m</code> tells which one your computer uses.</p>
+      <p class="sub">Every <a href="https://github.com/alktrip/edita/releases/latest">release</a> has Linux packages for PCs (x86_64) and 64-bit ARM (arm64: Raspberry Pi 4 and 5, ARM laptops). <code>uname -m</code> tells which one your computer uses.</p>
       <div class="buttons" style="justify-content:flex-start">
         <a class="btn primary" href="https://github.com/alktrip/edita/releases/latest">Latest release</a>
       </div>
@@ -109,20 +109,21 @@
         <tr><td>Fedora, openSUSE</td><td><code>.rpm</code></td><td><code>sudo dnf install ./edita-*.rpm</code></td></tr>
         <tr><td>Any distribution</td><td><code>.AppImage</code></td><td><code>chmod +x Edita-*.AppImage</code>, then open it</td></tr>
         <tr><td>Flatpak</td><td>Manifest</td><td><code>packaging/flatpak/build.sh</code> in <a href="https://github.com/alktrip/edita/tree/main/packaging/flatpak">packaging/flatpak</a></td></tr>
+        <tr><td>Mac (preview)</td><td><code>.dmg</code>, not published yet</td><td><code>packaging/macos/build-dmg.sh</code> in <a href="https://github.com/alktrip/edita/tree/main/packaging/macos">packaging/macos</a></td></tr>
         <tr><td>Arch Linux</td><td><code>PKGBUILD</code></td><td><code>makepkg -si</code> in <a href="https://github.com/alktrip/edita/tree/main/packaging/aur">packaging/aur</a></td></tr>
       </table>
       </div>
-      <p class="note">x86_64: Ubuntu 22.04, Debian 12, Fedora 36 or newer. arm64: Ubuntu 24.04, Debian 13, Raspberry Pi OS 13, Fedora 40 or newer. Wayland and X11.</p>
+      <p class="note">x86_64: Ubuntu 22.04, Debian 12, Fedora 36 or newer. arm64: Ubuntu 24.04, Debian 13, Raspberry Pi OS 13, Fedora 40 or newer. Wayland and X11. Mac: macOS 12 or later, Apple silicon and Intel.</p>
     </div>
   </section>
 
   <section id="faq" class="faq">
     <div class="wrap">
       <h2>Questions</h2>
-      <details><summary>Is Edita Notepad++?</summary><p>No. Edita is an independent project, derived from Notepad++ under the GNU GPL v3. It is not affiliated with or endorsed by Don Ho or the Notepad++ project. It is a Linux application written in C++ with Qt that follows the Notepad++ workflow and is compatible with its configuration files and its plugin API. Notepad++ is a trademark of its owner.</p></details>
-      <details><summary>Why not run Notepad++ with Wine?</summary><p>Wine works, but the result does not feel like a Linux application: fonts, scaling, file dialogs, Wayland and the clipboard behave differently, and plugins that touch the system often fail. Edita is native: it uses your desktop's look, your files and your tools.</p></details>
-      <details><summary>Can I bring my Notepad++ settings?</summary><p>Yes. Edita uses the same file formats, in <code>~/.config/edita/</code>. From <code>%APPDATA%\Notepad++</code> on Windows: copy <code>shortcuts.xml</code> (your shortcuts and macros) and the <code>autoCompletion</code> files to <code>~/.config/edita/</code>; import your themes with <b>Settings › Import › Import style theme(s)…</b> and your user defined languages with <b>Language › User Defined Language › Import…</b>.</p></details>
-      <details><summary>Will it run my Notepad++ plugins?</summary><p>Notepad++ plugins are Windows programs, so they have to be compiled for Linux. Edita's compatibility layer makes that possible without rewriting them, and the signed catalog already has the ones that build. Plugin authors can port theirs with the SDK.</p></details>
+      <details><summary>Is Edita Notepad++?</summary><p>No. Edita is an independent project, derived from Notepad++ under the GNU GPL v3. It is not affiliated with or endorsed by Don Ho or the Notepad++ project. It is an application for Mac and Linux written in C++ with Qt that follows the Notepad++ workflow and is compatible with its configuration files and its plugin API. Notepad++ is a trademark of its owner.</p></details>
+      <details><summary>Why not run Notepad++ with Wine?</summary><p>Wine works, but the result does not feel like a native application: fonts, scaling, file dialogs, Wayland and the clipboard behave differently, and plugins that touch the system often fail. Edita is native: it uses your desktop's look, your files and your tools.</p></details>
+      <details><summary>Can I bring my Notepad++ settings?</summary><p>Yes. Edita uses the same file formats, in <code>~/.config/edita/</code> (on a Mac, <code>~/Library/Preferences/edita/</code>). From <code>%APPDATA%\Notepad++</code> on Windows: copy <code>shortcuts.xml</code> (your shortcuts and macros) and the <code>autoCompletion</code> files to that folder; import your themes with <b>Settings › Import › Import style theme(s)…</b> and your user defined languages with <b>Language › User Defined Language › Import…</b>.</p></details>
+      <details><summary>Will it run my Notepad++ plugins?</summary><p>Notepad++ plugins are Windows programs, so they have to be compiled for Mac or Linux. Edita's compatibility layer makes that possible without rewriting them, and the signed catalog already has the ones that build, for Linux. Plugin authors can port theirs with the SDK.</p></details>
       <details><summary>How do I report a problem?</summary><p>Help › Report a Problem opens a GitHub issue with your version and system filled in. You can also <a href="https://github.com/alktrip/edita/issues/new/choose">open one directly</a>.</p></details>
       <details><summary>Where can I ask a question or share an idea?</summary><p>In <a href="https://github.com/alktrip/edita/discussions">Discussions</a>. Feedback from people coming from Notepad++ is especially welcome: tell us what you miss.</p></details>
     </div>

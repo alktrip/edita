@@ -35,8 +35,16 @@ En un Mac Intel con macOS 26 (Apple Clang 21, SDK 26.5) y Qt 6.8.3, el código d
 
 `macos.yml` vuelve a correr al subir a `main` y en los pull requests: las pruebas en Apple Silicon (`macos-15`) y en Intel (`macos-15-intel`), y solo si pasan, el `.dmg` universal, que se abre para comprobar que arranca. Todavía no publica en los releases.
 
+## Edita, para Mac y Linux
+
+La interfaz (bienvenida, Acerca de), el manual, los README, la página, la guía de pruebas y los metadatos de los paquetes presentaban Edita como un editor para Linux. Ahora dicen «para Mac y Linux». Lo que todavía es solo de Linux se dice en su sitio: las descargas publicadas, los binarios del catálogo de plugins y Python Script. Las notas de versión y las páginas de fases anteriores no se tocan: cuentan lo que había entonces.
+
+Dos sitios daban Linux por hecho:
+
+- **Reportar un problema** escribía «Linux» como sistema también en un Mac: ahora, «Darwin», y sin mencionar el AppImage.
+- **Importar plugins** solo aceptaba bibliotecas ELF: en macOS, Mach-O.
+
 ## Pendiente
 
 - Python Script no se compila en macOS.
 - El catálogo de plugins no tiene lista para macOS, y el `.dmg` no lleva las cabeceras de Qt para compilar recetas.
-- «Importar plugins» solo acepta `.so` de Linux.
