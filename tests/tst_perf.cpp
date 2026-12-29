@@ -16,6 +16,8 @@
 #include "ui/MainWindow.h"
 #include "ui/Panels.h"
 
+#include <algorithm>
+
 #include <QDockWidget>
 #include <QTreeWidget>
 
@@ -165,10 +167,12 @@ private slots:
               "50 teclas: %lld ms",
               openMs, backMs, panelMs, typingMs);
 #ifdef NDEBUG
-        QVERIFY2(openMs < 10000, qPrintable(QStringLiteral("%1 ms").arg(openMs)));
-        QVERIFY2(backMs < 1000, qPrintable(QStringLiteral("%1 ms").arg(backMs)));
-        QVERIFY2(panelMs < 3000, qPrintable(QStringLiteral("%1 ms").arg(panelMs)));
-        QVERIFY2(typingMs < 3000, qPrintable(QStringLiteral("%1 ms").arg(typingMs)));
+        // EDITA_PERF_SLOW: cuántas veces más lento es el equipo (los Mac Intel de la CI, el triple que uno normal)
+        const qint64 slow = std::max(1, qEnvironmentVariableIntValue("EDITA_PERF_SLOW"));
+        QVERIFY2(openMs < 10000 * slow, qPrintable(QStringLiteral("%1 ms").arg(openMs)));
+        QVERIFY2(backMs < 1000 * slow, qPrintable(QStringLiteral("%1 ms").arg(backMs)));
+        QVERIFY2(panelMs < 3000 * slow, qPrintable(QStringLiteral("%1 ms").arg(panelMs)));
+        QVERIFY2(typingMs < 3000 * slow, qPrintable(QStringLiteral("%1 ms").arg(typingMs)));
 #endif
     }
 };
