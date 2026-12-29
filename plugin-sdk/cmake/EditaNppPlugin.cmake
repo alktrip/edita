@@ -216,7 +216,9 @@ function(_edita_def_exports name def)
     list(REMOVE_DUPLICATES symbols)
     set(script "${CMAKE_CURRENT_BINARY_DIR}/${name}.exports")
     if(APPLE) # un nombre por línea, con el «_» que C antepone en Mach-O
-        list(TRANSFORM symbols PREPEND "_")
+        # El .def puede nombrar lo que el plugin no define (isUnicode, que la capa renombra): ld lo
+        # pasa por alto y el enlazador de Apple no, salvo que el nombre sea un patrón (_getNam[e])
+        list(TRANSFORM symbols REPLACE "^(.*)(.)$" "_\\1[\\2]")
         list(JOIN symbols "\n" globals)
         file(WRITE "${script}" "${globals}\n")
         set(linkerOption "LINKER:-exported_symbols_list,${script}")

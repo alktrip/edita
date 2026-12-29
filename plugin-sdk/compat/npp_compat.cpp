@@ -251,15 +251,8 @@ LRESULT sendWide(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam)
     case NPPM_GETLANGUAGENAME:
     case NPPM_GETLANGUAGEDESC:
         return stringById(message, wParam, lParam, 0);
-    case NPPM_DOOPEN:
-    case NPPM_SWITCHTOFILE:
-    case NPPM_RELOADFILE:
-    case NPPM_SAVECURRENTFILEAS:
-    case NPPM_SAVEFILE:
     case NPPM_SETSTATUSBAR:
-    case NPPM_LOADSESSION:
     case NPPM_SAVECURRENTSESSION:
-    case NPPM_GETNBSESSIONFILES:
     case NPPM_CREATELEXER:
         return withUtf8(hwnd, message, wParam, lParam);
     case NPPM_LAUNCHFINDINFILESDLG:
@@ -310,6 +303,10 @@ struct NppTbData // tTbData (DockedWidgetData) de Docking.h
     int iPrevCont;
     const TCHAR* pszModuleName;
 };
+
+constexpr UINT kGetOpenFileNames = NPPMSG + 8; // NPPM_GETOPENFILENAMES de Notepad_plus_msgs.h
+constexpr UINT kGetOpenFileNamesPrimary = NPPMSG + 17;
+constexpr UINT kGetOpenFileNamesSecond = NPPMSG + 18;
 
 constexpr UINT kDmnClose = 1050 + 1; // DMN_CLOSE de dockingResource.h
 constexpr UINT kDmnDock = 1050 + 2;
@@ -374,10 +371,65 @@ LRESULT registerDock(HWND hwnd, const NppTbData* data)
     return registered;
 }
 
-// Los mensajes a Edita que llevan ventanas, en los dos modos
+// Un mensaje con una ruta: en Windows, "config\\MiPlugin.ini" vale; aquí la barra es '/',
+// como en las demás funciones de la capa
+LRESULT sendPath(HWND hwnd, UINT message, WPARAM wParam, const TCHAR* path)
+{
+    std::string text = utf8T(path);
+    std::replace(text.begin(), text.end(), '\\', '/');
+    return sendToEdita(hwnd, message, wParam, path ? reinterpret_cast<LPARAM>(text.c_str()) : 0);
+}
+
+// NPPM_GETOPENFILENAMES, …PRIMARY y …SECOND: (TCHAR* rutas[], cuántas caben), cada una de
+// MAX_PATH; devuelve cuántas puso. Son de N++: Edita da las rutas de una en una
+LRESULT openFileNames(HWND hwnd, UINT message, TCHAR** names, LPARAM capacity)
+{
+    if (!names || capacity <= 0)
+        return 0;
+    LPARAM done = 0;
+    for (const LPARAM view : {MAIN_VIEW, SUB_VIEW}) {
+        if (message == (view == MAIN_VIEW ? kGetOpenFileNamesSecond : kGetOpenFileNamesPrimary))
+            continue;
+        const LRESULT count = sendToEdita(hwnd, NPPM_GETNBOPENFILES, 0, view == MAIN_VIEW ? PRIMARY_VIEW : SECOND_VIEW);
+        for (LRESULT i = 0; i < count && done < capacity; ++i) {
+            const auto id = static_cast<WPARAM>(sendToEdita(hwnd, NPPM_GETBUFFERIDFROMPOS, static_cast<WPARAM>(i), view));
+            const LRESULT size = sendToEdita(hwnd, NPPM_GETFULLPATHFROMBUFFERID, id, 0);
+            if (size < 0 || !names[done])
+                continue;
+            std::string path(static_cast<std::size_t>(size) + 1, '\0');
+            sendToEdita(hwnd, NPPM_GETFULLPATHFROMBUFFERID, id, reinterpret_cast<LPARAM>(path.data()));
+#ifdef UNICODE
+            const std::wstring text = QString::fromUtf8(path.c_str()).toStdWString();
+#else
+            const std::string text = path.c_str();
+#endif
+            const std::size_t length = std::min<std::size_t>(text.size(), MAX_PATH - 1);
+            std::copy_n(text.c_str(), length, names[done]);
+            names[done][length] = 0;
+            ++done;
+        }
+    }
+    return done;
+}
+
+// Los mensajes a Edita que llevan ventanas, rutas o listas de rutas, en los dos modos
 bool sendWindowMessage(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam, LRESULT* result)
 {
     switch (message) {
+    case NPPM_DOOPEN:
+    case NPPM_SWITCHTOFILE:
+    case NPPM_RELOADFILE:
+    case NPPM_SAVECURRENTFILEAS:
+    case NPPM_SAVEFILE:
+    case NPPM_LOADSESSION:
+    case NPPM_GETNBSESSIONFILES:
+        *result = sendPath(hwnd, message, wParam, reinterpret_cast<const TCHAR*>(lParam));
+        return true;
+    case kGetOpenFileNames:
+    case kGetOpenFileNamesPrimary:
+    case kGetOpenFileNamesSecond:
+        *result = openFileNames(hwnd, message, reinterpret_cast<TCHAR**>(wParam), lParam);
+        return true;
     case NPPM_DMMREGASDCKDLG:
         *result = registerDock(hwnd, reinterpret_cast<const NppTbData*>(lParam));
         return true;

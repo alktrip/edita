@@ -26,6 +26,9 @@
 #include "core/Paths.h"
 #include "core/Preferences.h"
 #include "syntax/DesktopFonts.h"
+#ifdef Q_OS_MACOS
+#include "ui/MacPasteboard.h"
+#endif
 #include "ui/MainWindow.h"
 #include "ui/RecipeCommands.h"
 #include "ui/SingleInstance.h"
@@ -62,6 +65,21 @@ protected:
     }
 };
 
+#ifdef Q_OS_MACOS
+// Una aplicación abierta desde el Finder solo tiene /usr/bin:/bin:/usr/sbin:/sbin en el PATH: las
+// carpetas donde se instala CMake (y Ninja, ctags, los servidores LSP…), detrás de las que haya
+void addUserToolsToPath()
+{
+    QByteArrayList path = qgetenv("PATH").split(':');
+    for (const char* dir : {"/opt/homebrew/bin", "/usr/local/bin", "/Applications/CMake.app/Contents/bin"}) {
+        if (!path.contains(dir) && QFileInfo(QString::fromLatin1(dir)).isDir())
+            path << dir;
+    }
+    path.removeAll(QByteArray());
+    qputenv("PATH", path.join(':'));
+}
+#endif
+
 } // namespace
 
 int main(int argc, char* argv[])
@@ -77,11 +95,17 @@ int main(int argc, char* argv[])
     }
     if (recipeCommand && qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM"))
         qputenv("QT_QPA_PLATFORM", "offscreen");
+#ifdef Q_OS_MACOS
+    addUserToolsToPath();
+#endif
     QApplication app(argc, argv);
     FileOpenFilter fileOpen;
     app.installEventFilter(&fileOpen);
     edita::desktopfonts::apply();
     edita::initGlobalLocale(); // antes de cualquier regex: ver core/Locale.h
+#ifdef Q_OS_MACOS
+    const edita::RtfPasteboard rtfPasteboard;
+#endif
     QApplication::setApplicationName(QString::fromUtf8(edita::kAppId));
     QApplication::setApplicationDisplayName(QString::fromUtf8(edita::kAppName));
     QApplication::setApplicationVersion(QString::fromUtf8(edita::kAppVersion));

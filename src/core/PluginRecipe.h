@@ -112,7 +112,7 @@ struct PluginSdk
 {
     QString sdkDir;
     QString scintillaInclude;
-    // Las cabeceras de Qt que trae el SDK (solo en el AppImage, en plugin-sdk/qt/include)
+    // Las cabeceras de Qt que trae el SDK (en el AppImage y en Edita.app, en plugin-sdk/qt/include)
     // y la carpeta de las bibliotecas del Qt con el que se ejecuta Edita: las recetas se
     // compilan con ese Qt y no con el del sistema, que puede ser más nuevo
     QString qtInclude;
