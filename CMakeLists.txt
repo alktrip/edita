@@ -58,6 +58,11 @@ set(EDITA_DESKTOP_ID "${EDITA_APP_ID}" CACHE STRING "Nombre del .desktop y del i
 # El ID de AppStream (GNOME Software, KDE Discover, Flathub): un nombre de dominio invertido
 set(EDITA_METAINFO_ID "io.github.alktrip.Edita")
 
+# macOS: Qt 6.8 enlaza el framework AGL, que Edita no usa y que el SDK de macOS 26 ya no trae
+# («framework 'AGL' not found»). FindWrapOpenGL de Qt respeta esta variable si ya tiene valor
+if(APPLE)
+    set(WrapOpenGL_AGL "-framework OpenGL" CACHE STRING "En lugar de AGL")
+endif()
 find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui Widgets PrintSupport Network Core5Compat Svg LinguistTools)
 
 # libzip: instalar paquetes desde el administrador de plugins (opcional)
