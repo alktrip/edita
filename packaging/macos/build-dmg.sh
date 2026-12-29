@@ -2,9 +2,11 @@
 # Edita para macOS: compila, arma Edita.app (datos, plugins, icono y Qt) y crea el .dmg.
 #
 # Uso: packaging/macos/build-dmg.sh [carpeta de build]   (por defecto build-macos)
-# Necesita Qt 6 (qmake/macdeployqt en el PATH o QT_ROOT_DIR), CMake y Ninja. Variables:
+# Necesita Qt 6 (qmake/macdeployqt en el PATH o QT_ROOT_DIR), CMake, Ninja y pkg-config. Las
+# pruebas van aparte (.github/workflows/macos.yml): sin ellas en verde no se empaqueta. Variables:
 #   EDITA_ARCHS     arquitecturas (por defecto «arm64;x86_64»: universal, si Qt lo es)
-#   EDITA_TESTS=1   compila y pasa las pruebas antes de empaquetar
+#   EDITA_DEPS      OpenSSL, libzip y Hunspell (por defecto <build>-deps; build-deps.sh las
+#                   compila si no están)
 #   EDITA_SIGN      identidad de firma (por defecto «-»: firma ad hoc, sin notarizar)
 #   EDITA_DIST      dónde dejar el .dmg (por defecto ../dist, junto al AppImage)
 set -euo pipefail
@@ -13,28 +15,31 @@ SRC=$(cd "$(dirname "$0")/../.." && pwd)
 BUILD=${1:-$SRC/build-macos}
 ARCHS=${EDITA_ARCHS:-arm64;x86_64}
 SIGN=${EDITA_SIGN:--}
-VERSION=$(sed -n 's/^ *VERSION \([0-9.]*\)$/\1/p' "$SRC/CMakeLists.txt" | head -1)
+DEPS=${EDITA_DEPS:-$BUILD-deps}
 ARCH_NAME=$([ "$ARCHS" = "arm64;x86_64" ] && echo universal || echo "${ARCHS//;/-}")
 DIST=${EDITA_DIST:-$SRC/../dist}
 log() { printf '\n==> %s\n' "$*"; }
 
-TESTS=OFF
-[ "${EDITA_TESTS:-0}" = 1 ] && TESTS=ON
+EDITA_ARCHS=$ARCHS "$SRC/packaging/macos/build-deps.sh" "$DEPS"
+DEPS=$(cd "$DEPS" && pwd)
+
 log "Compilando ($ARCHS) en $BUILD"
-cmake -S "$SRC" -B "$BUILD" -G Ninja \
+# Solo las de $DEPS: una de otro sitio (Homebrew, PKG_CONFIG_PATH) sería de una arquitectura
+PKG_CONFIG_PATH="" PKG_CONFIG_LIBDIR="$DEPS/lib/pkgconfig" cmake -S "$SRC" -B "$BUILD" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_OSX_ARCHITECTURES="$ARCHS" \
     -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0 \
-    -DEDITA_BUILD_TESTS=$TESTS \
-    -DEDITA_PYTHONSCRIPT=OFF \
-    ${OPENSSL_ROOT_DIR:+-DOPENSSL_ROOT_DIR="$OPENSSL_ROOT_DIR"}
-cmake --build "$BUILD" -- -k 0 # todos los errores de una vez
-if [ "$TESTS" = ON ]; then
-    log "Pruebas"
-    (cd "$BUILD" && QT_QPA_PLATFORM=offscreen ctest --output-on-failure -LE perf) || {
-        echo "::warning::Algunas pruebas fallaron en macOS (se empaqueta igual)"
-    }
-fi
+    -DOPENSSL_ROOT_DIR="$DEPS" \
+    -DEDITA_BUILD_TESTS=OFF \
+    -DEDITA_SOURCE_DATA=OFF \
+    -DEDITA_PYTHONSCRIPT=OFF
+cmake --build "$BUILD"
+cache() { sed -n "s/^$1:[A-Z]*=//p" "$BUILD/CMakeCache.txt"; }
+VERSION=$(cache EDITA_VERSION)
+# Un paquete sin el corrector o sin instalar plugins .zip no se publica por descuido
+for lib in LIBZIP HUNSPELL; do
+    [ "$(cache ${lib}_FOUND)" = 1 ] || { echo "Falta $lib" >&2; exit 1; }
+done
 
 APP=$BUILD/Edita.app
 log "Armando $APP"
@@ -50,6 +55,8 @@ EXTRA=()
 for dir in "$BUILD"/plugins/*/; do
     name=$(basename "$dir")
     [ -f "$dir/$name.so" ] || continue
+    # EditaFTP se distribuye con el catálogo de plugins (NO_INSTALL en plugins/CMakeLists.txt)
+    [ "$name" = EditaFTP ] && continue
     # Solo el .so y sus datos (lib/, scripts/): nada del build (CMakeFiles, .lupdate…), que
     # además rompería la firma; las traducciones ya van dentro del .so
     dest=$CONTENTS/PlugIns/edita/plugins/$name
@@ -74,6 +81,22 @@ iconutil -c icns "$ICONSET" -o "$CONTENTS/Resources/edita.icns"
 log "Qt dentro del paquete (macdeployqt)"
 MACDEPLOYQT=$(command -v macdeployqt || echo "${QT_ROOT_DIR:-}/bin/macdeployqt")
 "$MACDEPLOYQT" "$APP" "${EXTRA[@]}" -verbose=1
+
+log "Comprobaciones"
+# Todo lo que se carga tiene las arquitecturas pedidas y solo pide bibliotecas del sistema o del
+# paquete: una de Homebrew o del Qt del equipo no estaría en otra Mac
+while IFS= read -r -d '' file; do
+    file -b "$file" | grep -q Mach-O || continue
+    # shellcheck disable=SC2086
+    lipo "$file" -verify_arch ${ARCHS//;/ } || { echo "$file no tiene $ARCHS" >&2; exit 1; }
+    outside=$(otool -L "$file" | sed -n 's/^[[:space:]]\(\/.*\) (compat.*/\1/p' | grep -vE '^/(System|usr/lib)/' || true)
+    [ -z "$outside" ] || { printf '%s pide bibliotecas de fuera del paquete:\n%s\n' "$file" "$outside" >&2; exit 1; }
+    # Las rutas de búsqueda del equipo que compila sobran
+    otool -l "$file" | awk '/LC_RPATH/ {r=1} r && $1 == "path" {print $2; r=0}' | sort -u | { grep '^/' || true; } |
+        while IFS= read -r rpath; do
+            install_name_tool -delete_rpath "$rpath" "$file"
+        done
+done < <(find "$CONTENTS" -type f -print0)
 
 log "Firma ($SIGN)"
 # Con una identidad real, «hardened runtime» (para notarizar); ad hoc no: impediría
