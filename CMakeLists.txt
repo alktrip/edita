@@ -62,6 +62,10 @@ set(EDITA_METAINFO_ID "io.github.alktrip.Edita")
 # («framework 'AGL' not found»). FindWrapOpenGL de Qt respeta esta variable si ya tiene valor
 if(APPLE)
     set(WrapOpenGL_AGL "-framework OpenGL" CACHE STRING "En lugar de AGL")
+    # /usr/bin/c++ (xcrun) define CPATH=/usr/local/include, que Clang mira antes que nuestras
+    # bibliotecas (-isystem): en un Mac Intel ganarían las cabeceras de Homebrew. Repetida como
+    # última carpeta del sistema, Clang descarta la primera
+    add_compile_options("SHELL:-idirafter /usr/local/include")
 endif()
 find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui Widgets PrintSupport Network Core5Compat Svg LinguistTools)
 

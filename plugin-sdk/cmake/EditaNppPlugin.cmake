@@ -45,6 +45,12 @@ if(NOT EDITA_SCINTILLA_INCLUDE)
     set(EDITA_SCINTILLA_INCLUDE "${EDITA_PLUGIN_SDK}")
 endif()
 
+# macOS: el compilador de Apple antepone /usr/local/include (CPATH) a las carpetas del sistema, y se
+# colarían las cabeceras de Homebrew (otro Qt, otro libxml2). Al final de la lista no estorba
+if(APPLE)
+    add_compile_options("SHELL:-idirafter /usr/local/include")
+endif()
+
 # Qt6::Widgets o, con EDITA_QT_INCLUDE, el Qt de Edita. Un plugin compilado con un Qt
 # más nuevo que el que lo carga pide símbolos que no existen (Qt_6.12…) y no carga
 function(_edita_link_qt name)

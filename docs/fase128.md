@@ -16,6 +16,7 @@ En un Mac Intel con macOS 26 (Apple Clang 21, SDK 26.5) y Qt 6.8.3, el código d
 | Capa de compatibilidad con Win32: `DllMain`, `beNotified` y `messageProc` son opcionales y se declaraban débiles sin definir, que el enlazador de Apple rechaza | En macOS tienen una definición débil y oculta que no hace nada; la del plugin la sustituye al enlazar |
 | SDK de plugins: `libQt6Widgets.so.6` y `--version-script` son de Linux | Los frameworks de Qt (`Contents/Frameworks` en el paquete) y `-exported_symbols_list` |
 | Corrección de los `#include` de Windows: en un disco que no distingue mayúsculas, `"../Common/Util.H"` existe aunque el archivo sea `common/util.h`, y se quedaba como estaba | Cuenta el nombre real del archivo: el resultado es el mismo en cualquier sistema |
+| En un Mac Intel con Homebrew se usaban sus cabeceras (`/usr/local/include`) en lugar de las de Edita: `/usr/bin/c++` las antepone con `CPATH` | `-idirafter /usr/local/include`, en `CMakeLists.txt` y en el SDK de plugins: quedan al final |
 | `XDG_CACHE_HOME` no se respetaba en macOS (la prueba de EditaFTP escribía en la `~/Library/Caches` real) | `paths::cacheDir()`, con la misma regla que `XDG_CONFIG_HOME`, y lo mismo en EditaFTP |
 | Pruebas que suponían Linux: `linux-` en la plataforma, `readelf`, `nm -D`, las cabeceras de Qt en `include/` | Sus equivalentes de macOS (`otool`, `nm -gU`, las cabeceras dentro de los frameworks) |
 
