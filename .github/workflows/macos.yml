@@ -29,7 +29,7 @@ jobs:
           - arch: x86_64
             runner: macos-15-intel
             slow: 2 # sus límites de tiempo en tst_perf, al doble
-    name: pruebas (${{ matrix.arch }})
+    name: pruebas de Mac (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     steps:
