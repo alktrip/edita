@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.25)
 
 project(Edita
     VERSION 1.0.1
-    DESCRIPTION "Editor de texto nativo para Linux inspirado en Notepad++"
+    DESCRIPTION "Editor de texto nativo para Mac y Linux inspirado en Notepad++"
     HOMEPAGE_URL "https://github.com/alktrip/edita"
     LANGUAGES C CXX)
 # La versión que ve el usuario: la numérica más la etiqueta de la etapa («-beta.1»; vacía en
@@ -58,6 +58,15 @@ set(EDITA_DESKTOP_ID "${EDITA_APP_ID}" CACHE STRING "Nombre del .desktop y del i
 # El ID de AppStream (GNOME Software, KDE Discover, Flathub): un nombre de dominio invertido
 set(EDITA_METAINFO_ID "io.github.alktrip.Edita")
 
+# macOS: Qt 6.8 enlaza el framework AGL, que Edita no usa y que el SDK de macOS 26 ya no trae
+# («framework 'AGL' not found»). FindWrapOpenGL de Qt respeta esta variable si ya tiene valor
+if(APPLE)
+    set(WrapOpenGL_AGL "-framework OpenGL" CACHE STRING "En lugar de AGL")
+    # /usr/bin/c++ (xcrun) define CPATH=/usr/local/include, que Clang mira antes que nuestras
+    # bibliotecas (-isystem): en un Mac Intel ganarían las cabeceras de Homebrew. Repetida como
+    # última carpeta del sistema, Clang descarta la primera
+    add_compile_options("SHELL:-idirafter /usr/local/include")
+endif()
 find_package(Qt6 6.7 REQUIRED COMPONENTS Core Gui Widgets PrintSupport Network Core5Compat Svg LinguistTools)
 
 # libzip: instalar paquetes desde el administrador de plugins (opcional)

@@ -44,6 +44,10 @@ bool setCloudChoice(const QString& dir, QString* error = nullptr);
 // Crea configDir() si no existe. Devuelve false si no se pudo.
 bool ensureConfigDir();
 
+// La carpeta de caché: $XDG_CACHE_HOME/<app> (~/.cache/edita; en macOS, sin XDG_CACHE_HOME,
+// ~/Library/Caches/edita).
+QString cacheDir();
+
 // Los QSettings sin ruta propia (el diálogo de archivos de Qt guarda en «QtProject»
 // sus accesos directos, el historial y la última carpeta) van a configDir() y no a
 // ~/.config/QtProject.conf, que comparten todas las aplicaciones de Qt. Las de Qt 5

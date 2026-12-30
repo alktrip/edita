@@ -229,7 +229,11 @@ private slots:
         const remote_catalog::Runtime current = remote_catalog::currentRuntime(1);
         QCOMPARE(current.pluginApi, 1);
         QCOMPARE(current.qtVersion, QString::fromLatin1(qVersion()));
+#ifdef Q_OS_MACOS
+        QVERIFY(current.arch.startsWith(QStringLiteral("darwin-")));
+#else
         QVERIFY(current.arch.startsWith(QStringLiteral("linux-")));
+#endif
     }
 
     void mergesWithTheBundledList()

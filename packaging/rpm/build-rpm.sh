@@ -74,7 +74,7 @@ AutoReqProv:    yes
 %define _build_name_fmt %%{NAME}-%%{VERSION}-%%{RELEASE}.%%{ARCH}.rpm
 
 %description
-Edita brings Notepad++ to Linux: tabs and split views, syntax highlighting for
+Edita brings Notepad++ to Mac and Linux: tabs and split views, syntax highlighting for
 more than 90 languages, search and replace with regular expressions in files
 and folders, macros, column editing, sessions, plugins and its configuration
 files.

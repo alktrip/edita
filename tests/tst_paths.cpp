@@ -35,6 +35,15 @@ private slots:
         QVERIFY(QDir(paths::configDir()).exists());
     }
 
+    void cacheDirFollowsXdg()
+    {
+        qputenv("XDG_CACHE_HOME", _tmp.filePath("cache").toUtf8());
+        QCOMPARE(paths::cacheDir(), _tmp.filePath("cache/edita"));
+        qunsetenv("XDG_CACHE_HOME");
+        QVERIFY(paths::cacheDir().endsWith(QStringLiteral("/edita")));
+        QVERIFY(paths::cacheDir() != _tmp.filePath("cache/edita"));
+    }
+
     void qtSettingsAreNotShared()
     {
 #ifdef Q_OS_MACOS

@@ -67,7 +67,7 @@
 <context>
     <name>AutoCompletion</name>
     <message>
-        <location filename="../src/ui/AutoCompletion.cpp" line="+687"/>
+        <location filename="../src/ui/AutoCompletion.cpp" line="+699"/>
         <source>%1 of %2</source>
         <translation>%1 de %2</translation>
     </message>
@@ -705,7 +705,7 @@
 <context>
     <name>PluginInstaller</name>
     <message>
-        <location filename="../src/core/PluginInstaller.cpp" line="+97"/>
+        <location filename="../src/core/PluginInstaller.cpp" line="+106"/>
         <source>Not a valid .zip file: %1</source>
         <translation>No es un archivo .zip válido: %1</translation>
     </message>
@@ -884,7 +884,7 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
         <translation>No se pudo copiar %1</translation>
     </message>
     <message>
-        <location line="+134"/>
+        <location line="+138"/>
         <source>Cannot read %1</source>
         <translation>No se puede leer %1</translation>
     </message>
@@ -914,7 +914,7 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
         <translation>%1: expect-styles es una lista de [posición, estilo]</translation>
     </message>
     <message>
-        <location line="+104"/>
+        <location line="+111"/>
         <source>%1 (development library, pkg-config)</source>
         <translation>%1 (biblioteca de desarrollo, pkg-config)</translation>
     </message>
@@ -922,6 +922,16 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
         <location line="+5"/>
         <source>a C++ compiler (g++ or clang++)</source>
         <translation>un compilador de C++ (g++ o clang++)</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Apple&apos;s developer tools (run “xcode-select --install” in Terminal)</source>
+        <translation>las herramientas de desarrollo de Apple (ejecuta «xcode-select --install» en la Terminal)</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>CMake (download it from cmake.org and drag it to Applications, or run “brew install cmake” in Terminal)</source>
+        <translation>CMake (descárgalo de cmake.org y arrástralo a Aplicaciones, o ejecuta «brew install cmake» en la Terminal)</translation>
     </message>
 </context>
 <context>
@@ -1252,8 +1262,8 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
     </message>
     <message>
         <location line="+9"/>
-        <source>A native text and code editor for Linux, inspired by Notepad++: its engine (Scintilla), its settings files and its plugin interface, with LSP, Git, a terminal and project tasks.</source>
-        <translation>Un editor de texto y código nativo para Linux, inspirado en Notepad++: su motor (Scintilla), sus archivos de configuración y su interfaz de plugins, con LSP, Git, una terminal y tareas del proyecto.</translation>
+        <source>A native text and code editor for Mac and Linux, inspired by Notepad++: its engine (Scintilla), its settings files and its plugin interface, with LSP, Git, a terminal and project tasks.</source>
+        <translation>Un editor de texto y código nativo para Mac y Linux, inspirado en Notepad++: su motor (Scintilla), sus archivos de configuración y su interfaz de plugins, con LSP, Git, una terminal y tareas del proyecto.</translation>
     </message>
     <message>
         <location line="+16"/>
@@ -2570,23 +2580,23 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
     <name>edita::MainWindow</name>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="+551"/>
-        <location line="+5450"/>
+        <location line="+5467"/>
         <source>Macros</source>
         <translation>Macros</translation>
     </message>
     <message>
-        <location line="-5450"/>
-        <location line="+2611"/>
+        <location line="-5467"/>
+        <location line="+2617"/>
         <source>Could not read %1</source>
         <translation>No se pudo leer %1</translation>
     </message>
     <message>
-        <location line="-2511"/>
+        <location line="-2517"/>
         <source>Settings</source>
         <translation>Configuración</translation>
     </message>
     <message>
-        <location line="+437"/>
+        <location line="+443"/>
         <source>&amp;File</source>
         <translation>&amp;Archivo</translation>
     </message>
@@ -3255,7 +3265,7 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
         <translation>Invertir el &amp;orden</translation>
     </message>
     <message>
-        <location line="-1090"/>
+        <location line="-1096"/>
         <source>Arabic</source>
         <translation>Árabe</translation>
     </message>
@@ -3335,7 +3345,7 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
         <translation>Vietnamita</translation>
     </message>
     <message>
-        <location line="+843"/>
+        <location line="+849"/>
         <location line="+1387"/>
         <source>Open Folder as Workspace</source>
         <translation>Abrir carpeta como espacio de trabajo</translation>
@@ -3367,12 +3377,12 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+6292"/>
+        <location line="+6302"/>
         <source>All types (*)</source>
         <translation>Todos los tipos (*)</translation>
     </message>
     <message>
-        <location line="-6291"/>
+        <location line="-6301"/>
         <source>Session file (*.%1)</source>
         <translation>Archivo de sesión (*.%1)</translation>
     </message>
@@ -4339,12 +4349,12 @@ Si guarda en %3 se escribirán como «?» y se perderán.</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+5290"/>
+        <location line="+5300"/>
         <source>unknown</source>
         <translation>desconocido</translation>
     </message>
     <message>
-        <location line="-5289"/>
+        <location line="-5299"/>
         <source>Report…</source>
         <translation>Reportar…</translation>
     </message>
@@ -5026,12 +5036,12 @@ Commit anyway?</source>
         <location line="+1"/>
         <location line="+270"/>
         <location line="+20"/>
-        <location line="+1989"/>
+        <location line="+1999"/>
         <source>Reload</source>
         <translation>Recargar</translation>
     </message>
     <message>
-        <location line="-2275"/>
+        <location line="-2285"/>
         <source>Copy Full File Path</source>
         <translation>Copiar la ruta completa</translation>
     </message>
@@ -5186,7 +5196,7 @@ Do you want to save the file anyway?</source>
         <translation>No se puede ordenar numéricamente por la línea %1.</translation>
     </message>
     <message>
-        <location line="+89"/>
+        <location line="+100"/>
         <source>&amp;Macro</source>
         <translation>&amp;Macro</translation>
     </message>
@@ -5398,7 +5408,7 @@ Do you want to save the file anyway?</source>
         <translation>Ejecutar</translation>
     </message>
     <message>
-        <location line="-2404"/>
+        <location line="-2415"/>
         <source>Format Document</source>
         <translation>Dar formato al documento</translation>
     </message>
@@ -5430,7 +5440,7 @@ Do you want to save the file anyway?</source>
         <translation>Formateado con %1</translation>
     </message>
     <message>
-        <location line="+2340"/>
+        <location line="+2351"/>
         <source>Run until the end of file</source>
         <translation>Hasta el final del archivo</translation>
     </message>
@@ -5490,7 +5500,7 @@ Do you want to save the file anyway?</source>
         <translation>no se encuentra editaPluginList.json</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+45"/>
         <source>Plugins Admin</source>
         <translation>Administrador de plugins</translation>
     </message>
@@ -5794,8 +5804,8 @@ Keep this file in editor?</source>
     </message>
     <message>
         <location line="+10"/>
-        <source>%1: it is not a Linux plugin (.so)</source>
-        <translation>%1: no es un plugin para Linux (.so)</translation>
+        <source>%1: it is not a plugin for this system (.so)</source>
+        <translation>%1: no es un plugin para este sistema (.so)</translation>
     </message>
     <message>
         <location line="+17"/>
@@ -6247,7 +6257,7 @@ Continue?</source>
         <translation>¿Reemplazar todas las apariciones de «%1» por «%2» en los archivos «%3» de %4?</translation>
     </message>
     <message>
-        <location line="+297"/>
+        <location line="+302"/>
         <location line="+14"/>
         <source>Load Session</source>
         <translation>Cargar una sesión</translation>
@@ -6485,7 +6495,7 @@ Continue?</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location line="+189"/>
+        <location line="+190"/>
         <source>%n plugin(s) will be removed.</source>
         <translation>
             <numerusform>Se va a quitar %n plugin.</numerusform>
@@ -6509,7 +6519,7 @@ Continue?</source>
         </translation>
     </message>
     <message>
-        <location line="-233"/>
+        <location line="-234"/>
         <source>Install plugins</source>
         <translation>Instalar plugins</translation>
     </message>
@@ -6591,7 +6601,7 @@ Continue?</source>
 </translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+10"/>
         <source>to build it, the system is missing: %1</source>
         <translation>para compilarlo falta en el sistema: %1</translation>
     </message>
@@ -8121,7 +8131,7 @@ Continue?</source>
 <context>
     <name>edita::RecipeBuilder</name>
     <message>
-        <location filename="../src/core/PluginRecipe.cpp" line="+42"/>
+        <location filename="../src/core/PluginRecipe.cpp" line="+44"/>
         <source>Error: %1
 </source>
         <translation>Error: %1
@@ -9303,7 +9313,6 @@ Do you want to save your changes before switching themes?</source>
     </message>
     <message>
         <location line="+4"/>
-        <location line="+0"/>
         <source>XML (*.xml)</source>
         <translation>XML (*.xml)</translation>
     </message>
@@ -9780,8 +9789,8 @@ Do you want to save your changes before switching themes?</source>
     <name>edita::WelcomePage</name>
     <message>
         <location filename="../src/ui/WelcomePage.cpp" line="+151"/>
-        <source>A native text and code editor for Linux, inspired by Notepad++</source>
-        <translation>Editor nativo de texto y código para Linux, inspirado en Notepad++</translation>
+        <source>A native text and code editor for Mac and Linux, inspired by Notepad++</source>
+        <translation>Editor nativo de texto y código para Mac y Linux, inspirado en Notepad++</translation>
     </message>
     <message>
         <location line="+29"/>

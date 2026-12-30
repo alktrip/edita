@@ -23,6 +23,7 @@ struct SystemInfo {
     QString architecture; // QSysInfo::currentCpuArchitecture()
     QString qtVersion;   // qVersion()
     QString platform;    // QGuiApplication::platformName(): wayland, xcb…
+    QString kernelName = QStringLiteral("Linux"); // en macOS, Darwin
     QString desktop;     // $XDG_CURRENT_DESKTOP
     bool appImage = false; // $APPIMAGE
 };

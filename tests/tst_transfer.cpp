@@ -11,6 +11,9 @@
 #include "core/ContextMenuXml.h"
 #include "core/Paths.h"
 #include "doc/Buffer.h"
+#ifdef Q_OS_MACOS
+#include "ui/MacPasteboard.h"
+#endif
 #include "ui/EditorView.h"
 #include "ui/MainWindow.h"
 #include "ui/SingleInstance.h"
@@ -83,6 +86,22 @@ class TestTransfer : public QObject
     }
 
 private slots:
+#ifdef Q_OS_MACOS
+    void rtfOfTheMacPasteboard()
+    {
+        // public.rtf ↔ text/rtf, y nada más
+        const RtfPasteboard rtf;
+        QCOMPARE(rtf.utiForMime(QStringLiteral("text/rtf")), QStringLiteral("public.rtf"));
+        QCOMPARE(rtf.mimeForUti(QStringLiteral("public.rtf")), QStringLiteral("text/rtf"));
+        QVERIFY(rtf.utiForMime(QStringLiteral("text/html")).isEmpty());
+        QVERIFY(rtf.mimeForUti(QStringLiteral("public.html")).isEmpty());
+        const QByteArray bytes("{\\rtf1 a}");
+        QCOMPARE(rtf.convertToMime(QStringLiteral("text/rtf"), {bytes}, QStringLiteral("public.rtf")).toByteArray(), bytes);
+        QCOMPARE(rtf.convertFromMime(QStringLiteral("text/rtf"), bytes, QStringLiteral("public.rtf")), QList<QByteArray>{bytes});
+        QVERIFY(rtf.convertFromMime(QStringLiteral("text/html"), bytes, QStringLiteral("public.html")).isEmpty());
+    }
+#endif
+
     void initTestCase()
     {
         QVERIFY(_tmp.isValid());

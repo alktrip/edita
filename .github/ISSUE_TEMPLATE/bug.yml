@@ -38,7 +38,7 @@ body:
     id: system
     attributes:
       label: Sistema / System
-      description: Distribución, escritorio, Wayland o X11, AppImage o no. Por ahora solo Linux; la versión de macOS aún no está lista / Distribution, desktop, Wayland or X11, AppImage or not. Linux only for now; the macOS version is not ready yet
+      description: Distribución, escritorio, Wayland o X11, AppImage o no. En Mac, la versión de macOS y si es Apple Silicon o Intel / Distribution, desktop, Wayland or X11, AppImage or not. On a Mac, the macOS version and whether it is Apple silicon or Intel
   - type: textarea
     id: extra
     attributes:

@@ -98,7 +98,7 @@ Section: editors
 Priority: optional
 Homepage: https://github.com/alktrip/edita
 Description: Text and source code editor inspired by Notepad++
- Edita brings Notepad++ to Linux: tabs and split views, syntax highlighting for
+ Edita brings Notepad++ to Mac and Linux: tabs and split views, syntax highlighting for
  more than 90 languages, search and replace with regular expressions in files
  and folders, macros, column editing, sessions, plugins and its configuration
  files.

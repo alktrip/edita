@@ -305,6 +305,7 @@ struct FileHandle
     uint32_t magic = kFileMagic;
     int fd = -1;
     bool pipe = false; // ReadFile devuelve en cuanto hay datos
+    std::string peeked; // lo que PeekNamedPipe ya leyó de la tubería y ReadFile aún no
     bool standard = false; // GetStdHandle: los de Edita, que CloseHandle no cierra
 };
 
@@ -877,6 +878,38 @@ QString clipboardMime(UINT format)
     // El mismo tipo con el que Qt publica en Windows un formato registrado
     return QStringLiteral("application/x-qt-windows-mime;value=\"%1\"").arg(it->second);
 }
+
+// CF_HTML ("HTML Format"): una cabecera con las posiciones y el HTML en UTF-8
+QByteArray htmlOfClipboardFormat(const QByteArray& data)
+{
+    const auto offset = [&](const char* key) -> qsizetype {
+        const qsizetype at = data.indexOf(key);
+        if (at < 0)
+            return -1;
+        const qsizetype start = at + static_cast<qsizetype>(std::strlen(key));
+        qsizetype end = start;
+        while (end < data.size() && data[end] >= '0' && data[end] <= '9')
+            ++end;
+        return end > start ? data.mid(start, end - start).toLongLong() : -1;
+    };
+    qsizetype start = offset("StartHTML:");
+    qsizetype end = offset("EndHTML:");
+    if (start < 0) { // StartHTML:-1: solo el fragmento
+        start = offset("StartFragment:");
+        end = offset("EndFragment:");
+    }
+    if (start <= 0 || start >= data.size())
+        return {};
+    if (end <= start || end > data.size())
+        end = data.size();
+    QByteArray html = data.mid(start, end - start);
+    if (const qsizetype nul = html.indexOf('\0'); nul >= 0)
+        html.truncate(nul);
+    return html;
+}
+
+const QString kRichText = QStringLiteral("Rich Text Format");
+const QString kHtmlFormat = QStringLiteral("HTML Format");
 
 UINT registerClipboardFormat(const QString& name)
 {
@@ -2293,7 +2326,14 @@ BOOL ReadFile(HANDLE handle, LPVOID buffer, DWORD toRead, LPDWORD read, LPOVERLA
         t_lastError = ERROR_INVALID_HANDLE;
         return FALSE;
     }
-    std::size_t done = 0;
+    std::size_t done = std::min<std::size_t>(file->peeked.size(), toRead);
+    if (done > 0) {
+        std::memcpy(buffer, file->peeked.data(), done);
+        file->peeked.erase(0, done);
+        if (read)
+            *read = static_cast<DWORD>(done);
+        return TRUE;
+    }
     while (done < toRead) {
         const ssize_t n = ::read(file->fd, static_cast<char*>(buffer) + done, toRead - done);
         if (n < 0) {
@@ -2795,7 +2835,17 @@ HANDLE SetClipboardData(UINT format, HANDLE data)
         const QString mime = clipboardMime(format);
         if (mime.isEmpty())
             return nullptr;
-        state.pending->setData(mime, QByteArray(bytes, static_cast<qsizetype>(size)));
+        const QByteArray content(bytes, static_cast<qsizetype>(size));
+        state.pending->setData(mime, content);
+        // Los que otros programas entienden, también con su tipo de fuera de Windows
+        const QString& name = state.registered[format];
+        if (name.compare(kRichText, Qt::CaseInsensitive) == 0) {
+            const qsizetype nul = content.indexOf('\0');
+            state.pending->setData(QStringLiteral("text/rtf"), nul < 0 ? content : content.left(nul));
+        } else if (name.compare(kHtmlFormat, Qt::CaseInsensitive) == 0) {
+            if (const QByteArray html = htmlOfClipboardFormat(content); !html.isEmpty())
+                state.pending->setData(QStringLiteral("text/html"), html);
+        }
         break;
     }
     }
@@ -3475,7 +3525,7 @@ BOOL CreatePipe(PHANDLE readPipe, PHANDLE writePipe, LPSECURITY_ATTRIBUTES, DWOR
     return TRUE;
 }
 
-BOOL PeekNamedPipe(HANDLE pipe, LPVOID, DWORD, LPDWORD read, LPDWORD available, LPDWORD left)
+BOOL PeekNamedPipe(HANDLE pipe, LPVOID buffer, DWORD size, LPDWORD read, LPDWORD available, LPDWORD left)
 {
     FileHandle* file = fileHandle(pipe);
     if (!file)
@@ -3483,10 +3533,22 @@ BOOL PeekNamedPipe(HANDLE pipe, LPVOID, DWORD, LPDWORD read, LPDWORD available, 
     int bytes = 0;
     if (::ioctl(file->fd, FIONREAD, &bytes) != 0)
         return failWithErrno();
+    // Los datos de una tubería no se pueden mirar sin leerlos: se guardan para ReadFile
+    if (buffer && bytes > 0 && file->peeked.size() < size) {
+        const std::size_t before = file->peeked.size();
+        const std::size_t wanted = std::min<std::size_t>(static_cast<std::size_t>(bytes), size - before);
+        file->peeked.resize(before + wanted);
+        const ssize_t n = ::read(file->fd, file->peeked.data() + before, wanted);
+        file->peeked.resize(before + static_cast<std::size_t>(std::max<ssize_t>(n, 0)));
+        bytes -= static_cast<int>(std::max<ssize_t>(n, 0));
+    }
+    const std::size_t copied = buffer ? std::min<std::size_t>(file->peeked.size(), size) : 0;
+    if (copied > 0)
+        std::memcpy(buffer, file->peeked.data(), copied);
     if (read)
-        *read = 0; // no se pueden mirar los datos de una tubería sin leerlos
+        *read = static_cast<DWORD>(copied);
     if (available)
-        *available = static_cast<DWORD>(bytes);
+        *available = static_cast<DWORD>(file->peeked.size() + static_cast<std::size_t>(bytes));
     if (left)
         *left = 0;
     return TRUE;

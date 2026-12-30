@@ -67,6 +67,15 @@ bool isSafeEntry(const QString& name)
 
 } // namespace
 
+bool isNativeLibrary(const QByteArray& bytes)
+{
+#ifdef Q_OS_MACOS
+    return bytes.startsWith("\xCF\xFA\xED\xFE") || bytes.startsWith("\xCA\xFE\xBA\xBE");
+#else
+    return bytes.startsWith("\x7f" "ELF");
+#endif
+}
+
 QString sha256Hex(const QByteArray& data)
 {
     return QString::fromLatin1(QCryptographicHash::hash(data, QCryptographicHash::Sha256).toHex());

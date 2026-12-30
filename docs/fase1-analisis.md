@@ -397,6 +397,7 @@ Pedidas después de terminar el MVP; cada una con el mismo método (estudiar el 
 | 123 — UDL antes que el incluido en la sesión | Un lenguaje del usuario con el nombre de uno incluido se restaura como UDL (N++ #18755) | ✅ [fase123.md](fase123.md) |
 | 126 — Lista de funciones con `mainExpr` vacío | `classParse` no busca con una expresión vacía; protección, porque el cargador ya ignoraba ese `<classRange>` (N++ fe922d8ae) | ✅ [fase126.md](fase126.md) |
 | 127 — Preparar la 1.0.1 | Versión, notas y metainfo de `release/1.0.1`; revisión de los arreglos de N++ desde la base | ✅ [fase127.md](fase127.md) |
+| 128 — macOS, otra vez en marcha | AGL, la capa Win32 y el SDK de plugins en macOS; `build-deps.sh` (OpenSSL, libzip y Hunspell universales); CI en arm64 e Intel | ✅ [fase128.md](fase128.md) |
 
 ---
 

@@ -6652,8 +6652,7 @@ PluginsAdminContext MainWindow::pluginsAdminContext() const
         recipeDirs.prepend(extra);
     context.recipes = loadRecipes(recipeDirs);
     context.sdk = findPluginSdk();
-    context.buildRoot = QDir(QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation))
-                            .filePath(QString::fromUtf8(kAppId) + QStringLiteral("/plugin-builds"));
+    context.buildRoot = QDir(paths::cacheDir()).filePath(QStringLiteral("plugin-builds"));
     context.localPackagesDir = QDir(context.userPluginsDir).filePath(QStringLiteral("local"));
 
     if (_plugins) {
@@ -7973,8 +7972,8 @@ int MainWindow::importPlugins(const QStringList& files)
             }
             imported << folder;
         } else {
-            if (!bytes.startsWith("\x7f" "ELF")) {
-                problems << tr("%1: it is not a Linux plugin (.so)").arg(QFileInfo(file).fileName());
+            if (!plugin_installer::isNativeLibrary(bytes)) {
+                problems << tr("%1: it is not a plugin for this system (.so)").arg(QFileInfo(file).fileName());
                 continue;
             }
             const QString folder = QFileInfo(file).completeBaseName();

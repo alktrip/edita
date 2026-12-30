@@ -103,7 +103,10 @@ QString profilesPath()
 
 QString cacheRoot()
 {
-    return QDir(QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation)).filePath(QStringLiteral("edita/ftp"));
+    // $XDG_CACHE_HOME manda también en macOS, como en Edita (paths::cacheDir)
+    const QString xdg = qEnvironmentVariable("XDG_CACHE_HOME");
+    return QDir(xdg.isEmpty() ? QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) : xdg)
+        .filePath(QStringLiteral("edita/ftp"));
 }
 
 QString protocolName(Protocol p)

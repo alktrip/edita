@@ -1,6 +1,6 @@
 # Introduction
 
-Edita is a text and source code editor for Linux, inspired by Notepad++. It uses the
+Edita is a text and source code editor for Mac and Linux, inspired by Notepad++. It uses the
 same editing engine as Notepad++ (Scintilla and Lexilla, with Boost regular expressions) and a
 native Qt 6 interface. It reads the Notepad++ configuration formats (`langs.xml`, `stylers.xml`,
 themes, `shortcuts.xml`, user defined languages, autocompletion files), so what you know from
@@ -41,7 +41,16 @@ You can also build Edita from source with CMake (Qt 6, a C++20 compiler and Ninj
 
 ### macOS
 
-There is no macOS version yet: it is planned after Edita 1.0 for Linux.
+Edita runs on Macs with an Apple or Intel processor, on macOS 12 or later. The Mac version is a
+preview: if the Releases page has no `.dmg` file yet, the `README.md` file of the project explains
+how to build it.
+
+1. Open `Edita-<version>-macos-universal.dmg` and drag Edita to **Applications**.
+2. The first time, macOS warns that it cannot verify the application. Open it from
+   **System Settings › Privacy & Security › Open Anyway**.
+
+On a Mac, the configuration is in `~/Library/Preferences/edita/`: that is the folder to use where this
+manual says `~/.config/edita/`. Python Script is not in the Mac version yet.
 
 ## Starting Edita
 

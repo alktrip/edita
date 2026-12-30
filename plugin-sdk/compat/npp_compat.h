@@ -106,7 +106,15 @@
 #define EDITA_COMPAT_DECLSPEC_dllimport
 #define EDITA_COMPAT_DECLSPEC_noinline __attribute__((noinline))
 #define EDITA_COMPAT_DECLSPEC_noreturn __attribute__((noreturn))
+/* Clang no toma por constante una variable débil (static_assert no la admite), pero tiene selectany */
+#if defined(__has_attribute)
+#if __has_attribute(selectany)
+#define EDITA_COMPAT_DECLSPEC_selectany __attribute__((selectany))
+#endif
+#endif
+#ifndef EDITA_COMPAT_DECLSPEC_selectany
 #define EDITA_COMPAT_DECLSPEC_selectany __attribute__((weak))
+#endif
 #define EDITA_COMPAT_DECLSPEC_novtable
 #define EDITA_COMPAT_DECLSPEC_nothrow
 #ifndef __cdecl

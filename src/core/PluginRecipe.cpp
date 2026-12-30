@@ -139,10 +139,14 @@ int fixWindowsIncludes(const QString& sourceDir, const QStringList& headerDirs)
             const QString base = QFileInfo(path).fileName();
             const QString lower = base.toLower();
             QString fixed = path;
-            const bool existsAsIs = quoted ? QFileInfo::exists(QDir(here).filePath(path)) : false;
+            // En un disco que no distingue mayúsculas (lo normal en macOS), un nombre con otras
+            // mayúsculas también existe: cuenta el nombre real, para que el código corregido sea
+            // el mismo en cualquier sistema
+            const QString resolved = quoted ? resolveCaseInsensitive(here, path) : QString();
+            const bool otherCase = resolved != path && resolved.compare(path, Qt::CaseInsensitive) == 0;
+            const bool existsAsIs = quoted && !otherCase && QFileInfo::exists(QDir(here).filePath(path));
             if (!existsAsIs && !exactNames.contains(base)) {
                 if (quoted) {
-                    const QString resolved = resolveCaseInsensitive(here, path);
                     if (!resolved.isEmpty())
                         fixed = resolved;
                     else if (sdkNames.contains(lower))
@@ -344,11 +348,18 @@ PluginSdk findPluginSdk()
     const QString qtInclude = QDir(sdk.sdkDir).filePath(QStringLiteral("qt/include"));
     if (!sdk.isValid() || !QFileInfo::exists(QDir(qtInclude).filePath(QStringLiteral("QtWidgets/QWidget"))))
         return sdk;
-    // Las bibliotecas del Qt en uso (las del AppImage: <usr>/lib, junto a share/edita/plugin-sdk)
-    const QStringList libDirs = {QLibraryInfo::path(QLibraryInfo::LibrariesPath),
-                                 QDir(sdk.sdkDir).filePath(QStringLiteral("../../../lib"))};
+    // Las bibliotecas del Qt en uso (las del AppImage: <usr>/lib, junto a share/edita/plugin-sdk;
+    // las de Edita.app: Contents/Frameworks, junto a Resources/edita/plugin-sdk)
+#ifdef Q_OS_MACOS
+    const QString bundled = QStringLiteral("../../../Frameworks");
+    const QString widgets = QStringLiteral("QtWidgets.framework");
+#else
+    const QString bundled = QStringLiteral("../../../lib");
+    const QString widgets = QStringLiteral("libQt6Widgets.so.6");
+#endif
+    const QStringList libDirs = {QLibraryInfo::path(QLibraryInfo::LibrariesPath), QDir(sdk.sdkDir).filePath(bundled)};
     for (const QString& dir : libDirs) {
-        if (QFileInfo::exists(QDir(dir).filePath(QStringLiteral("libQt6Widgets.so.6")))) {
+        if (QFileInfo::exists(QDir(dir).filePath(widgets))) {
             sdk.qtInclude = QDir(qtInclude).absolutePath();
             sdk.qtLibDir = QDir(dir).absolutePath();
             break;
@@ -378,7 +389,21 @@ QStringList missingRequirements(const QStringList& requirements)
                 && QStandardPaths::findExecutable(QStringLiteral("g++")).isEmpty()
                 && QStandardPaths::findExecutable(QStringLiteral("clang++")).isEmpty())
                 missing << QObject::tr("a C++ compiler (g++ or clang++)");
+#ifdef Q_OS_MACOS
+            // /usr/bin/c++ está siempre: sin las herramientas de Apple solo ofrece instalarlas
+            else if (QProcess xcode; [&] {
+                         xcode.start(QStringLiteral("/usr/bin/xcode-select"), {QStringLiteral("-p")});
+                         return !xcode.waitForFinished(10000) || xcode.exitCode() != 0;
+                     }())
+                missing << QObject::tr("Apple's developer tools (run “xcode-select --install” in Terminal)");
+#endif
         } else if (QStandardPaths::findExecutable(requirement).isEmpty()) {
+#ifdef Q_OS_MACOS
+            if (requirement == QLatin1String("cmake")) {
+                missing << QObject::tr("CMake (download it from cmake.org and drag it to Applications, or run “brew install cmake” in Terminal)");
+                continue;
+            }
+#endif
             missing << requirement;
         }
     }

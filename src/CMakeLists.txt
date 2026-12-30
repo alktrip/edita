@@ -361,6 +361,10 @@ qt_add_resources(edita_ui edita_licenses
           ${PROJECT_SOURCE_DIR}/third_party/md4c/LICENSE.md
           ${PROJECT_SOURCE_DIR}/resources/licenses/BSL-1.0.txt)
 
+if(APPLE)
+    target_sources(edita_ui PRIVATE ui/MacPasteboard.cpp ui/MacPasteboard.h)
+endif()
+
 add_executable(${EDITA_APP_ID} main.cpp)
 target_link_libraries(${EDITA_APP_ID} PRIVATE edita_ui edita_warnings)
 set_target_properties(${EDITA_APP_ID} PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR})

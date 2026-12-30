@@ -29,3 +29,7 @@ El `.deb` y el `.rpm` salen del mismo AppDir.
 
 - El paquete del primer paso, en un contenedor de Debian 12 con `patchelf --add-needed` aplicado a mano: 16 de 16 escenarios de aceptación.
 - Las pruebas de aceptación en las siete distribuciones de la CI.
+
+## Después (fase 128)
+
+El 29 de diciembre de 2026 el AppImage dejó de abrir en Arch Linux: su `fontconfig` 2.19 pide `XML_GetCurrentLineNumber64`, de libexpat 2.9, y al cargarse antes la nuestra (la de Ubuntu 22.04) no la encontraba. El paquete lleva ahora libexpat 2.11.0, compilada de su código con el SHA-256 fijo. Si una distribución llega a pedir una función más nueva, hay que subir `EXPAT_VERSION`: lo avisa la prueba de aceptación en Arch.

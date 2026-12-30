@@ -738,6 +738,27 @@ private slots:
         HANDLE narrow = GetClipboardData(CF_TEXT);
         QCOMPARE(QByteArray(static_cast<const char*>(GlobalLock(narrow))), QByteArray("desde Qt \xC3\xB1"));
         QVERIFY(CloseClipboard());
+
+        // RTF y HTML (NppExport): con el tipo que entienden los demás programas
+        const auto global = [](const QByteArray& bytes) {
+            HGLOBAL block = GlobalAlloc(GPTR, static_cast<SIZE_T>(bytes.size()) + 8); // con nulos al final
+            std::memcpy(GlobalLock(block), bytes.constData(), static_cast<std::size_t>(bytes.size()));
+            GlobalUnlock(block);
+            return block;
+        };
+        const QByteArray html("<html><body><b>\xC3\xB1</b></body></html>");
+        const auto position = [](qsizetype n) { return QByteArray::number(n).rightJustified(6, '0'); };
+        const qsizetype header = 11 + 18 + 16;
+        const QByteArray cfHtml = "Version:1\r\nStartHTML:" + position(header) + "\r\nEndHTML:" + position(header + html.size()) + "\r\n" + html;
+        QCOMPARE(cfHtml.indexOf("<html>"), header);
+        QVERIFY(OpenClipboard(nullptr));
+        QVERIFY(EmptyClipboard());
+        QVERIFY(SetClipboardData(RegisterClipboardFormat(L"Rich Text Format"), global("{\\rtf1 a}")));
+        QVERIFY(SetClipboardData(RegisterClipboardFormat(L"HTML Format"), global(cfHtml)));
+        QVERIFY(CloseClipboard());
+        const QMimeData* mime = QApplication::clipboard()->mimeData();
+        QCOMPARE(mime->data(QStringLiteral("text/rtf")), QByteArray("{\\rtf1 a}"));
+        QCOMPARE(mime->data(QStringLiteral("text/html")), html);
     }
 
     void stringsAndCrt()
@@ -2210,6 +2231,36 @@ private slots:
         QCOMPARE(QByteArray(ltoa(1234567L, text, 10)), QByteArray("1234567"));
         QCOMPARE(SWP_NOCOPYBITS, 0x0100);
         QCOMPARE(TVHT_ONITEMBUTTON, 0x0010);
+    }
+
+    void peekPipe()
+    {
+        // PeekNamedPipe da los datos sin sacarlos (Pork to Sausage solo lee si los hay)
+        HANDLE readPipe = nullptr, writePipe = nullptr;
+        QVERIFY(CreatePipe(&readPipe, &writePipe, nullptr, 0));
+        char buffer[16] = {};
+        DWORD got = 9, available = 9;
+        QVERIFY(PeekNamedPipe(readPipe, buffer, sizeof buffer, &got, &available, nullptr));
+        QCOMPARE(got, DWORD{0});
+        QCOMPARE(available, DWORD{0});
+        QVERIFY(WriteFile(writePipe, "hola", 4, &got, nullptr));
+        QVERIFY(PeekNamedPipe(readPipe, nullptr, 0, nullptr, &available, nullptr));
+        QCOMPARE(available, DWORD{4});
+        for (const DWORD size : {2u, 16u}) { // mirar dos veces da lo mismo
+            QVERIFY(PeekNamedPipe(readPipe, buffer, size, &got, &available, nullptr));
+            QCOMPARE(got, std::min<DWORD>(size, 4));
+            QCOMPARE(available, DWORD{4});
+        }
+        QCOMPARE(QByteArray(buffer, 4), QByteArray("hola"));
+        QVERIFY(WriteFile(writePipe, "!", 1, &got, nullptr));
+        std::string output;
+        while (output.size() < 5) {
+            QVERIFY(ReadFile(readPipe, buffer, 3, &got, nullptr) && got > 0);
+            output.append(buffer, got);
+        }
+        QCOMPARE(QByteArray::fromStdString(output), QByteArray("hola!"));
+        CloseHandle(writePipe);
+        CloseHandle(readPipe);
     }
 
     void processes()

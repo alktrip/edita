@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <b>Un editor al estilo de Notepad++, hecho para Linux.</b><br>
+  <b>Un editor al estilo de Notepad++, hecho para Mac y Linux.</b><br>
   Un editor de texto y código nativo, con Qt 6, con el motor de edición, los archivos de configuración y la API de plugins de Notepad++,<br>
   y las herramientas que hoy se esperan: LSP, Git, una terminal integrada y las tareas del proyecto.
 </p>
@@ -18,6 +18,7 @@
   <a href="https://github.com/alktrip/edita/releases/latest"><img alt="Última versión" src="https://img.shields.io/github/v/release/alktrip/edita?label=versi%C3%B3n&color=2ea44f"></a>
   <a href="https://github.com/alktrip/edita/actions/workflows/linux.yml"><img alt="CI de Linux" src="https://github.com/alktrip/edita/actions/workflows/linux.yml/badge.svg"></a>
   <a href="COPYING"><img alt="Licencia GPL v3" src="https://img.shields.io/badge/licencia-GPL--3.0--or--later-blue"></a>
+  <img alt="macOS en Apple Silicon e Intel, versión preliminar" src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%7C%20Intel%20(preliminar)-informational?logo=apple&logoColor=white">
   <img alt="Linux x86_64 y arm64" src="https://img.shields.io/badge/Linux-x86__64%20%7C%20arm64-informational?logo=linux&logoColor=white">
 </p>
 
@@ -40,16 +41,16 @@
 
 ## Por qué Edita
 
-Notepad++ es uno de los editores más queridos en Windows, y solo funciona en Windows. Quien se pasa a Linux pierde la forma de trabajar que conoce: sus menús y atajos, su búsqueda, sus macros, sus temas y sus plugins.
+Notepad++ es uno de los editores más queridos en Windows, y solo funciona en Windows. Quien se pasa a Mac o a Linux pierde la forma de trabajar que conoce: sus menús y atajos, su búsqueda, sus macros, sus temas y sus plugins.
 
-**Edita es un editor nativo para Linux que conserva esa forma de trabajar.** Usa el mismo motor de edición que Notepad++ (Scintilla y Lexilla), lee los mismos archivos de configuración y habla la misma API de plugins. Además, añade lo que se espera de un editor moderno.
+**Edita es un editor nativo para Mac y Linux que conserva esa forma de trabajar.** Usa el mismo motor de edición que Notepad++ (Scintilla y Lexilla), lee los mismos archivos de configuración y habla la misma API de plugins. Además, añade lo que se espera de un editor moderno.
 
 **Más que un editor de texto, menos que un IDE.** Edita tiene servidores de lenguaje, Git, una terminal y las tareas del proyecto, pero sigue siendo un editor de archivos y carpetas: no hay un proyecto que configurar, ni depurador, ni un sistema de compilación propio (ejecuta el tuyo: Make, CMake, npm, Cargo…), ni más refactorización que la que ofrece el servidor de lenguaje. Abre en una fracción de segundo y funciona igual con un archivo que con un repositorio entero. Si necesitas un depurador o herramientas de proyecto a fondo, un IDE es mejor opción.
 
 | Si… | Edita te da… |
 |---|---|
 | **Vienes de Notepad++** | Los mismos menús, atajos, modos de búsqueda, macros, sesiones, temas y archivos `langs.xml` / `stylers.xml` / `shortcuts.xml`. |
-| **Programas en Linux** | Un editor nativo y rápido con LSP, Git, terminal, tareas del proyecto y comparar archivos, para cuando un IDE es más de lo que necesitas. |
+| **Programas en Mac o Linux** | Un editor nativo y rápido con LSP, Git, terminal, tareas del proyecto y comparar archivos, para cuando un IDE es más de lo que necesitas. |
 | **Escribes plugins** | Una API en C documentada, compatible con los mensajes de Notepad++, un SDK y herramientas para portar plugins de Notepad++. |
 
 ---
@@ -59,7 +60,7 @@ Notepad++ es uno de los editores más queridos en Windows, y solo funciona en Wi
 Tus costumbres te acompañan. Edita usa el mismo motor de edición y los mismos formatos de archivo que Notepad++, así que casi todo lo que sabes funciona desde el primer día:
 
 - **Los mismos atajos y menús.** Ctrl+D duplica la línea, Ctrl+F abre Buscar con sus modos Normal, Extendido y Expresión regular, F11 pone la pantalla completa. Los menús siguen el orden de los de Notepad++.
-- **Trae tus archivos.** En Windows están en `%APPDATA%\Notepad++`. En Linux, Edita los guarda en `~/.config/edita/`:
+- **Trae tus archivos.** En Windows están en `%APPDATA%\Notepad++`. Edita los guarda en `~/.config/edita/` en Linux y en `~/Library/Preferences/edita/` en Mac:
 
   | De Notepad++ | En Edita |
   |---|---|
@@ -68,7 +69,7 @@ Tus costumbres te acompañan. Edita usa el mismo motor de edición y los mismos 
   | Lenguajes definidos por el usuario | **Lenguaje › Definido por el usuario › Importar…** |
   | Archivos de autocompletado (`autoCompletion\*.xml`) | cópialos a `~/.config/edita/autoCompletion/` |
 
-- **Plugins.** Los plugins de Notepad++ son DLL de Windows y no se pueden cargar en Linux. A cambio, **Plugins › Administrador de plugins** instala versiones para Linux de 22 de ellos, compiladas desde su código original (XML Tools, JSON Viewer, MIME Tools…), y Python Script ejecuta sin cambios muchos scripts de Notepad++.
+- **Plugins.** Los plugins de Notepad++ son DLL de Windows y no se pueden cargar en Mac ni en Linux. A cambio, en Linux **Plugins › Administrador de plugins** instala versiones de 22 de ellos, compiladas desde su código original (XML Tools, JSON Viewer, MIME Tools…), y Python Script ejecuta sin cambios muchos scripts de Notepad++. En Mac, ninguno de los dos está disponible todavía.
 - **Lo que falta.** Todavía no están los paneles de proyecto ni el texto de derecha a izquierda. La [comparación con Notepad++](docs/paridad-npp.md) revisa cada orden.
 
 ---
@@ -113,20 +114,20 @@ Edita está escrito en C++20 sobre **Qt 6**, con **Scintilla 5** y **Lexilla** c
 
 ---
 
-## Plugins: el ecosistema de Notepad++, en Linux
+## Plugins: el ecosistema de Notepad++, en Mac y Linux
 
 Los plugins son lo que hace de Notepad++ algo más que un editor, así que Edita se diseñó en torno a ellos.
 
-**Por qué no se pueden cargar los plugins de Windows tal cual.** Un plugin de Notepad++ es una DLL de Windows que llama a la API Win32. Linux no puede cargarla, así que Edita no promete compatibilidad binaria. Lo que ofrece es **compatibilidad de API**: las mismas funciones exportadas, los mismos mensajes `NPPM_*` y notificaciones `NPPN_*`, y las mismas entradas de menú `FuncItem`. Así, el código fuente de un plugin se puede compilar para Linux.
+**Por qué no se pueden cargar los plugins de Windows tal cual.** Un plugin de Notepad++ es una DLL de Windows que llama a la API Win32. Ni macOS ni Linux pueden cargarla, así que Edita no promete compatibilidad binaria. Lo que ofrece es **compatibilidad de API**: las mismas funciones exportadas, los mismos mensajes `NPPM_*` y notificaciones `NPPN_*`, y las mismas entradas de menú `FuncItem`. Así, el código fuente de un plugin se puede compilar para Linux.
 
 ```mermaid
 flowchart LR
     A["Código fuente de un<br/>plugin de Notepad++"] --> B["SDK de Edita<br/>+ capa de compatibilidad Win32"]
-    B --> C[".so de Linux<br/>(plugin de Edita)"]
+    B --> C[".so nativo de Mac o Linux<br/>(plugin de Edita)"]
     C --> D["Catálogo firmado<br/>→ Administrador de plugins"]
 ```
 
-- **API de plugins.** [`edita_plugin.h`](plugin-sdk/edita_plugin.h) refleja la interfaz de plugins de Notepad++ para Linux: cadenas en UTF-8, `NPPM_*`/`NPPN_*` con los mismos números, paneles acoplables, mensajes entre plugins y acceso a Scintilla. Es **estable para toda la serie 1.x**: un plugin compilado para la 1.0 sigue funcionando en cualquier 1.x ([qué se garantiza](docs/plugins.md#qué-no-cambia-en-edita-1x)).
+- **API de plugins.** [`edita_plugin.h`](plugin-sdk/edita_plugin.h) refleja la interfaz de plugins de Notepad++ para Mac y Linux: cadenas en UTF-8, `NPPM_*`/`NPPN_*` con los mismos números, paneles acoplables, mensajes entre plugins y acceso a Scintilla. Es **estable para toda la serie 1.x**: un plugin compilado para la 1.0 sigue funcionando en cualquier 1.x ([qué se garantiza](docs/plugins.md#qué-no-cambia-en-edita-1x)).
 - **Herramientas para portar.** Una capa de compatibilidad con Win32 (ventanas, diálogos de archivos `.rc`, controles comunes, dibujo GDI sobre Qt) y *recetas* que compilan un plugin de Notepad++ desde su código original con algunos parches. `edita --build-recipe` y `edita --check-plugin` los compilan y prueban sin interfaz.
 - **Catálogo firmado.** [edita-plugins](https://github.com/alktrip/edita-plugins) compila las recetas en su CI y publica una lista firmada con Ed25519. **Plugins › Administrador de plugins** instala desde él con un clic. Hoy tiene **22 plugins de Notepad++** (XML Tools, JSON Viewer, MIME Tools, Npp Converter, un formateador de SQL, lexers de lenguajes…) y **FTP y SFTP**, la versión propia de Edita de NppFTP: explora servidores por SFTP, FTP, FTPES o FTPS, abre sus archivos y súbelos al guardar. Los plugins vienen compilados para x86_64 y arm64.
 - **Plugins incluidos.** **Python Script**, con la API del plugin de Notepad++ (muchos scripts funcionan sin cambios); **MarkdownViewer++**, una vista previa de Markdown al momento; un **editor hexadecimal** que trabaja con los bytes de cualquier archivo; y el **detector de secretos**, propio de Edita: subraya las claves de API, los tokens y las contraseñas de tus archivos y avisa antes de un commit que contenga una.
@@ -174,7 +175,7 @@ flowchart LR
 
 <p align="center">
   <img src="docs/images/edita-plugins.png" alt="El administrador de plugins con los plugins del catálogo firmado" width="85%"><br>
-  <b>Administrador de plugins</b> con el catálogo firmado de plugins de Notepad++ compilados para Linux
+  <b>Administrador de plugins</b> con el catálogo firmado de plugins de Notepad++
 </p>
 
 Las capturas de esta página muestran la interfaz en español; las del [README en inglés](README.md), en inglés.
@@ -182,6 +183,12 @@ Las capturas de esta página muestran la interfaz en español; las del [README e
 ---
 
 ## Instalar
+
+### Mac
+
+Edita funciona en Apple Silicon e Intel, con macOS 12 o posterior. La versión para Mac es **preliminar** y todavía no tiene descarga publicada: [genera el `.dmg`](#compilar) con `packaging/macos/build-dmg.sh`. No incluye Python Script y no está notarizada: la primera vez, ábrela desde **Ajustes del Sistema › Privacidad y seguridad › Abrir igualmente**.
+
+### Linux
 
 Cada [versión](https://github.com/alktrip/edita/releases/latest) trae un AppImage, un `.deb` y un `.rpm` para **x86_64** y **arm64** (aarch64). `uname -m` dice cuál usa tu equipo. Todos incluyen su propio Qt, Python Script y MarkdownViewer++.
 
@@ -203,7 +210,7 @@ Los paquetes añaden Edita al menú de aplicaciones y a **Abrir con**. Para que 
 edita [archivos…] [-n línea] [-c columna] [-l lenguaje] [--nosession] [--multiInst] [--openSession archivo]
 ```
 
-La configuración está en `~/.config/edita/`, con los mismos archivos que Notepad++ (`config.xml`, `langs.xml`, `stylers.xml`, `shortcuts.xml`, `session.xml`, `themes/`, `userDefineLangs/`, `plugins/`…), así que puedes traer tu configuración de Notepad++.
+La configuración está en `~/.config/edita/` (en Mac, `~/Library/Preferences/edita/`), con los mismos archivos que Notepad++ (`config.xml`, `langs.xml`, `stylers.xml`, `shortcuts.xml`, `session.xml`, `themes/`, `userDefineLangs/`, `plugins/`…), así que puedes traer tu configuración de Notepad++.
 
 ---
 
@@ -213,7 +220,7 @@ La configuración está en `~/.config/edita/`, con los mismos archivos que Notep
 |---|---|
 | **Versión actual** | La [última versión](https://github.com/alktrip/edita/releases/latest); sus notas dicen qué cambió |
 | **Próximo paso** | Ver el [plan](ROADMAP.md), que dice también cuándo la 1.0 se considera lista |
-| **Plataformas** | Linux x86_64 y arm64. macOS, después de la 1.0 para Linux |
+| **Plataformas** | Linux x86_64 y arm64. macOS 12 o posterior en Apple Silicon e Intel, en versión preliminar |
 | **Paridad con Notepad++** | Casi todas las órdenes de Notepad++ están hechas. Lo que falta (texto de derecha a izquierda y paneles de proyecto) está en [docs/paridad-npp.md](docs/paridad-npp.md) |
 | **Calidad** | Más de 80 conjuntos de pruebas automáticas, en la CI para x86_64 y arm64; los paquetes se instalan en Fedora y Debian en la CI antes de cada versión |
 
@@ -223,20 +230,20 @@ La configuración está en `~/.config/edita/`, con los mismos archivos que Notep
 
 ## Cómo se compara Edita
 
-Varios proyectos llevan Notepad++, o algo parecido, a Linux. Cada uno es bueno en algo distinto:
+Varios proyectos llevan Notepad++, o algo parecido, a Mac y Linux. Cada uno es bueno en algo distinto:
 
 | | Edita | Notepad++ | Nextpad++ | Notepad Next | CudaText | Kate | VS Code |
 |---|---|---|---|---|---|---|---|
-| **Qué es** | Derivado de Notepad++, rehecho para Linux | El original | Port de Notepad++ | Reimplementación de Notepad++ | Editor independiente | Editor independiente | Editor independiente |
-| **Plataformas** | Linux | Windows | Linux, macOS, iOS | Linux, Windows, macOS | Linux, Windows, macOS | Linux, Windows, macOS | Linux, Windows, macOS |
+| **Qué es** | Derivado de Notepad++, rehecho para Mac y Linux | El original | Port de Notepad++ | Reimplementación de Notepad++ | Editor independiente | Editor independiente | Editor independiente |
+| **Plataformas** | Linux, macOS (preliminar) | Windows | Linux, macOS, iOS | Linux, Windows, macOS | Linux, Windows, macOS | Linux, Windows, macOS | Linux, Windows, macOS |
 | **Interfaz** | Qt 6 | Win32 | GTK 4 (Linux), Cocoa (macOS) | Qt 6 | Lazarus / Free Pascal | Qt / KDE Frameworks | Electron |
 | **Plugins de Notepad++** | Portados desde su código con un SDK de API compatible; catálogo firmado | DLL nativas | Portados uno a uno; catálogo propio | — | — | — | — |
 | **Extensiones** | Plugins de Notepad++, Python Script | Lista grande de plugins | Su catálogo de plugins portados | — | Complementos en Python | Plugins de KDE | Un mercado enorme |
 | **Licencia** | GPL-3.0 | GPL-3.0 | GPL-3.0 | GPL-3.0 | MPL-2.0 | LGPL | MIT (código fuente) |
 
-- **Edita**: la forma de trabajar de Notepad++ y sus archivos de configuración en Linux, plugins de Notepad++ compilados desde su código y herramientas para programar incluidas (LSP, Git, terminal, tareas). Solo Linux.
+- **Edita**: la forma de trabajar de Notepad++ y sus archivos de configuración en Mac y Linux, plugins de Notepad++ compilados desde su código y herramientas para programar incluidas (LSP, Git, terminal, tareas). La versión para Mac todavía es preliminar.
 - **Notepad++** es la referencia en Windows. Edita sigue su comportamiento y sus formatos de archivo a propósito.
-- **Nextpad++** también lleva Notepad++ a Linux, con una interfaz GTK 4, y es la opción si además lo necesitas en macOS o iOS. Tiene su propio catálogo de plugins portados (29 para Linux, según su sitio).
+- **Nextpad++** también lleva Notepad++ a Linux y macOS, con interfaces GTK 4 y Cocoa, y es la opción si además lo necesitas en iOS. Tiene su propio catálogo de plugins portados (29 para Linux, según su sitio).
 - **Notepad Next** reimplementa Notepad++ sobre Qt y funciona igual en Linux, Windows y macOS, lo que ayuda si cambias de sistema. Su README todavía dice que no está listo para trabajo crítico.
 - **CudaText** es un editor independiente y rápido, con cientos de lexers y muchos complementos en Python, si no necesitas la forma de trabajar de Notepad++.
 - **Kate** es un editor nativo excelente, muy integrado con KDE.
@@ -285,6 +292,8 @@ Edita necesita Qt 6.7 o más nuevo, un compilador de C++20, CMake 3.25+ y Ninja.
 | `EDITA_DESKTOP_ID` | `edita` | El nombre del `.desktop` y del icono (`io.github.alktrip.Edita` en Flatpak) |
 
 **Paquetes:** `packaging/appimage/build-portable.sh` genera el AppImage, el `.deb` y el `.rpm` dentro de Ubuntu 22.04 (sin Docker ni root). La CI de Linux los genera para x86_64 y arm64 en cada cambio. `packaging/flatpak/build.sh` compila el Flatpak. Ver [docs/empaquetado.md](docs/empaquetado.md).
+
+**En Mac:** con las herramientas de línea de comandos de Xcode, CMake, Ninja, pkg-config y el Qt 6.8 oficial (con Qt 5 Compat; `macdeployqt` en el `PATH`), `packaging/macos/build-dmg.sh` compila OpenSSL, libzip y Hunspell, y genera el `.dmg` universal.
 
 **Capturas:** las imágenes de esta página y del manual se toman de la aplicación real con `edita_readme_images` y `edita_manual_images`.
 

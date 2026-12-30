@@ -126,17 +126,28 @@ if [[ -f $PLUGINS/PythonScript/PythonScript.so ]]; then
     # de AppImage, la de las bibliotecas que «todo sistema tiene». Pero una actualización de
     # seguridad del libpython3.10 de Ubuntu 22.04 (diciembre de 2026) usa XML_SetHashSalt16Bytes,
     # que el libexpat de Debian 12 y Fedora 41 no tiene, y Python Script no se cargaba. La del
-    # sistema de compilación va en usr/lib, y el ejecutable la pide directamente: si no, la carga
-    # antes el fontconfig del sistema (con la suya, más antigua) y libpython reutiliza esa. Es
-    # compatible hacia atrás: fontconfig funciona igual con la nuestra
-    LIBPYTHON=$(ldd "$PLUGINS/PythonScript/PythonScript.so" | awk '/libpython3/ {print $3; exit}')
-    EXPAT=$(ldd "$LIBPYTHON" | awk '/libexpat\.so\.1/ {print $3; exit}')
-    if [[ -z $EXPAT ]]; then
-        echo "No se encuentra el libexpat de $LIBPYTHON" >&2
-        exit 1
-    fi
+    # paquete va en usr/lib, y el ejecutable la pide directamente: si no, la carga antes el
+    # fontconfig del sistema (con la suya, más antigua) y libpython reutiliza esa.
+    # Es la última versión, no la del sistema de compilación: también la usa el fontconfig del
+    # sistema, y el de Arch (2.19) pide XML_GetCurrentLineNumber64, que llegó con la 2.9 (fase 128).
+    # Es compatible hacia atrás; si una distribución pide una función más nueva, se sube aquí
+    EXPAT_VERSION=2.11.0
+    EXPAT_SHA256=b3e3fcbb629e4d357a9cc0af5b146b85959bcf1cefe87e529d2c0a9234be737f
+    EXPAT=$WORK/expat-$EXPAT_VERSION
+    log "Compilando libexpat $EXPAT_VERSION"
+    curl -fL --retry 3 -o "$EXPAT.tar.gz" \
+        "https://github.com/libexpat/libexpat/releases/download/R_${EXPAT_VERSION//./_}/expat-$EXPAT_VERSION.tar.gz"
+    echo "$EXPAT_SHA256  $EXPAT.tar.gz" | sha256sum -c -
+    rm -rf "$EXPAT" "$EXPAT-build"
+    tar -C "$WORK" -xzf "$EXPAT.tar.gz"
+    cmake -S "$EXPAT" -B "$EXPAT-build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DEXPAT_SHARED_LIBS=ON \
+        -DEXPAT_BUILD_TOOLS=OFF -DEXPAT_BUILD_EXAMPLES=OFF -DEXPAT_BUILD_TESTS=OFF -DEXPAT_BUILD_DOCS=OFF
+    cmake --build "$EXPAT-build"
     mkdir -p "$APPDIR/usr/lib"
-    cp -L "$EXPAT" "$APPDIR/usr/lib/libexpat.so.1"
+    cp -L "$EXPAT-build/libexpat.so.1" "$APPDIR/usr/lib/libexpat.so.1"
+    chmod 755 "$APPDIR/usr/lib/libexpat.so.1"
+    mkdir -p "$APPDIR/usr/share/doc/libexpat"
+    cp "$EXPAT/COPYING" "$APPDIR/usr/share/doc/libexpat/copyright"
     command -v patchelf >/dev/null || { echo "Falta patchelf" >&2; exit 1; }
     patchelf --add-needed libexpat.so.1 "$APPDIR/usr/bin/edita"
 fi

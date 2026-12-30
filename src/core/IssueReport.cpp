@@ -16,6 +16,9 @@ SystemInfo currentSystem(const QString& platform)
     SystemInfo s;
     s.os = QSysInfo::prettyProductName();
     s.kernel = QSysInfo::kernelVersion();
+#ifdef Q_OS_MACOS
+    s.kernelName = QStringLiteral("Darwin");
+#endif
     s.architecture = QSysInfo::currentCpuArchitecture();
     s.qtVersion = QString::fromLatin1(qVersion());
     s.platform = platform;
@@ -27,13 +30,14 @@ SystemInfo currentSystem(const QString& platform)
 QString describe(const SystemInfo& s)
 {
     QStringList parts;
-    parts << QStringLiteral("%1 (%2, Linux %3)").arg(s.os, s.architecture, s.kernel);
+    parts << QStringLiteral("%1 (%2, %3 %4)").arg(s.os, s.architecture, s.kernelName, s.kernel);
     if (!s.desktop.isEmpty())
         parts << s.desktop;
     if (!s.platform.isEmpty())
         parts << s.platform;
     parts << QStringLiteral("Qt %1").arg(s.qtVersion);
-    parts << (s.appImage ? QStringLiteral("AppImage") : QStringLiteral("not an AppImage"));
+    if (s.kernelName == QLatin1String("Linux")) // en macOS no hay AppImage
+        parts << (s.appImage ? QStringLiteral("AppImage") : QStringLiteral("not an AppImage"));
     return parts.join(QStringLiteral(", "));
 }
 

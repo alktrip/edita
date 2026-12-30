@@ -150,6 +150,9 @@ QByteArray unicodeSource()
 #define NPPM_MSGTOPLUGIN (NPPMSG + 47)
 #define RUNCOMMAND_USER (WM_USER + 3000)
 #define NPPM_GETFULLCURRENTPATH (RUNCOMMAND_USER + 1)
+#define NPPM_GETNBOPENFILES (NPPMSG + 7)
+#define NPPM_GETOPENFILENAMES (NPPMSG + 8)
+#define NPPM_DOOPEN (NPPMSG + 77)
 struct CommunicationInfo { long internalMsg; const wchar_t* srcModuleName; void* info; };
 )cpp";
     const QByteArray pluginInterface = R"cpp(#pragma once
@@ -175,7 +178,7 @@ extern "C" __declspec(dllexport) BOOL isUnicode();
 #include "Resource.H"
 
 NppData nppData;
-FuncItem funcItem[3];
+FuncItem funcItem[5];
 HINSTANCE module = nullptr;
 
 static HWND currentScintilla() {
@@ -212,9 +215,29 @@ void moduleName() {
     StringCchCopy(name, _countof(name), PathFindFileName(path));
     insertWide(name);
 }
+void editOptions() {
+    TCHAR ini[MAX_PATH];
+    ::SendMessage(nppData._nppHandle, NPPM_GETPLUGINSCONFIGDIR, MAX_PATH, (LPARAM)ini);
+    lstrcat(ini, TEXT("\\UniDemo.ini"));
+    ::SendMessage(nppData._nppHandle, NPPM_DOOPEN, 0, (LPARAM)ini);
+}
+void openFiles() {
+    const size_t count = (size_t)::SendMessage(nppData._nppHandle, NPPM_GETNBOPENFILES, 0, 0);
+    TCHAR** names = new TCHAR*[count];
+    for (size_t i = 0; i < count; ++i) names[i] = new TCHAR[MAX_PATH]();
+    const size_t got = (size_t)::SendMessage(nppData._nppHandle, NPPM_GETOPENFILENAMES, (WPARAM)names, (LPARAM)count);
+    insertWide(got == count ? L"todos:" : L"faltan:");
+    for (size_t i = 0; i < got; ++i) { insertWide(PathFindFileName(names[i])); insertWide(L";"); }
+    for (size_t i = 0; i < count; ++i) delete[] names[i];
+    delete[] names;
+}
 BOOL APIENTRY DllMain(HANDLE hModule, DWORD reason, LPVOID) {
     if (reason == DLL_PROCESS_ATTACH) {
         module = (HINSTANCE)hModule;
+        lstrcpy(funcItem[3]._itemName, TEXT("Editar opciones"));
+        funcItem[3]._pFunc = editOptions;
+        lstrcpy(funcItem[4]._itemName, TEXT("Archivos abiertos"));
+        funcItem[4]._pFunc = openFiles;
         lstrcpy(funcItem[0]._itemName, TEXT("Insertar ruta"));
         funcItem[0]._pFunc = insertPath;
         lstrcpy(funcItem[1]._itemName, TEXT("Guardar opción"));
@@ -226,7 +249,7 @@ BOOL APIENTRY DllMain(HANDLE hModule, DWORD reason, LPVOID) {
 }
 extern "C" __declspec(dllexport) void setInfo(NppData data) { nppData = data; }
 extern "C" __declspec(dllexport) const wchar_t* getName() { return L"Unicode Demo ñ"; }
-extern "C" __declspec(dllexport) FuncItem* getFuncsArray(int* n) { *n = 3; return funcItem; }
+extern "C" __declspec(dllexport) FuncItem* getFuncsArray(int* n) { *n = 5; return funcItem; }
 extern "C" __declspec(dllexport) void beNotified(SCNotification*) {}
 extern "C" __declspec(dllexport) LRESULT messageProc(UINT m, WPARAM w, LPARAM l) {
     if (m == NPPM_MSGTOPLUGIN) {
@@ -491,6 +514,15 @@ private slots:
 
         QVERIFY(missingRequirements({"cmake", "c++"}).isEmpty());
         QCOMPARE(missingRequirements({"no-existe-esta-orden", "pkg-config:no-existe-este-modulo"}).size(), 2);
+#ifdef Q_OS_MACOS
+        // Sin CMake, el aviso dice cómo instalarlo
+        const QByteArray path = qgetenv("PATH");
+        qputenv("PATH", QFile::encodeName(_tmp.path()));
+        const QStringList missing = missingRequirements({"cmake"});
+        qputenv("PATH", path);
+        QCOMPARE(missing.size(), 1);
+        QVERIFY(missing.first().contains(QStringLiteral("cmake.org")));
+#endif
     }
 
     void builderCompilesAnUpstreamPlugin()
@@ -513,7 +545,11 @@ private slots:
         QVERIFY(plugin_installer::installPackage(readFile(builder.packagePath()), "Win32Demo", builder.packageSha256(),
                                                  userPlugins(), false));
         QProcess nm;
+#ifdef Q_OS_MACOS
+        nm.start(QStringLiteral("nm"), {QStringLiteral("-gU"), userPlugins() + "/Win32Demo/Win32Demo.so"});
+#else
         nm.start(QStringLiteral("nm"), {QStringLiteral("-D"), QStringLiteral("--defined-only"), userPlugins() + "/Win32Demo/Win32Demo.so"});
+#endif
         QVERIFY(nm.waitForFinished());
         const QByteArray symbols = nm.readAll();
         for (const char* symbol : {"edita_plugin_api_version", "edita_plugin_version", "setInfo", "getFuncsArray", "beNotified"})
@@ -738,10 +774,16 @@ private slots:
             QVERIFY(!binary.contains(_tmp.filePath(dir).toUtf8()));
             QVERIFY(!binary.contains(findPluginSdk().sdkDir.toUtf8()));
             QProcess readelf;
+#ifdef Q_OS_MACOS
+            readelf.start(QStringLiteral("otool"), {QStringLiteral("-l"), so});
+            const QByteArray needed = "LC_LOAD_DYLIB";
+#else
             readelf.start(QStringLiteral("readelf"), {QStringLiteral("-d"), so});
+            const QByteArray needed = "NEEDED";
+#endif
             QVERIFY(readelf.waitForFinished());
             const QByteArray dynamic = readelf.readAll();
-            QVERIFY(dynamic.contains("NEEDED"));
+            QVERIFY(dynamic.contains(needed));
             QVERIFY(!dynamic.contains("RUNPATH") && !dynamic.contains("RPATH"));
         }
         QCOMPARE(shas[0], shas[1]);
@@ -841,9 +883,14 @@ private slots:
         const QDir scintilla(QStringLiteral(EDITA_SOURCE_DIR "/third_party/scintilla/include"));
         for (const QString& name : scintilla.entryList(QDir::Files))
             QVERIFY(QFile::link(scintilla.filePath(name), sdkDir + '/' + name));
-        const QString headers = QLibraryInfo::path(QLibraryInfo::HeadersPath);
-        for (const char* module : {"QtCore", "QtGui", "QtWidgets"})
-            QVERIFY(QFile::link(headers + '/' + module, sdkDir + "/qt/include/" + module));
+        for (const QString& module : {QStringLiteral("QtCore"), QStringLiteral("QtGui"), QStringLiteral("QtWidgets")}) {
+#ifdef Q_OS_MACOS // Qt son frameworks, con las cabeceras dentro
+            const QString headers = QLibraryInfo::path(QLibraryInfo::LibrariesPath) + '/' + module + ".framework/Headers";
+#else
+            const QString headers = QLibraryInfo::path(QLibraryInfo::HeadersPath) + '/' + module;
+#endif
+            QVERIFY(QFile::link(headers, sdkDir + "/qt/include/" + module));
+        }
         qputenv("EDITA_PLUGIN_SDK", QFile::encodeName(sdkDir));
         const PluginSdk sdk = findPluginSdk();
         qunsetenv("EDITA_PLUGIN_SDK");
@@ -1027,7 +1074,7 @@ private slots:
         // getName() y los nombres de las órdenes, de wchar_t a UTF-8
         QCOMPARE(plugin->name, QStringLiteral("Unicode Demo ñ"));
         QCOMPARE(plugin->version, QStringLiteral("2")); // PluginVersion normaliza "2.0"
-        QCOMPARE(plugin->commands.size(), std::size_t{3});
+        QCOMPARE(plugin->commands.size(), std::size_t{5});
         QCOMPARE(plugin->commands[1].name, QStringLiteral("Guardar opción"));
 
         // NPPM_GETFULLCURRENTPATH con un búfer wchar_t, swprintf de MSVC y PathFindFileName
@@ -1047,6 +1094,13 @@ private slots:
         w.editor()->sends(SCI_SETTEXT, 0, "");
         QVERIFY(w.plugins()->runCommand(plugin->commands[2].cmdId));
         QCOMPARE(w.documents().text(w.currentBuffer()), "UniDemo.so"s);
+
+        // NPPM_DOOPEN con una ruta de Windows ("config\\UniDemo.ini") y NPPM_GETOPENFILENAMES
+        QVERIFY(w.plugins()->runCommand(plugin->commands[3].cmdId));
+        QCOMPARE(QFileInfo(w.documents().buffer(w.currentBuffer())->filePath()).fileName(), QStringLiteral("UniDemo.ini"));
+        w.editor()->sends(SCI_SETTEXT, 0, "");
+        QVERIFY(w.plugins()->runCommand(plugin->commands[4].cmdId));
+        QCOMPARE(w.documents().text(w.currentBuffer()), "todos:prueba ñ.txt;UniDemo.ini;"s);
 
         // NPPM_MSGTOPLUGIN: los nombres de módulo, en wchar_t y como en N++ (.dll)
         EditaCommunicationInfo info{7, "Otro.so", nullptr};
