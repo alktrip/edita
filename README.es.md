@@ -69,7 +69,7 @@ Tus costumbres te acompañan. Edita usa el mismo motor de edición y los mismos 
   | Lenguajes definidos por el usuario | **Lenguaje › Definido por el usuario › Importar…** |
   | Archivos de autocompletado (`autoCompletion\*.xml`) | cópialos a `~/.config/edita/autoCompletion/` |
 
-- **Plugins.** Los plugins de Notepad++ son DLL de Windows y no se pueden cargar en Mac ni en Linux. A cambio, en Linux **Plugins › Administrador de plugins** instala versiones de 22 de ellos, compiladas desde su código original (XML Tools, JSON Viewer, MIME Tools…), y Python Script ejecuta sin cambios muchos scripts de Notepad++. En Mac, ninguno de los dos está disponible todavía.
+- **Plugins.** Los plugins de Notepad++ son DLL de Windows y no se pueden cargar en Mac ni en Linux. A cambio, **Plugins › Administrador de plugins** instala versiones de 22 de ellos, compiladas desde su código original (XML Tools, JSON Viewer, MIME Tools…), en Mac y en Linux. En Linux, además, Python Script ejecuta sin cambios muchos scripts de Notepad++; en Mac todavía no está disponible.
 - **Lo que falta.** Todavía no están los paneles de proyecto ni el texto de derecha a izquierda. La [comparación con Notepad++](docs/paridad-npp.md) revisa cada orden.
 
 ---
@@ -129,7 +129,7 @@ flowchart LR
 
 - **API de plugins.** [`edita_plugin.h`](plugin-sdk/edita_plugin.h) refleja la interfaz de plugins de Notepad++ para Mac y Linux: cadenas en UTF-8, `NPPM_*`/`NPPN_*` con los mismos números, paneles acoplables, mensajes entre plugins y acceso a Scintilla. Es **estable para toda la serie 1.x**: un plugin compilado para la 1.0 sigue funcionando en cualquier 1.x ([qué se garantiza](docs/plugins.md#qué-no-cambia-en-edita-1x)).
 - **Herramientas para portar.** Una capa de compatibilidad con Win32 (ventanas, diálogos de archivos `.rc`, controles comunes, dibujo GDI sobre Qt) y *recetas* que compilan un plugin de Notepad++ desde su código original con algunos parches. `edita --build-recipe` y `edita --check-plugin` los compilan y prueban sin interfaz.
-- **Catálogo firmado.** [edita-plugins](https://github.com/alktrip/edita-plugins) compila las recetas en su CI y publica una lista firmada con Ed25519. **Plugins › Administrador de plugins** instala desde él con un clic. Hoy tiene **22 plugins de Notepad++** (XML Tools, JSON Viewer, MIME Tools, Npp Converter, un formateador de SQL, lexers de lenguajes…) y **FTP y SFTP**, la versión propia de Edita de NppFTP: explora servidores por SFTP, FTP, FTPES o FTPS, abre sus archivos y súbelos al guardar. Los plugins vienen compilados para x86_64 y arm64.
+- **Catálogo firmado.** [edita-plugins](https://github.com/alktrip/edita-plugins) compila las recetas en su CI y publica una lista firmada con Ed25519. **Plugins › Administrador de plugins** instala desde él con un clic. Hoy tiene **22 plugins de Notepad++** (XML Tools, JSON Viewer, MIME Tools, Npp Converter, un formateador de SQL, lexers de lenguajes…) y **FTP y SFTP**, la versión propia de Edita de NppFTP: explora servidores por SFTP, FTP, FTPES o FTPS, abre sus archivos y súbelos al guardar. Los plugins vienen compilados para Linux (x86_64 y arm64) y Mac (Apple Silicon e Intel), salvo dos cuya licencia solo permite compilarlos en tu equipo.
 - **Plugins incluidos.** **Python Script**, con la API del plugin de Notepad++ (muchos scripts funcionan sin cambios); **MarkdownViewer++**, una vista previa de Markdown al momento; un **editor hexadecimal** que trabaja con los bytes de cualquier archivo; y el **detector de secretos**, propio de Edita: subraya las claves de API, los tokens y las contraseñas de tus archivos y avisa antes de un commit que contenga una.
 
 **Escribir un plugin:** empieza por la [guía de plugins](docs/plugins.md) y el [plugin de ejemplo](plugins/EditaDemo). **Portar uno:** añade una receta a [edita-plugins](https://github.com/alktrip/edita-plugins) con un pull request, y la CI del catálogo lo compila, lo prueba y lo publica.
@@ -186,7 +186,7 @@ Las capturas de esta página muestran la interfaz en español; las del [README e
 
 ### Mac
 
-Edita funciona en Apple Silicon e Intel, con macOS 12 o posterior. La versión para Mac es **preliminar** y todavía no tiene descarga publicada: [genera el `.dmg`](#compilar) con `packaging/macos/build-dmg.sh`. No incluye Python Script y no está notarizada: la primera vez, ábrela desde **Ajustes del Sistema › Privacidad y seguridad › Abrir igualmente**.
+Edita funciona en Apple Silicon e Intel, con macOS 12 o posterior. La versión para Mac es **preliminar**: descarga el `.dmg` de la [versión de desarrollo](https://github.com/alktrip/edita/releases/tag/continuous), que sigue los últimos cambios, y arrastra Edita a **Aplicaciones**. No incluye Python Script y no está notarizada: la primera vez, ábrela desde **Ajustes del Sistema › Privacidad y seguridad › Abrir igualmente**.
 
 ### Linux
 

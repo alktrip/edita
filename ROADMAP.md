@@ -19,7 +19,7 @@ This is the planned work, not a promise of dates. Priorities change with what te
 
 ## Next: 1.1
 
-**macOS.** Edita is an application for Mac and Linux. It already builds and passes its tests on a Mac ([phase 128](docs/fase128.md)); what is left before the first published version is Mac shortcuts and menus, the plugin catalog, and signing.
+**macOS.** Edita is an application for Mac and Linux. It already builds and passes its tests on a Mac ([phase 128](docs/fase128.md)), with a `.dmg` in the [development build](https://github.com/alktrip/edita/releases/tag/continuous) and the plugin catalog; what is left before the first stable version is Mac shortcuts and menus, and signing.
 
 Planned features, none of them in Notepad++ yet:
 

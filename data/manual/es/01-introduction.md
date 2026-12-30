@@ -43,8 +43,8 @@ el archivo `README.md` del proyecto explica los pasos y los paquetes necesarios.
 ### macOS
 
 Edita funciona en Mac con procesador Apple o Intel, con macOS 12 o posterior. La versión para Mac es
-preliminar: si la página de Releases aún no tiene un archivo `.dmg`, el `README.md` del proyecto
-explica cómo generarlo.
+preliminar: su archivo `.dmg` está en la versión de desarrollo, *continuous*, de la
+[página de Releases](https://github.com/alktrip/edita/releases/tag/continuous).
 
 1. Abre `Edita-<versión>-macos-universal.dmg` y arrastra Edita a **Aplicaciones**.
 2. La primera vez, macOS avisa de que no puede verificar la aplicación. Ábrela desde
