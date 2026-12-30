@@ -69,7 +69,7 @@ Your habits carry over. Edita uses the same editing engine and the same file for
   | User Defined Languages | **Language › User Defined Language › Import…** |
   | Auto-completion files (`autoCompletion\*.xml`) | copy them to `~/.config/edita/autoCompletion/` |
 
-- **Plugins.** Notepad++ plugins are Windows DLLs, so they cannot be loaded on Mac or Linux. Instead, on Linux **Plugins › Plugins Admin** installs builds of 22 of them made from their original source (XML Tools, JSON Viewer, MIME Tools…), and Python Script runs many Notepad++ scripts unchanged. Neither is available on the Mac yet.
+- **Plugins.** Notepad++ plugins are Windows DLLs, so they cannot be loaded on Mac or Linux. Instead, **Plugins › Plugins Admin** installs builds of 22 of them made from their original source (XML Tools, JSON Viewer, MIME Tools…), on Mac and Linux. On Linux, Python Script also runs many Notepad++ scripts unchanged; it is not available on the Mac yet.
 - **What is missing.** Project Panels and right-to-left text are not available yet. The [comparison with Notepad++](docs/paridad-npp.md) lists every command.
 
 ---
@@ -129,7 +129,7 @@ flowchart LR
 
 - **Plugin API.** [`edita_plugin.h`](plugin-sdk/edita_plugin.h) mirrors Notepad++'s plugin interface for Mac and Linux: UTF-8 strings, `NPPM_*`/`NPPN_*` with the same numbers, docking panels, inter-plugin messages and Scintilla access. It is **stable for the whole 1.x series**: a plugin built for 1.0 keeps working in any 1.x ([what is guaranteed](docs/plugins.md#qué-no-cambia-en-edita-1x)).
 - **Porting toolkit.** A Win32 compatibility layer (windows, dialogs from `.rc` files, common controls, GDI drawing on Qt) and *recipes* that build a Notepad++ plugin from its original source with a few patches. `edita --build-recipe` and `edita --check-plugin` build and test them without a GUI.
-- **Signed catalog.** [edita-plugins](https://github.com/alktrip/edita-plugins) builds the recipes in CI and publishes an Ed25519-signed list. **Plugins › Plugins Admin** installs from it in one click. It currently lists **22 Notepad++ plugins** (XML Tools, JSON Viewer, MIME Tools, Npp Converter, a SQL formatter, language lexers…) and **FTP and SFTP**, Edita's own take on NppFTP: browse servers over SFTP, FTP, FTPES or FTPS, open their files and upload them when you save. The plugins are prebuilt for Linux on x86_64 and arm64; Mac builds are not published yet.
+- **Signed catalog.** [edita-plugins](https://github.com/alktrip/edita-plugins) builds the recipes in CI and publishes an Ed25519-signed list. **Plugins › Plugins Admin** installs from it in one click. It currently lists **22 Notepad++ plugins** (XML Tools, JSON Viewer, MIME Tools, Npp Converter, a SQL formatter, language lexers…) and **FTP and SFTP**, Edita's own take on NppFTP: browse servers over SFTP, FTP, FTPES or FTPS, open their files and upload them when you save. The plugins are prebuilt for Linux (x86_64 and arm64) and Mac (Apple silicon and Intel), except two whose license only allows building them on your computer.
 - **Bundled plugins.** **Python Script**, with the API of the Notepad++ plugin (many scripts run unchanged), **MarkdownViewer++**, a live Markdown preview, a **Hex Editor** that works on the bytes of any file, and **Secret Scanner**, Edita's own: it underlines API keys, tokens and passwords written in your files and warns before you commit one.
 
 **Writing a plugin:** start with the [plugin guide](docs/plugins.md) and the [example plugin](plugins/EditaDemo). **Porting one:** add a recipe to [edita-plugins](https://github.com/alktrip/edita-plugins) with a pull request, and the catalog CI builds it, tests it and publishes it.
@@ -184,7 +184,7 @@ flowchart LR
 
 ### Mac
 
-Edita runs on Apple silicon and Intel, on macOS 12 or later. The Mac version is a **preview** and has no published download yet: [build the `.dmg`](#build-from-source) with `packaging/macos/build-dmg.sh`. It does not include Python Script, and it is not notarized: the first time, open it from **System Settings › Privacy & Security › Open Anyway**.
+Edita runs on Apple silicon and Intel, on macOS 12 or later. The Mac version is a **preview**: download the `.dmg` from the [development build](https://github.com/alktrip/edita/releases/tag/continuous), which follows the latest changes, and drag Edita to **Applications**. It does not include Python Script, and it is not notarized: the first time, open it from **System Settings › Privacy & Security › Open Anyway**.
 
 ### Linux
 

@@ -36,8 +36,8 @@ Antes de usar una lista, Edita comprueba que esté firmada por el catálogo y qu
 que la última que aceptó. Cada paquete se comprueba con su SHA-256, que viene en la lista firmada.
 Sin conexión, se usa la última lista aceptada.
 
-Los plugins del catálogo son plugins de Notepad++ compilados desde su código original.
-Por ahora hay binarios para Linux; para Mac todavía no se publican. Se instalan ya compilados, salvo dos casos en que se compilan en tu computadora, como los que
+Los plugins del catálogo son plugins de Notepad++ compilados desde su código original,
+para Linux y para Mac. Se instalan ya compilados, salvo dos casos en que se compilan en tu computadora, como los que
 llevan **(se compila)**: si sus binarios no sirven para tu computadora (otra arquitectura u otra
 versión de Qt) o si su licencia no permite distribuir el binario.
 

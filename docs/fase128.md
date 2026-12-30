@@ -38,7 +38,7 @@ En un Mac Intel con macOS 26 (Apple Clang 21, SDK 26.5) y Qt 6.8.3, el código d
 
 ## Edita, para Mac y Linux
 
-La interfaz (bienvenida, Acerca de), el manual, los README, la página, la guía de pruebas y los metadatos de los paquetes presentaban Edita como un editor para Linux. Ahora dicen «para Mac y Linux». Lo que todavía es solo de Linux se dice en su sitio: las descargas publicadas, los binarios del catálogo de plugins y Python Script. Las notas de versión y las páginas de fases anteriores no se tocan: cuentan lo que había entonces.
+La interfaz (bienvenida, Acerca de), el manual, los README, la página, la guía de pruebas y los metadatos de los paquetes presentaban Edita como un editor para Linux. Ahora dicen «para Mac y Linux». Lo que todavía es solo de Linux se dice en su sitio: las versiones estables y Python Script. Para Mac se publica el `.dmg` de desarrollo. Las notas de versión y las páginas de fases anteriores no se tocan: cuentan lo que había entonces.
 
 Dos sitios daban Linux por hecho:
 
@@ -47,7 +47,7 @@ Dos sitios daban Linux por hecho:
 
 ## Plugins
 
-Las 23 recetas del catálogo se compilaron en macOS y sus órdenes se ejecutaron dentro de Edita: que compile y cargue (`--check-plugin`) no basta para saber si hace lo suyo. Se ejecutaron en un Mac Intel; para Apple Silicon solo se comprobó que compilan. Cinco no compilaban, y al ejecutarlas salieron fallos de la capa de compatibilidad que también afectaban a Linux.
+Las 23 recetas del catálogo se compilaron en macOS y sus órdenes se ejecutaron dentro de Edita: que compile y cargue (`--check-plugin`) no basta para saber si hace lo suyo. Se ejecutaron en un Mac Intel; en Apple Silicon, la CI comprueba que compilan y cargan. Cinco no compilaban, y al ejecutarlas salieron fallos de la capa de compatibilidad que también afectaban a Linux.
 
 | Problema | Arreglo |
 |---|---|
@@ -61,11 +61,20 @@ Las 23 recetas del catálogo se compilaron en macOS y sus órdenes se ejecutaron
 
 El `.dmg` lleva ahora las cabeceras de Qt, como el AppImage, y la plataforma `offscreen`, que usan `--build-recipe` y `--check-plugin`: sin ella, esas órdenes se cerraban al arrancar.
 
-Los arreglos propios de cada plugin (XML Tools, JSON Viewer, MZC8051, NppExport) están en su receta, en `edita-plugins`. La CI de ese repositorio compila el catálogo también para Mac, con el `.dmg` que `macos.yml` sube al release `continuous`; hasta que se publique, el administrador ofrece compilar los plugins en el equipo.
+Los arreglos propios de cada plugin (XML Tools, JSON Viewer, MZC8051, NppExport) están en su receta, en `edita-plugins`. La CI de ese repositorio compila el catálogo también para Mac, con el `.dmg` que `macos.yml` sube al release `continuous`. Las listas publicadas cubren Linux (x86_64 y arm64) y macOS (Apple Silicon e Intel), con 21 plugins compilados por sistema. NppExport y SimplifyJson se publican solo como receta, por su licencia (GPL-2.0-only): el administrador los compila en el equipo.
+
+## Lo que encontró la CI
+
+| Problema | Arreglo |
+|---|---|
+| Edita se cerraba en Mac al mostrar un aviso de dos líneas o más: Clang 17 (Xcode 16.4) compilaba mal un bucle de `NotificationBar::present` | El bucle está escrito de otra forma; se comprobó en Intel y en Apple Silicon |
+| El AppImage no abría en Arch Linux actualizado (`XML_GetCurrentLineNumber64`): el fontconfig de Arch la pide y la libexpat de Ubuntu 22.04 que llevaba el paquete no la tiene | El AppImage incluye libexpat 2.11.0, con su SHA-256 fijo |
+| `tst_perf` rebasaba por poco su límite en el Mac Intel de la CI | Ese equipo, y solo ese, tiene el doble de margen (`EDITA_PERF_SLOW=2`) |
 
 ## Pendiente
 
-- Ejecutar Edita y los plugins en un Mac con Apple Silicon.
+- Usar Edita y los plugins a mano en un Mac con Apple Silicon: ahí solo se han pasado las pruebas de la CI.
+- Atajos y menús propios de Mac.
+- Firma y notarización de Apple.
 - Python Script no se compila en macOS.
-- Publicar el primer catálogo con las listas de macOS.
 - MZC8051 busca `MZC8051.exe`, un compilador de Windows: fuera de Windows el plugin carga, pero no puede compilar.

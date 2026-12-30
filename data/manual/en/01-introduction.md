@@ -42,8 +42,8 @@ You can also build Edita from source with CMake (Qt 6, a C++20 compiler and Ninj
 ### macOS
 
 Edita runs on Macs with an Apple or Intel processor, on macOS 12 or later. The Mac version is a
-preview: if the Releases page has no `.dmg` file yet, the `README.md` file of the project explains
-how to build it.
+preview: its `.dmg` file is in the development build, *continuous*, of the
+[Releases page](https://github.com/alktrip/edita/releases/tag/continuous).
 
 1. Open `Edita-<version>-macos-universal.dmg` and drag Edita to **Applications**.
 2. The first time, macOS warns that it cannot verify the application. Open it from

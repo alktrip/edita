@@ -85,7 +85,7 @@
   <section id="plugins">
     <div class="wrap">
       <h2>Plugins de Notepad++, en Mac y Linux</h2>
-      <p class="sub">Edita habla la API de plugins de Notepad++. Los plugins escritos para Windows se compilan con la capa de compatibilidad de Edita y se publican en un <a href="https://github.com/alktrip/edita-plugins">catálogo firmado</a>, para Linux en x86_64 y arm64; para Mac todavía no se publican. Se instalan desde Plugins › Administrador de plugins.</p>
+      <p class="sub">Edita habla la API de plugins de Notepad++. Los plugins escritos para Windows se compilan con la capa de compatibilidad de Edita y se publican en un <a href="https://github.com/alktrip/edita-plugins">catálogo firmado</a>, para Linux (x86_64 y arm64) y Mac (Apple Silicon e Intel). Se instalan desde Plugins › Administrador de plugins.</p>
       <div class="grid">
         <div class="card"><h3>Del mundo de Notepad++</h3><p>XML Tools, JSON Viewer, MIME Tools, Npp Converter, Elastic Tabstops, Format SQL y más.</p></div>
         <div class="card"><h3>Incluidos en Edita</h3><p>Python Script, MarkdownViewer++, un editor hexadecimal y el detector de secretos.</p></div>
@@ -109,7 +109,7 @@
         <tr><td>Fedora, openSUSE</td><td><code>.rpm</code></td><td><code>sudo dnf install ./edita-*.rpm</code></td></tr>
         <tr><td>Cualquier distribución</td><td><code>.AppImage</code></td><td><code>chmod +x Edita-*.AppImage</code> y ábrelo</td></tr>
         <tr><td>Flatpak</td><td>Manifiesto</td><td><code>packaging/flatpak/build.sh</code> en <a href="https://github.com/alktrip/edita/tree/main/packaging/flatpak">packaging/flatpak</a></td></tr>
-        <tr><td>Mac (preliminar)</td><td><code>.dmg</code>, aún sin publicar</td><td><code>packaging/macos/build-dmg.sh</code> en <a href="https://github.com/alktrip/edita/tree/main/packaging/macos">packaging/macos</a></td></tr>
+        <tr><td>Mac (preliminar)</td><td><code>.dmg</code></td><td>de la <a href="https://github.com/alktrip/edita/releases/tag/continuous">versión de desarrollo</a>; arrastra Edita a Aplicaciones</td></tr>
         <tr><td>Arch Linux</td><td><code>PKGBUILD</code></td><td><code>makepkg -si</code> en <a href="https://github.com/alktrip/edita/tree/main/packaging/aur">packaging/aur</a></td></tr>
       </table>
       </div>
@@ -123,7 +123,7 @@
       <details><summary>¿Edita es Notepad++?</summary><p>No. Edita es un proyecto independiente, derivado de Notepad++ bajo la GPL v3 de GNU. No está afiliado a Don Ho ni al proyecto Notepad++, ni cuenta con su aval. Es una aplicación para Mac y Linux escrita en C++ con Qt que sigue el flujo de trabajo de Notepad++ y es compatible con sus archivos de configuración y su API de plugins. Notepad++ es una marca de su dueño.</p></details>
       <details><summary>¿Por qué no usar Notepad++ con Wine?</summary><p>Wine funciona, pero el resultado no se siente como una aplicación nativa: las fuentes, la escala, los diálogos de archivos, Wayland y el portapapeles se comportan distinto, y los plugins que tocan el sistema a menudo fallan. Edita es nativa: usa el aspecto de tu escritorio, tus archivos y tus herramientas.</p></details>
       <details><summary>¿Puedo traer mi configuración de Notepad++?</summary><p>Sí. Edita usa los mismos formatos de archivo, en <code>~/.config/edita/</code> (en Mac, <code>~/Library/Preferences/edita/</code>). Desde <code>%APPDATA%\Notepad++</code> en Windows: copia <code>shortcuts.xml</code> (tus atajos y macros) y los archivos de <code>autoCompletion</code> a esa carpeta; importa tus temas con <b>Configuración › Importar › Importar temas…</b> y tus lenguajes definidos por el usuario con <b>Lenguaje › Definido por el usuario › Importar…</b>.</p></details>
-      <details><summary>¿Funcionarán mis plugins de Notepad++?</summary><p>Los plugins de Notepad++ son programas de Windows, así que hay que compilarlos para Mac o Linux. La capa de compatibilidad de Edita lo hace posible sin reescribirlos, y el catálogo firmado ya tiene los que compilan, para Linux. Quien escribe plugins puede portar los suyos con el SDK.</p></details>
+      <details><summary>¿Funcionarán mis plugins de Notepad++?</summary><p>Los plugins de Notepad++ son programas de Windows, así que hay que compilarlos para Mac o Linux. La capa de compatibilidad de Edita lo hace posible sin reescribirlos, y el catálogo firmado ya tiene los que compilan, para Mac y Linux. Quien escribe plugins puede portar los suyos con el SDK.</p></details>
       <details><summary>¿Cómo reporto un problema?</summary><p>Ayuda › Reportar un problema abre un issue en GitHub con tu versión y tu sistema ya escritos. También puedes <a href="https://github.com/alktrip/edita/issues/new/choose">abrirlo directamente</a>.</p></details>
       <details><summary>¿Dónde hago una pregunta o comparto una idea?</summary><p>En <a href="https://github.com/alktrip/edita/discussions">Discussions</a>. Nos interesa sobre todo la opinión de quien viene de Notepad++: cuéntanos qué extrañas.</p></details>
     </div>

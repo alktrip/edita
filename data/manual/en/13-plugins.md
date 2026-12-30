@@ -37,7 +37,7 @@ the last one it accepted. Each package is checked with its SHA-256, which comes 
 list. Without a connection, the last accepted list is used.
 
 The plugins of the catalog are Notepad++ plugins built from their original source
-code. For now there are binaries for Linux; those for Mac are not published yet. They are installed already built, except in two cases where they are built on your
+code, for Linux and Mac. They are installed already built, except in two cases where they are built on your
 computer, like the ones marked **(from source)**: when their binaries do not work on your
 computer (another architecture or another version of Qt), or when their license does not allow
 distributing the binary.
